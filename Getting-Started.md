@@ -438,7 +438,7 @@ The workspace instructions in `.github/copilot-instructions.md` are loaded into 
 | Commit messages | N/A | `.github/copilot-commit-message-instructions.md` |
 | PR template | N/A | `.github/PULL_REQUEST_TEMPLATE.md` |
 | CI workflow | N/A | `.github/workflows/a11y-check.yml` |
-| VS Code config | N/A | `.vscode/` (extensions, settings, tasks, MCP) |
+| VS Code config | N/A | `.vscode/` (extensions, settings, tasks) |
 | Invocation | `/agent-name` or `@agent-name` | `@agent-name` |
 | Auto-activation | Invoke agents directly | Workspace instructions provide guidance |
 | Global install | `~/.claude/agents/` | VS Code user profile folder or per-project |
