@@ -83,6 +83,8 @@ When you ask the agent about a criterion, the response always includes:
 
 ## Conformance Level Quick Reference
 
+Each level, with its must meet and notes.
+
 | Level | Must meet? | Notes |
 |-------|-----------|-------|
 | A | Yes | Minimum. Failing A criteria creates absolute barriers. |
@@ -93,14 +95,16 @@ Meeting WCAG AA means: zero Level A failures + zero Level AA failures. Level AAA
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [accessibility-lead](accessibility-lead.md) | When you have understood the requirement and need code implementation |
-| [aria-specialist](aria-specialist.md) | WCAG 4.1.2 Name, Role, Value - the primary criterion ARIA correctness affects |
-| [contrast-master](contrast-master.md) | WCAG 1.4.3, 1.4.6, 1.4.11 - all contrast criteria |
-| [keyboard-navigator](keyboard-navigator.md) | WCAG 2.1.1 Keyboard, 2.4.3 Focus Order, 2.4.7 Focus Visible |
-| [forms-specialist](forms-specialist.md) | WCAG 1.3.1, 1.3.5, 3.3.1, 3.3.2 - form labeling and error criteria |
-| [testing-coach](testing-coach.md) | For guidance on how to test whether a criterion is met |
+| [accessibility-lead](./accessibility-lead.md) | When you have understood the requirement and need code implementation |
+| [aria-specialist](./aria-specialist.md) | WCAG 4.1.2 Name, Role, Value - the primary criterion ARIA correctness affects |
+| [contrast-master](./contrast-master.md) | WCAG 1.4.3, 1.4.6, 1.4.11 - all contrast criteria |
+| [keyboard-navigator](./keyboard-navigator.md) | WCAG 2.1.1 Keyboard, 2.4.3 Focus Order, 2.4.7 Focus Visible |
+| [forms-specialist](./forms-specialist.md) | WCAG 1.3.1, 1.3.5, 3.3.1, 3.3.2 - form labeling and error criteria |
+| [testing-coach](./testing-coach.md) | For guidance on how to test whether a criterion is met |
 
 <details>
 <summary>Show example prompts</summary>

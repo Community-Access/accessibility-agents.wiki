@@ -138,6 +138,8 @@ To disable an entire layer, set `"enabled": false` on the layer. To disable a sp
 
 ## Rule Layer Guide
 
+Each layer, with rules and use when.
+
 | Layer | Rules | Use When |
 |-------|-------|----------|
 | **PDFUA** | 30 rules | Always - these are the conformance requirements |
@@ -146,8 +148,10 @@ To disable an entire layer, set `"enabled": false` on the layer. To disable a sp
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [pdf-accessibility](pdf-accessibility.md) | The config controls which rules pdf-accessibility enforces |
-| [document-accessibility-wizard](document-accessibility-wizard.md) | The wizard reads the PDF config when running batch PDF scans |
-| [office-scan-config](office-scan-config.md) | Use alongside pdf-scan-config when auditing mixed Office + PDF collections |
+| [pdf-accessibility](./pdf-accessibility.md) | The config controls which rules pdf-accessibility enforces |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | The wizard reads the PDF config when running batch PDF scans |
+| [office-scan-config](./office-scan-config.md) | Use alongside pdf-scan-config when auditing mixed Office + PDF collections |

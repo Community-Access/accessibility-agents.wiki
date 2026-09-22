@@ -70,7 +70,7 @@
 
 ## Custom Prompts
 
-Nine pre-built prompts in `.github/prompts/` provide one-click workflows: single document audit, folder audit, delta scan, VPAT generation, remediation scripts, audit comparison, CI/CD setup, quick check, and accessible template guidance.
+Before 7.0, nine prompt files provided one-click workflows. Those workflows are now phases of this skill; describe the task and the wizard runs the right one.
 
 ## Behavioral Constraints
 

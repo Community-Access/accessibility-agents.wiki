@@ -168,14 +168,16 @@ For checkout flows, onboarding wizards, and multi-step forms:
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [aria-specialist](aria-specialist.md) | Custom form controls (comboboxes, custom selects, date pickers) |
-| [keyboard-navigator](keyboard-navigator.md) | Focus management between form steps and on error |
-| [live-region-controller](live-region-controller.md) | Announcing validation results and submission status |
-| [contrast-master](contrast-master.md) | Error indicator color contrast |
-| [modal-specialist](modal-specialist.md) | Confirmation dialogs within checkout flows |
-| [accessibility-lead](accessibility-lead.md) | Full form + page audits |
+| [aria-specialist](./aria-specialist.md) | Custom form controls (comboboxes, custom selects, date pickers) |
+| [keyboard-navigator](./keyboard-navigator.md) | Focus management between form steps and on error |
+| [live-region-controller](./live-region-controller.md) | Announcing validation results and submission status |
+| [contrast-master](./contrast-master.md) | Error indicator color contrast |
+| [modal-specialist](./modal-specialist.md) | Confirmation dialogs within checkout flows |
+| [accessibility-lead](./accessibility-lead.md) | Full form + page audits |
 
 <details>
 <summary>Show example prompts</summary>

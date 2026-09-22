@@ -102,6 +102,8 @@ slide when navigating by slide list.
 
 ### Score Interpretation
 
+Each score, with grade and what it means.
+
 | Score | Grade | What it means |
 |-------|-------|---------------|
 | 90-100 | A | Excellent - safe to share or publish |
@@ -124,9 +126,11 @@ Reading order (PPTX-E003) is the most common PowerPoint accessibility issue and 
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [document-accessibility-wizard](document-accessibility-wizard.md) | For batch audits of entire presentation libraries with cross-deck analysis and scoring |
-| [office-scan-config](office-scan-config.md) | To adjust rule thresholds, e.g., raising the minimum font size threshold or disabling PPTX-W004 speaker notes for internal-only decks |
-| [word-accessibility](word-accessibility.md) | When auditing mixed Office document sets that include both documents and presentations |
-| [pdf-accessibility](pdf-accessibility.md) | Presentations exported as PDF need a separate PDF/UA audit |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | For batch audits of entire presentation libraries with cross-deck analysis and scoring |
+| [office-scan-config](./office-scan-config.md) | To adjust rule thresholds, e.g., raising the minimum font size threshold or disabling PPTX-W004 speaker notes for internal-only decks |
+| [word-accessibility](./word-accessibility.md) | When auditing mixed Office document sets that include both documents and presentations |
+| [pdf-accessibility](./pdf-accessibility.md) | Presentations exported as PDF need a separate PDF/UA audit |

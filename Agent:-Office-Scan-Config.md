@@ -154,6 +154,8 @@ To disable a rule, set `"enabled": false`. To change a rule from error to warnin
 
 ## When to Override Defaults
 
+Each situation, with its recommended override.
+
 | Situation | Recommended override |
 |-----------|---------------------|
 | Internal-only documents, no AT users | Use minimal profile (errors only) |
@@ -165,9 +167,11 @@ To disable a rule, set `"enabled": false`. To change a rule from error to warnin
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [word-accessibility](word-accessibility.md) | The config controls which DOCX rules this agent enforces |
-| [excel-accessibility](excel-accessibility.md) | The config controls which XLSX rules this agent enforces |
-| [powerpoint-accessibility](powerpoint-accessibility.md) | The config controls which PPTX rules this agent enforces |
-| [document-accessibility-wizard](document-accessibility-wizard.md) | The wizard reads the config when running batch scans |
+| [word-accessibility](./word-accessibility.md) | The config controls which DOCX rules this agent enforces |
+| [excel-accessibility](./excel-accessibility.md) | The config controls which XLSX rules this agent enforces |
+| [powerpoint-accessibility](./powerpoint-accessibility.md) | The config controls which PPTX rules this agent enforces |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | The wizard reads the config when running batch scans |

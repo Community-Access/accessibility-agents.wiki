@@ -124,13 +124,15 @@ function Modal({ onClose, triggerRef }) {
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [forms-specialist](forms-specialist.md) | When the modal contains a form - the specialist reviews the form content separately |
-| [keyboard-navigator](keyboard-navigator.md) | For complex focus management scenarios and tab order within the modal |
-| [aria-specialist](aria-specialist.md) | For ARIA attributes on the dialog element itself (`aria-labelledby`, `aria-describedby`) |
-| [live-region-controller](live-region-controller.md) | For modals that display dynamic status messages after submission |
-| [accessibility-lead](accessibility-lead.md) | For full audits that combine the modal with its surrounding page context |
+| [forms-specialist](./forms-specialist.md) | When the modal contains a form - the specialist reviews the form content separately |
+| [keyboard-navigator](./keyboard-navigator.md) | For complex focus management scenarios and tab order within the modal |
+| [aria-specialist](./aria-specialist.md) | For ARIA attributes on the dialog element itself (`aria-labelledby`, `aria-describedby`) |
+| [live-region-controller](./live-region-controller.md) | For modals that display dynamic status messages after submission |
+| [accessibility-lead](./accessibility-lead.md) | For full audits that combine the modal with its surrounding page context |
 
 <details>
 <summary>Show example prompts</summary>

@@ -60,7 +60,6 @@ The lead reads the component and identifies what specialist domains are involved
 The lead invokes each relevant specialist simultaneously, passing the relevant component sections to each one.
 
 **Phase 3: Finding Synthesis**
-Each specialist returns findings. The lead deduplicates (e.g., both aria-specialist and forms-specialist might flag an unlabeled input - the lead keeps one finding, not two), classifies severity, and builds a unified report.
 
 **Phase 4: Prioritized Report**
 The report is organized by impact:
@@ -95,6 +94,8 @@ The lead makes an explicit recommendation: ship (no critical/major issues), ship
 
 ## How the Lead Decides Which Specialists to Invoke
 
+Each component type, with its specialists always invoked and additional specialists.
+
 | Component type | Specialists always invoked | Additional specialists |
 |---------------|--------------------------|------------------------|
 | Any component or page | keyboard-navigator | Based on content |
@@ -109,18 +110,20 @@ The lead makes an explicit recommendation: ship (no critical/major issues), ship
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [aria-specialist](aria-specialist.md) | Custom widgets, ARIA roles and properties |
-| [keyboard-navigator](keyboard-navigator.md) | Always - tab order and focus management |
-| [forms-specialist](forms-specialist.md) | Any forms, inputs, or validation |
-| [modal-specialist](modal-specialist.md) | Dialogs, drawers, overlays |
-| [live-region-controller](live-region-controller.md) | Dynamic content and announcements |
-| [contrast-master](contrast-master.md) | Color and visual design |
-| [alt-text-headings](alt-text-headings.md) | Images, headings, landmarks |
-| [tables-data-specialist](tables-data-specialist.md) | Data tables and grids |
-| [link-checker](link-checker.md) | Link text quality |
-| [testing-coach](testing-coach.md) | Verification after implementation |
+| [aria-specialist](./aria-specialist.md) | Custom widgets, ARIA roles and properties |
+| [keyboard-navigator](./keyboard-navigator.md) | Always - tab order and focus management |
+| [forms-specialist](./forms-specialist.md) | Any forms, inputs, or validation |
+| [modal-specialist](./modal-specialist.md) | Dialogs, drawers, overlays |
+| [live-region-controller](./live-region-controller.md) | Dynamic content and announcements |
+| [contrast-master](./contrast-master.md) | Color and visual design |
+| [alt-text-headings](./alt-text-headings.md) | Images, headings, landmarks |
+| [tables-data-specialist](./tables-data-specialist.md) | Data tables and grids |
+| [link-checker](./link-checker.md) | Link text quality |
+| [testing-coach](./testing-coach.md) | Verification after implementation |
 
 <details>
 <summary>Show example prompts</summary>

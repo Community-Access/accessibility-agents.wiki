@@ -115,6 +115,8 @@ function SearchResults({ results, loading }) {
 
 ## Politeness Guide
 
+Each politeness guide, with use polite for and use assertive for.
+
 | Use `polite` for | Use `assertive` for |
 |-----------------|---------------------|
 | Search result count updates | Critical error alerts (form submission failed, session expiring) |
@@ -163,13 +165,15 @@ function App() {
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [modal-specialist](modal-specialist.md) | Modals that display status after form submission inside the dialog |
-| [keyboard-navigator](keyboard-navigator.md) | When focus should also move to announced content (not just announce - also focus) |
-| [forms-specialist](forms-specialist.md) | Form submission feedback and validation status announcements |
-| [accessibility-lead](accessibility-lead.md) | Full component reviews that include dynamic content |
-| [testing-coach](testing-coach.md) | Verifying that live region announcements are working correctly with actual screen readers |
+| [modal-specialist](./modal-specialist.md) | Modals that display status after form submission inside the dialog |
+| [keyboard-navigator](./keyboard-navigator.md) | When focus should also move to announced content (not just announce - also focus) |
+| [forms-specialist](./forms-specialist.md) | Form submission feedback and validation status announcements |
+| [accessibility-lead](./accessibility-lead.md) | Full component reviews that include dynamic content |
+| [testing-coach](./testing-coach.md) | Verifying that live region announcements are working correctly with actual screen readers |
 
 <details>
 <summary>Show example prompts</summary>

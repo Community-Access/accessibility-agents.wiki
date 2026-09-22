@@ -121,13 +121,15 @@ When native HTML is available, ARIA is not only unnecessary - it is often harmfu
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [keyboard-navigator](keyboard-navigator.md) | ARIA widgets require matching keyboard behavior - the navigator ensures it is implemented |
-| [forms-specialist](forms-specialist.md) | Form-related ARIA (`aria-invalid`, `aria-describedby` on error messages) |
-| [modal-specialist](modal-specialist.md) | Dialog ARIA (`aria-modal`, `aria-labelledby` on `<dialog>`) |
-| [accessibility-lead](accessibility-lead.md) | For full component audits that combine ARIA with other specialist domains |
-| [wcag-guide](wcag-guide.md) | To understand the WCAG success criteria that ARIA correctness affects (primarily 4.1.2) |
+| [keyboard-navigator](./keyboard-navigator.md) | ARIA widgets require matching keyboard behavior - the navigator ensures it is implemented |
+| [forms-specialist](./forms-specialist.md) | Form-related ARIA (`aria-invalid`, `aria-describedby` on error messages) |
+| [modal-specialist](./modal-specialist.md) | Dialog ARIA (`aria-modal`, `aria-labelledby` on `<dialog>`) |
+| [accessibility-lead](./accessibility-lead.md) | For full component audits that combine ARIA with other specialist domains |
+| [wcag-guide](./wcag-guide.md) | To understand the WCAG success criteria that ARIA correctness affects (primarily 4.1.2) |
 
 <details>
 <summary>Show example prompts</summary>

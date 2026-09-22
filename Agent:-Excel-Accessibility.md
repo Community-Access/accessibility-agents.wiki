@@ -100,6 +100,8 @@ Screen readers announce the tab name when a user navigates between sheets.
 
 ### Score Interpretation
 
+Each score, with grade and what it means.
+
 | Score | Grade | What it means |
 |-------|-------|---------------|
 | 90-100 | A | Excellent - safe to distribute externally |
@@ -122,9 +124,11 @@ Merged cells (XLSX-E003) are the hardest Excel accessibility issue to fix becaus
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [document-accessibility-wizard](document-accessibility-wizard.md) | For folder-wide Excel audits, cross-document analysis, and VPAT generation |
-| [office-scan-config](office-scan-config.md) | To suppress XLSX-W003 (hidden sheets) or other rules that do not apply to your workbooks |
-| [word-accessibility](word-accessibility.md) | When auditing mixed Office document collections |
-| [pdf-accessibility](pdf-accessibility.md) | Spreadsheets exported to PDF need a separate PDF/UA audit - the Excel scan does not cover exported PDFs |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | For folder-wide Excel audits, cross-document analysis, and VPAT generation |
+| [office-scan-config](./office-scan-config.md) | To suppress XLSX-W003 (hidden sheets) or other rules that do not apply to your workbooks |
+| [word-accessibility](./word-accessibility.md) | When auditing mixed Office document collections |
+| [pdf-accessibility](./pdf-accessibility.md) | Spreadsheets exported to PDF need a separate PDF/UA audit - the Excel scan does not cover exported PDFs |

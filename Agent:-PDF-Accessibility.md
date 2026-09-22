@@ -86,7 +86,7 @@ PDF scanning does not work from the agent file alone. The actual scan is execute
 | Agent file + MCP server | Yes | Baseline `scan_pdf_document` scan |
 | Agent file + MCP server + veraPDF | Yes | Baseline scan plus deeper PDF/UA validation |
 
-For the shortest working setup, see [../../mcp-server/PDF-QUICKSTART.md](../../mcp-server/PDF-QUICKSTART.md).
+For the shortest working setup, see [../../mcp-server/PDF-QUICKSTART.md](../../../mcp-server/PDF-QUICKSTART.md).
 
 ## Step-by-Step: What a Scan Session Looks Like
 
@@ -126,6 +126,8 @@ add alt text before PDF export to avoid needing to retrofit.
 
 ### Score Interpretation
 
+Each score, with grade and what it means.
+
 | Score | Grade | What it means |
 |-------|-------|---------------|
 | 90-100 | A | Excellent - near PDF/UA conformance |
@@ -161,10 +163,12 @@ veraPDF is optional. It should be presented as deeper validation, not as a prere
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [document-accessibility-wizard](document-accessibility-wizard.md) | For batch PDF audits, cross-document pattern analysis, and VPAT generation |
-| [pdf-scan-config](pdf-scan-config.md) | To configure rule layers - e.g., run PDFUA only (skip PDFBP best practices) for a procurement baseline |
-| [word-accessibility](word-accessibility.md) | When the PDF was generated from Word - fix issues at the source before re-exporting |
-| [powerpoint-accessibility](powerpoint-accessibility.md) | When the PDF was generated from PowerPoint - same source-first remediation approach |
-| [../../mcp-server/PDF-QUICKSTART.md](../../mcp-server/PDF-QUICKSTART.md) | For the shortest local setup that actually enables scanning |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | For batch PDF audits, cross-document pattern analysis, and VPAT generation |
+| [pdf-scan-config](./pdf-scan-config.md) | To configure rule layers - e.g., run PDFUA only (skip PDFBP best practices) for a procurement baseline |
+| [word-accessibility](./word-accessibility.md) | When the PDF was generated from Word - fix issues at the source before re-exporting |
+| [powerpoint-accessibility](./powerpoint-accessibility.md) | When the PDF was generated from PowerPoint - same source-first remediation approach |
+| [../../mcp-server/PDF-QUICKSTART.md](../../../mcp-server/PDF-QUICKSTART.md) | For the shortest local setup that actually enables scanning |

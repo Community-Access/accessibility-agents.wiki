@@ -102,6 +102,8 @@ check "Mark as decorative" to suppress screen reader announcement instead.
 
 ### Score Interpretation
 
+Each score, with grade and what it means.
+
 | Score | Grade | What it means |
 |-------|-------|---------------|
 | 90-100 | A | Excellent - minor issues only, safe to distribute |
@@ -132,9 +134,11 @@ Focus your manual review effort on medium and low confidence items. High confide
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [document-accessibility-wizard](document-accessibility-wizard.md) | For full multi-document audits with cross-document scoring, VPAT generation, and CI/CD setup |
-| [office-scan-config](office-scan-config.md) | To configure which rules run and suppress rules that do not apply to your document type |
-| [excel-accessibility](excel-accessibility.md) | For spreadsheets embedded in Word documents or when auditing a mixed Office collection |
-| [pdf-accessibility](pdf-accessibility.md) | Word documents are often exported to PDF - audit both if the PDF is distributed |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | For full multi-document audits with cross-document scoring, VPAT generation, and CI/CD setup |
+| [office-scan-config](./office-scan-config.md) | To configure which rules run and suppress rules that do not apply to your document type |
+| [excel-accessibility](./excel-accessibility.md) | For spreadsheets embedded in Word documents or when auditing a mixed Office collection |
+| [pdf-accessibility](./pdf-accessibility.md) | Word documents are often exported to PDF - audit both if the PDF is distributed |
