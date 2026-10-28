@@ -1,106 +1,145 @@
 # Architecture
 
-## Why Agents Instead of Skills
+How the package fits together, and the reasons behind each choice. Every
+mechanism here is checked by a gate in `npm run verify`; the reasons are what
+this page adds.
 
-**Skills** rely on the model deciding to check them. Activation rates are roughly 20% without intervention. Skills are a single block of instructions that get deprioritized as context grows.
+## The problem this shape solves
 
-**Agents** run in their own context window with a dedicated system prompt. The accessibility rules are not suggestions - they are the agent's entire identity. An ARIA specialist cannot forget about ARIA. A contrast master cannot skip contrast checks.
+Models forget accessibility while generating code. The fix is to put a
+reviewer between the model and the file, every time, on every client. Doing
+that used to cost more than it saved: six per-client copies of eighty agents,
+each copy loading eighty descriptions into every turn, each router pasting a
+specialist's whole body into a prompt to dispatch it. The review was
+thorough and unaffordable.
 
-## Why Hooks Instead of Instructions
+The 7.0 shape keeps the review and removes the cost.
 
-Agents solve the expertise problem but not the activation problem. Even with CLAUDE.md instructions saying "always delegate to accessibility-lead," LLMs treat text instructions as suggestions. In real-world testing, Claude would read the instruction, understand it, and still write UI code itself without delegating. The user had to manually ask "did you do accessibility review?" every time.
+## One tree, four tiers
 
-**Instructions are suggestions. Hooks are enforcement.**
+Every agent is an Agent Skill under `skills/`. There are no per-client copies:
+Claude Code, the Copilot CLI and VS Code can read the directory as a plugin;
+Codex, the Copilot CLI, VS Code and Gemini CLI read it from `~/.agents/skills`
+or a repository's `.agents/skills`; Antigravity reads `~/.gemini/config/skills`
+or the workspace `.agents/skills`.
 
-The project uses a three-hook enforcement gate that makes it physically impossible for Claude to skip accessibility review:
+The skills sit in four tiers, and the tier decides who may start one and what
+it costs. This table is the whole cost model.
 
-1. **UserPromptSubmit** (`a11y-team-eval.sh`) — Proactively detects web projects and injects the delegation instruction before Claude starts working.
-2. **PreToolUse** (`a11y-enforce-edit.sh`) — Hard blocks any Edit/Write to UI files (`.jsx`, `.tsx`, `.vue`, `.css`, `.html`, etc.) until the accessibility-lead agent has been consulted. Uses the `permissionDecision: "deny"` mechanism to reject the tool call entirely.
-3. **PostToolUse** (`a11y-mark-reviewed.sh`) — Creates a session marker when the accessibility-lead agent completes. This marker unlocks the PreToolUse block for the rest of the session.
+| Tier | Count | Model can invoke | User can invoke | Cost before dispatch |
+|---|---:|---|---|---|
+| Router | 6 | yes | yes | one line each, always |
+| Specialist | 57 | no | yes, by name | nothing |
+| Helper | 16 | no | no | nothing |
+| Reference | 29 | no | no | nothing |
 
-The result: Claude cannot write to a `.tsx` file without first running the accessibility-lead review. Not because it was told not to. Because the tool call is denied at the hook level.
+Only routers are model-invocable. The mechanism differs per client, and each
+is verified in a live session by `npm run verify:live`:
 
-See the [Hooks Guide](hooks-guide.md) for implementation details.
+- Claude Code and VS Code read `disable-model-invocation: true` in frontmatter.
+- Codex reads `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
+- Copilot CLI honours the same frontmatter field in the live measurement, although its documentation does not mention it.
 
-## Project Structure
+A specialist that no router names is unreachable. Each router's
+`references/dispatch-matrix.md` is therefore generated from skill frontmatter
+by `scripts/build-dispatch-matrices.mjs`, and the validator fails when a
+specialist appears in no matrix.
 
-```text
-accessibility-agents/
-  .claude/
-    agents/              # Claude Code agents (50 .md files)
-    settings.json        # Claude Code settings
-  .github/
-    agents/              # GitHub Copilot agents (.agent.md files + AGENTS.md)
-    copilot-instructions.md         # Workspace-level instructions
-    copilot-review-instructions.md  # PR review rules
-    copilot-commit-message-instructions.md # Commit message guidance
-    PULL_REQUEST_TEMPLATE.md        # Accessibility checklist
-    prompts/             # Custom prompt workflows (9 files)
-    skills/              # Reusable agent skills (3 skills)
-    docs/                # Advanced documentation
-    workflows/           # CI workflow (a11y-check.yml)
-    scripts/             # CI scripts (lint, office scan, PDF scan)
-  .vscode/
-    extensions.json      # Recommended extensions
-    settings.json        # VS Code settings
-    tasks.json           # Accessibility check tasks
-  claude-code-plugin/
-    .claude-plugin/
-      plugin.json        # Plugin manifest (name, version, author)
-    agents/              # 80 agent .md files (plugin distribution)
-    commands/            # 17 skill commands (/aria, /audit, etc.)
-    hooks/
-      hooks.json         # Plugin-level hooks (empty — enforcement is global)
-    scripts/             # Helper scripts for hook infrastructure
-    CLAUDE.md            # Plugin context (decision matrix, standards)
-    AGENTS.md            # Agent team definitions
-    README.md            # Plugin documentation
-  docs/                  # Documentation (you are here)
-    agents/              # Individual agent reference docs
-    tools/               # Tool integrations (axe-core, etc.)
-    scanning/            # Document scanning guides
-    advanced/            # Advanced topics
-    hooks-guide.md       # Hook enforcement system documentation
-  example/               # Deliberately broken page for practice
-  templates/             # Scan config preset profiles
-  go-cli/                # Setup, health, repair, and hooks utilities
-```
+## Pointer dispatch
 
-### Global hooks (installed to `~/.claude/hooks/`)
+A router never reads a specialist's body. It sends the client's generic
+subagent a prompt under 300 tokens that names the skill:
 
 ```text
-~/.claude/hooks/
-  a11y-team-eval.sh       # UserPromptSubmit — proactive web project detection
-  a11y-enforce-edit.sh     # PreToolUse — blocks UI file edits without review
-  a11y-mark-reviewed.sh    # PostToolUse — creates session marker after review
-  swift-team-eval.sh       # UserPromptSubmit — Swift/Apple platform detection
+Activate the skill "aria-specialist". If skill activation is unavailable,
+read skills/aria-specialist/SKILL.md and follow it.
+Task: <one paragraph>
+Scope: <files>
+Rules: semantic HTML before ARIA; report, do not edit.
+Return ONLY JSON matching skills/a11y-core/schemas/findings.schema.json.
 ```
 
-## Agent Teams
+The specialist loads its own instructions inside its own context. What comes
+back is JSON. Before this, a router paid for the specialist's body twice, once
+to read it and once to send it: 26,929 tokens for the largest. It now pays
+about 100.
 
-Three coordinated multi-agent workflows defined in `.github/agents/AGENTS.md`:
+## Progressive disclosure
 
-| Team | Led By | Purpose |
-|------|--------|---------|
-| **Document Accessibility Audit** | document-accessibility-wizard | Full document scanning pipeline |
-| **Web Accessibility Audit** | accessibility-lead | Comprehensive web accessibility review |
-| **Full Audit** | accessibility-lead | Combined web + document audit |
+A skill's `SKILL.md` is under 6 KiB: role, the checklist, when to read more.
+The long tail lives in `references/`, opened only when a task reaches it. The
+web wizard's phases, the ARIA patterns, the framework-specific notes are all
+there, and none of them cost anything until needed.
 
-## Hidden Helper Sub-Agents
+Reference-tier skills, prefixed `kb-`, are lookup data: rule tables, URL
+registries, scoring formulas. They are exempt from the body budget because a
+split lookup table is slower to use, and nothing loads one unless a skill cites
+it.
 
-Internal agents not user-invokable, used by orchestrators for parallel work:
+## Findings, not prose
 
-| Agent | Used By | Purpose |
-|-------|---------|---------|
-| document-inventory | document-accessibility-wizard | File discovery and inventory building |
-| cross-document-analyzer | document-accessibility-wizard | Pattern detection and severity scoring |
+Every accessibility scanning skill returns JSON against one schema,
+`skills/a11y-core/schemas/findings.schema.json`. That single decision gives
+the package most of its new capabilities:
 
-## Agent Skills
+- Accessibility audit reports are rendered by `render-report.mjs` with all seven required sections,
+  rather than typed by the model from a template it may not follow.
+- Two skills finding the same defect in the same place merge to one finding.
+- A defect repeated across forty pages under one component reports as one job.
+- Each report embeds its merged findings, so the next run's delta is free.
+- A criterion that does not exist in WCAG 2.2 fails a test before it reaches a
+  compliance document.
 
-Reusable knowledge modules in `.github/skills/`:
+The MCP server's 39 tools return the same shape, so a finding means the same
+thing whether a skill or a scanner produced it.
 
-| Skill | Domain |
-|-------|--------|
-| document-scanning | File discovery, delta detection, scan config profiles |
-| accessibility-rules | Cross-format rule reference with WCAG 2.2 mapping |
-| report-generation | Report formatting, severity scoring, VPAT/ACR export |
+## The enforcement gate
+
+One script, `hooks/guard.mjs`, and a manifest per client (the plugin files
+`hooks/hooks.json` and `com.github.copilot/hooks/hooks.json`, and direct-install
+manifests for Codex, Copilot, Gemini CLI and Antigravity) that map each
+client's event names onto its five behaviours: detect once per session, gate edits to
+user-facing files, mark when the lead completes, persist across compaction,
+finalize before a turn ends. It fails closed: a crash in the gate refuses the
+edit rather than allowing it.
+
+The gate opens on the lead's completion, not its launch, wherever the client
+reports completion. The previous design opened on launch, so a cancelled review
+unlocked every edit for the rest of the session. The exceptions are Claude Code
+when the lead runs inline as a skill, and Antigravity, which loads a skill by
+reading its `SKILL.md` with `view_file`: neither has a completion event, so the
+gate opens when the lead's instructions are loaded. On Claude Code the finalize
+behaviour remains the backstop; Antigravity has none wired.
+
+## Measured, budgeted, verified
+
+`skills/a11y-core/scripts/measure-context.mjs` reports what the package costs
+per client; `budgets.json` holds the ceilings; CI fails on regression.
+`scripts/verify.mjs` runs sixteen gates, each of which names the standard it
+checks and what a failure would cost a person. The evidence is in
+[the conformance dossier](../standards/conformance.md).
+
+## Decisions and trade-offs
+
+**No native subagent definitions.** The old agent formats could restrict tools
+per agent; the Agent Skills standard cannot. The dispatch prompt carries
+"report, do not edit" and the gate still blocks writes until the lead
+completes. This was the price of one tree instead of six.
+
+**Two frontmatter fields outside the specification.** `disable-model-invocation`
+and `user-invocable` are Claude Code and VS Code extensions. They are what keep
+102 skills out of the catalog. The specification's validator is run and the
+deviation is recorded explicitly rather than hidden; see
+[Agent Skills](../standards/agent-skills.md).
+
+**Codex has its own mechanism.** A skill without `agents/openai.yaml` is listed
+by Codex whatever its frontmatter says. Every non-router carries the file, and
+the live gate checks that the count is exactly six.
+
+**Copilot's stop and compaction events are not wired yet.** Copilot has
+`agentStop` and `preCompact`; the package uses only the edit gate there for
+now, which is the enforcement floor. The per-client table is in [Hooks, by client](../standards/hooks-by-client.md).
+
+**The reports are generated.** A model can write a more fluent report than a
+script. It cannot be relied on to write one with every section an auditor
+needs, and it costs 15,000 tokens to try.

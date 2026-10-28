@@ -4,6 +4,8 @@ The `scan_pdf_document` MCP tool scans PDF files by parsing their binary structu
 
 ## Rule Layers
 
+Each layer, with its rules and purpose.
+
 | Layer | Rules | Purpose |
 |-------|-------|---------|
 | **PDFUA.*** | 30 rules | PDF/UA conformance - tagged structure, metadata, navigation, forms, tables, fonts |
@@ -30,8 +32,8 @@ The `scan_pdf_document` MCP tool scans PDF files by parsing their binary structu
 /pdf-accessibility check all PDFs in the docs/ directory
 
 # Copilot
-@pdf-accessibility review the annual report PDF
-@pdf-accessibility scan contract.pdf for PDF/UA conformance
+/pdf-accessibility review the annual report PDF
+/pdf-accessibility scan contract.pdf for PDF/UA conformance
 ```
 
 ## CI/CD Script

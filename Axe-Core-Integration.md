@@ -48,14 +48,14 @@ The **web-accessibility-wizard** (Phase 9) asks if you have a dev server running
 
 ```text
 /web-accessibility-wizard run a full audit on this project
-@web-accessibility-wizard audit this project for accessibility
+/web-accessibility-wizard audit this project for accessibility
 ```
 
 The **testing-coach** runs ad-hoc scans:
 
 ```text
 /testing-coach run an axe-core scan on http://localhost:3000/dashboard
-@testing-coach scan http://localhost:3000/checkout for accessibility issues
+/testing-coach scan http://localhost:3000/checkout for accessibility issues
 ```
 
 **Any agent** can interpret results you feed manually:
@@ -76,9 +76,13 @@ npx @axe-core/cli http://localhost:3000 --save results.json
 - name: Run axe-core accessibility tests
   run: |
     npx @axe-core/cli http://localhost:3000 \
-      --tags wcag2a,wcag2aa,wcag21a,wcag21aa \
+      --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa \
       --exit
 ```
+
+`wcag22aa` is what makes axe run `target-size` (2.5.8); without it no WCAG 2.2
+rule runs. axe-core 4.14 has no rule for the other new 2.2 criteria, so they
+still need manual testing.
 
 **Test framework packages:**
 
@@ -89,6 +93,8 @@ npm install --save-dev jest-axe               # Jest (React)
 ```
 
 ## What Catches What
+
+Each issue type, with its agents, axe-core and manual testing.
 
 | Issue Type | Agents | axe-core | Manual Testing |
 |-----------|--------|---------|----------------|
@@ -110,12 +116,16 @@ The `@axe-core/playwright` package enables axe-core scanning within Playwright, 
 
 ### MCP Tools
 
+Each tool, with its axe-core usage.
+
 | Tool | axe-core Usage |
 |------|---------------|
 | `run_playwright_state_scan` | Clicks triggers, runs `AxeBuilder` on revealed content |
 | `run_playwright_viewport_scan` | Runs `AxeBuilder` at each viewport width |
 
 ### What Playwright + axe-core Catches
+
+Each scenario, with its axe-core CLI and playwright + axe-core.
 
 | Scenario | axe-core CLI | Playwright + axe-core |
 |----------|-------------|----------------------|
@@ -128,7 +138,7 @@ The `@axe-core/playwright` package enables axe-core scanning within Playwright, 
 
 ### Three-Source Confidence
 
-When an issue is found by all three sources (agent code review + axe-core CLI + Playwright behavioral scan), it receives **Confirmed** confidence with a 1.2x weight multiplier in severity scoring.
+An issue found by two or more sources (agent code review, axe-core CLI, Playwright behavioral scan) is `high` confidence, factor 1.0 in the score. There is no higher tier and no multiplier: the findings schema stops at `high`, and merging keeps the highest confidence any source reported for the same rule at the same location.
 
 ### Installation
 
@@ -139,4 +149,4 @@ npx playwright install chromium
 
 Playwright is optional. Without it, the CLI-based workflow continues as before.
 
-See [Playwright Integration](playwright-integration.md) for full details.
+See [Playwright Integration](./playwright-integration.md) for full details.

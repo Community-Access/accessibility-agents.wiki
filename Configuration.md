@@ -1,297 +1,110 @@
 # Configuration
 
-## Character Budget (Claude Code only)
+Everything a user or contributor can set, where it lives, and what reads it.
 
-If you have many agents or skills installed, you may hit Claude Code's description character limit (defaults to 15,000 characters). Agents will silently stop loading. Increase the budget:
+## Scan configuration
 
-**macOS (Terminal):**
+Drop one of these in a workspace root and every skill that scans that kind of
+content honours it instead of its defaults. Profiles for strict, moderate and
+minimal live in `templates/`; copy one and edit.
 
-```bash
-export SLASH_COMMAND_TOOL_CHAR_BUDGET=30000
-```
+| File | Read by | Controls |
+|---|---|---|
+| `.a11y-web-config.json` | web skills and the axe scanner | rules on or off, severity floor, paths to ignore |
+| `.a11y-office-config.json` | Word, Excel, PowerPoint skills | DOCX, XLSX and PPTX rules, severity floor |
+| `.a11y-pdf-config.json` | PDF skill and veraPDF | PDF/UA and best-practice rules, Matterhorn checks |
+| `.a11y-epub-config.json` | ePub skill | EPUB Accessibility 1.1 rules |
+| `.a11y-markdown-config.json` | markdown skills and linter | rule severities, ignored directories, emoji mode |
 
-Add to `~/.bashrc`, `~/.zshrc`, or your shell profile.
+JSON schemas for the Office, PDF, ePub and markdown files are in
+`.github/schemas/`. The templates point their `$schema` at the published copy,
+`https://raw.githubusercontent.com/Community-Access/accessibility-agents/main/.github/schemas/<kind>-config.schema.json`,
+so an editor validates a copied config as you type; the web config has no
+schema yet. The routers say so in their Phase 0: if a config file exists,
+defaults are not used.
 
-**Windows (PowerShell):**
+## Package budgets
 
-```powershell
-$env:SLASH_COMMAND_TOOL_CHAR_BUDGET = "30000"
-```
+`budgets.json` holds the context ceilings that CI enforces, per client, plus
+the package limits: largest dispatchable body, Codex catalog cap, dispatch cost.
+Measured by `skills/a11y-core/scripts/measure-context.mjs`; lower a ceiling when
+you make something cheaper, never raise one without saying why in the file's
+comment.
 
-Add to your PowerShell profile (`$PROFILE`).
+## Workspace preferences
 
-## Permission Levels (VS Code 1.112+)
+The GitHub workflow skills (daily briefing, issue tracker, PR review,
+analytics, team and repository administration, and the others under
+`github-hub`) read optional preferences from
+`.github/accessibility-agents/preferences.md` in your workspace: which
+repositories to include or exclude, team members, saved searches and per-repo
+tracking. Copy [preferences.example.md](preferences.example.md) there and keep
+the sections you need. Without the file, each skill falls back to its stated
+default, usually the repository of the current workspace.
 
-VS Code 1.112 introduces permission levels that control how much autonomy agents have during a session. These are particularly relevant for accessibility audits.
+Older versions read `.github/agents/preferences.md`. Move the file: VS Code
+treats every `.md` file in `.github/agents/` as a custom agent, so a
+preferences file there shows up in the agent picker.
 
-### Available Permission Levels
+## Client settings
 
-| Level | Description | Use Case |
-|-------|-------------|----------|
-| **Default Approvals** | Uses your configured approval settings. Tools requiring approval show a confirmation dialog. | Normal interactive work. Recommended for fix-applying workflows. |
-| **Bypass Approvals** | Auto-approves all tool calls without dialogs. Auto-retries on errors. | Batch scanning where you trust the agent. Use with read-only scans. |
-| **Autopilot** (Preview) | Auto-approves tools, auto-responds to questions, continues autonomously until complete. | Hands-free accessibility audits. **Read-only scans only.** |
-
-### Enable Autopilot
-
-```json
-{
-  "chat.autopilot.enabled": true
-}
-```
-
-Autopilot is enabled by default in Insiders builds.
-
-### When to Use Each Level for Accessibility Work
-
-**Default Approvals (Recommended for fixes):**
-
-- When running `web-accessibility-wizard` in fix mode
-- When applying document accessibility fixes
-- Any workflow that edits files
-- When you want to review each agent action
-
-**Bypass Approvals:**
-
-- Running batch scans across many files
-- Document inventory and delta scanning
-- When you trust the agent and want faster results
-- Still shows tool results, just auto-approves
-
-**Autopilot (Read-only scans only):**
-
-- Full site accessibility audits
-- Large document library scans
-- Overnight or scheduled audit runs
-- **Never use for fix-applying workflows** - too risky for unattended file changes
-
-### Security Considerations
-
-Both Bypass Approvals and Autopilot bypass manual approval prompts, including for potentially destructive actions:
-
-- File edits
-- Terminal commands
-- External API calls
-
-**Recommendations:**
-
-1. Never use Autopilot in untrusted repositories
-2. For fix workflows, always use Default Approvals
-3. For scanning, Bypass Approvals is sufficient
-4. Review the first time warning carefully
-
-### Changing Permission Level
-
-Select the permission level from the permissions dropdown in the Chat view input area. You can change it at any time during a session.
-
-To stop an autonomous agent, click the stop button in the Chat view.
-
-## Monorepo Configuration (VS Code 1.112+)
-
-For monorepo setups where you open a package subfolder rather than the repo root:
+**Claude Code.** Install as a plugin: it loads the skills, the hooks (from
+`hooks/hooks.json`) and the MCP server, which ships as a bundle
+(`mcp-server/dist/stdio.mjs`) and starts with no `npm install`.
+Claude Code does not read `~/.agents/skills`, so `npm run setup` writes no
+Claude Code hook file: gate hooks on their own would refuse every UI edit in a
+session where `accessibility-lead` cannot load. To use a checkout without
+installing the plugin, start Claude Code with `--plugin-dir <checkout>`, which
+loads the skills, the hooks and the MCP server together. Two settings (Claude Code v2.1.242 or later) set a one-hour
+prompt cache lifetime:
 
 ```json
-{
-  "chat.useCustomizationsInParentRepositories": true
-}
+{ "promptCacheTtl": "1h", "subagentPromptCacheTtl": "1h" }
 ```
 
-This discovers agent customizations from parent folders up to the `.git` root. See [Advanced Scanning Patterns](advanced/advanced-scanning-patterns.md#monorepo-customization-discovery-vs-code-1112) for details.
+Skill content is stable between turns, so a longer cache lifetime turns most
+of it into cache hits.
 
-## Agent Debug Settings (VS Code 1.112+)
+**Codex.** Two routes; use one, not both. The plugin (`codex plugin marketplace add Community-Access/accessibility-agents`, then `codex plugin add accessibility-agents@community-access`) gives the skills and the MCP server but no edit gate: Codex 0.165.0 lists `plugin_hooks` as removed and loads no hooks from a plugin. `npm run setup` gives the skills in `~/.agents/skills` and the gate in `~/.codex/hooks.json` (Codex lists all six hooks); register the server with `codex mcp add accessibility-agents -- node "<checkout>/mcp-server/dist/stdio.mjs"`. Earlier versions of that hooks file carried a `$comment` key, which Codex rejected silently; it is now `description`.
+Codex caps its skill catalog at 2 percent of the model's context window, or
+8,000 characters when the window is unknown, and the cap is configurable with
+`skills.max_context_tokens`. This package's catalog is about 870 characters.
 
-Enable these for debugging accessibility agent issues:
+**Copilot CLI and VS Code.** Read `~/.agents/skills`. A plugin install wires
+the hooks through `com.github.copilot/hooks/hooks.json`. Without the plugin,
+copy `hooks/copilot.hooks.json` to `.github/hooks/` in a repository you want
+gated: the CLI reads `.github/hooks/*.json` in the repository, and the Copilot
+cloud agent reads them from the default branch.
 
-```json
-{
-  "github.copilot.chat.agentDebugLog.enabled": true,
-  "github.copilot.chat.agentDebugLog.fileLogging.enabled": true
-}
-```
+**Gemini CLI.** Reads `~/.agents/skills`. Add `AGENTS.md` to
+`context.fileName` in settings so the contract loads, and merge
+`~/.gemini/a11y-hooks.json` into `~/.gemini/settings.json` under `hooks`.
 
-With both enabled:
+**Antigravity.** Reads global skills from `~/.gemini/config/skills`, where
+`npm run setup` copies them, and workspace skills from `.agents/skills`. It
+does not use Gemini CLI's hook events or `~/.gemini/settings.json`: its hooks
+(SessionStart, PreToolUse, PostToolUse, PreInvocation, PostInvocation, Stop)
+live in `.agents/hooks.json` or `~/.gemini/config/hooks.json`. `npm run setup`
+writes `hooks/antigravity.hooks.json` to `~/.gemini/config/hooks.json`, or, if
+that file exists, beside it as `~/.gemini/config/hooks.a11y.json` for you to
+merge its `a11y-*` entries. The gate opens when Antigravity reads the lead's
+`SKILL.md` with `view_file`; it is tested against the payloads Antigravity documents, not yet in a live Antigravity session.
 
-- Use `/troubleshoot` to analyze agent behavior directly in chat
-- Export debug sessions as JSONL for offline analysis
-- Import sessions from teammates for troubleshooting
+## Environment variables
 
-See [Agent Debug Panel Guide](guides/agent-debug-panel.md) for full details.
+Five variables, all optional, and what reads each.
 
-## Image Analysis Settings (VS Code 1.112+)
+| Variable | Read by | Effect |
+|---|---|---|
+| `A11Y_GUARD_DIR` | `hooks/guard.mjs` | Where session markers are kept; defaults to the system temporary directory |
+| `PORT` | `mcp-server/server.js` | HTTP port for the Streamable HTTP transport; default 3100 |
+| `A11Y_MCP_HOST` | `mcp-server/server.js` | Bind address; default 127.0.0.1 |
+| `A11Y_MCP_STATELESS` | `mcp-server/server.js` | Set to `1` for stateless mode (no sessions, POST only); default is stateful |
+| `GLOW_API_BASE_URL` | `mcp-server/tools/glow-tools.js` | Base URL the GLOW tools call; default `https://letitglow.app/mcp` |
 
-Enable for visual accessibility analysis:
+## Repository settings for contributors
 
-```json
-{
-  "chat.imageSupport.enabled": true,
-  "imageCarousel.explorerContextMenu.enabled": true
-}
-```
-
-This allows:
-
-- alt-text-headings to analyze actual images and compare against alt text
-- contrast-master to analyze screenshots for visual contrast issues
-- Batch image review via the carousel view
-
-## Chat Customizations Editor (VS Code 1.113+)
-
-Use the new centralized editor to manage project and profile-level AI customizations from one place:
-
-- Run `Chat: Open Chat Customizations`
-- Use the agent-type picker to switch between local agents, Copilot CLI, and Claude agent customizations
-- Create or edit instructions, prompt files, custom agents, and skills with built-in validation
-- Manage MCP servers and agent plugins from the same UI
-
-This is now the fastest way to verify whether Accessibility Agents customizations are being discovered across agent types.
-
-## MCP Across Agent Types (VS Code 1.113+)
-
-VS Code 1.113 bridges registered MCP servers into Copilot CLI and Claude agents.
-
-Practical impact for this repo:
-
-- Workspace `.vscode/mcp.json` servers can now carry across local, Copilot CLI, and Claude agent workflows
-- User-profile MCP servers configured in VS Code can be reused in CLI and Claude sessions
-- Troubleshooting missing tools should now check both MCP server state and the active agent type
-
-If you rely on local MCP servers, keep these points in mind:
-
-- Use workspace `mcp.json` when the server should travel with the repo
-- Use profile MCP configuration when the server is personal to your machine or account
-- Sandboxing is currently macOS/Linux only, not Windows
-
-## Nested Subagents (VS Code 1.113+)
-
-VS Code 1.113 adds optional nested subagent support:
-
-```json
-{
-  "chat.subagents.allowInvocationsFromSubagents": true
-}
-```
-
-This is an official VS Code capability. It is not a requirement for this repo.
-
-For Accessibility Agents, the tradeoff is:
-
-- **Reward:** nested subagents can help with intentionally designed divide-and-conquer or coordinator-worker workflows.
-- **Risk:** they can also increase wrong-agent selection, duplicate findings, latency, token usage, and debugging complexity.
-
-Repo recommendation:
-
-- Prefer explicit coordinator-worker delegation with a single top-level orchestrator.
-- Use allowlisted subagents where possible.
-- Leave nested subagents disabled by default unless a workflow is intentionally designed for recursion.
-
-In practice, bounded subagents are a net positive for this repo. Open-ended recursive delegation is not.
-
-## Integrated Browser Updates (VS Code 1.113+)
-
-The integrated browser picked up several workflow improvements that matter for accessibility testing:
-
-- Self-signed certificate trust for local HTTPS development
-- Better browser tab management via quick-open and close-all commands
-- Built-in browser tools that can share an active page with an agent when enabled
-
-Relevant settings:
-
-```json
-{
-  "workbench.browser.enableChatTools": true,
-  "workbench.browser.openLocalhostLinks": true
-}
-```
-
-Use browser tools carefully. Shared pages expose your current browser session to the agent until you revoke access.
-
-## Troubleshooting
-
-### Agents not appearing (Claude Code)
-
-Type `/agents` to see what is loaded. If agents do not appear:
-
-1. **Check file location:** Agents must be `.md` files in `.claude/agents/` (project) or `~/.claude/agents/` (global)
-2. **Check file format:** Each file must start with YAML front matter (`---` delimiters) containing `name`, `description`, and `tools`
-3. **Check character budget:** Increase `SLASH_COMMAND_TOOL_CHAR_BUDGET` (see above)
-
-### Extension not working (Claude Desktop)
-
-1. **Check installation:** Settings > Extensions in Claude Desktop
-2. **Try reinstalling:** Download latest .mcpb from Releases page
-3. **Check version:** Requires Claude Desktop 0.10.0 or later
-
-### Agents seem to miss things
-
-1. Invoke the specific specialist directly: `/aria-specialist review components/modal.tsx`
-2. Ask for a full audit: `/accessibility-lead audit the entire checkout flow`
-3. Open an issue if a pattern is consistently missed
-
-### Copilot CLI issues
-
-See the dedicated [Copilot CLI Troubleshooting Guide](guides/copilot-cli-troubleshooting.md).
-
-## Tool Alias Reference
-
-Different platforms use different tool names. Agent files may declare platform-specific tools that get mapped to standard aliases.
-
-### Copilot CLI Tool Aliases
-
-CLI uses these standard aliases. Agent declarations using compatible aliases will work:
-
-| CLI Alias | Compatible Declarations | Purpose |
-|-----------|------------------------|---------|
-| `read` | `Read`, `view`, `NotebookRead`, `readFile` | Read file contents |
-| `edit` | `Edit`, `MultiEdit`, `Write`, `NotebookEdit`, `str_replace`, `str_replace_editor`, `editFiles` | Edit files |
-| `search` | `Grep`, `Glob`, `textSearch`, `fileSearch` | Search files |
-| `execute` | `Bash`, `shell`, `powershell`, `runInTerminal` | Run shell commands |
-| `agent` | `Task`, `custom-agent`, `runSubagent` | Delegate to sub-agent |
-| `web` | `WebSearch`, `WebFetch`, `fetch` | Fetch web content |
-| `todo` | `TodoWrite` | Task management (VS Code only) |
-
-### Claude Code Tool Names
-
-Claude Code uses these native tool names:
-
-| Tool | Purpose |
-|------|---------|
-| `Read` | Read files |
-| `Edit` | Edit files |
-| `Write` | Create files |
-| `Bash` | Run shell commands |
-| `Grep` | Search file contents |
-| `Glob` | Find files by pattern |
-| `Task` | Delegate to sub-agent |
-| `WebFetch` | Fetch web content |
-
-### VS Code Extension Tool Names
-
-VS Code Copilot extension uses:
-
-| Tool | Purpose |
-|------|---------|
-| `readFile` | Read files |
-| `editFiles` | Edit files |
-| `createFile` | Create files |
-| `runInTerminal` | Run commands |
-| `textSearch` | Search contents |
-| `fileSearch` | Find files |
-| `runSubagent` | Delegate to agent |
-| `getDiagnostics` | Get editor diagnostics |
-| `askQuestions` | Prompt user for input |
-| `listDirectory` | List directory contents |
-| `getTerminalOutput` | Read terminal output |
-
-### Cross-Platform Agent Files
-
-Agent files in this project use VS Code-style tool declarations because that's the most common deployment target. When running in Copilot CLI:
-
-1. Compatible tools are mapped automatically (e.g., `readFile` → `read`)
-2. Unknown tools are silently ignored
-3. Core read/edit/search functionality works across all platforms
-
-For maximum compatibility when creating new agents, use these universal tool names:
-
-```yaml
-tools: ['read', 'edit', 'search', 'execute', 'agent']
-```
+`.claude/settings.json` points the enforcement hooks at this checkout, so the
+gate runs on its own source. `.gitignore` excludes `.agents/`, which
+`scripts/dev-link.mjs` creates locally, and `build/`, `artifacts/` and
+`.a11y-history/`, which tools write.

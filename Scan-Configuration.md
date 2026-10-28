@@ -77,4 +77,4 @@ cp templates/office-config-moderate.json .a11y-office-config.json
 cp templates/pdf-config-moderate.json .a11y-pdf-config.json
 ```
 
-See [templates/README.md](../../templates/README.md) for customization guidance.
+See [templates/README.md](../../../templates/README.md) for customization guidance.

@@ -4,6 +4,8 @@ The `scan_office_document` MCP tool scans DOCX, XLSX, and PPTX files by parsing 
 
 ## Rules by Format
 
+Each format, with its rules and key checks.
+
 | Format | Rules | Key Checks |
 |--------|-------|------------|
 | **DOCX** | 16 rules (DOCX-E*, DOCX-W*, DOCX-T*) | Alt text, headings, table headers, language, document title, color-only formatting, empty paragraphs, font sizes |
@@ -19,9 +21,9 @@ The `scan_office_document` MCP tool scans DOCX, XLSX, and PPTX files by parsing 
 /powerpoint-accessibility review slides/deck.pptx
 
 # Copilot
-@word-accessibility scan the annual report
-@excel-accessibility check the spreadsheet template
-@powerpoint-accessibility review the training presentation
+/word-accessibility scan the annual report
+/excel-accessibility check the spreadsheet template
+/powerpoint-accessibility review the training presentation
 ```
 
 ## Output Formats
