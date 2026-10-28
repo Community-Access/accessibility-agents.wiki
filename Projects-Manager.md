@@ -26,11 +26,11 @@ Use projects-manager when:
 ### GitHub Copilot (VS Code)
 
 ```text
-@projects-manager create a new project board
-@projects-manager add all open bugs to the project
-@projects-manager create a Status field with To Do, In Progress, Done
-@projects-manager set up two-week iterations starting next Monday
-@projects-manager show me all items in the current iteration
+/projects-manager create a new project board
+/projects-manager add all open bugs to the project
+/projects-manager create a Status field with To Do, In Progress, Done
+/projects-manager set up two-week iterations starting next Monday
+/projects-manager show me all items in the current iteration
 ```
 
 ### Claude Code (Terminal)
@@ -45,8 +45,8 @@ Use projects-manager when:
 ### Via GitHub Hub
 
 ```text
-@github-hub create a project board for this repo
-@github-hub show my project items
+/github-hub create a project board for this repo
+/github-hub show my project items
 ```
 
 ---
@@ -114,9 +114,9 @@ Use projects-manager when:
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Route from hub | "manage my project board" or "set up sprints" | [github-hub](github-hub.md) |
-| Issue triage | After triaging issues, add them to a project board | [issue-tracker](issue-tracker.md) |
-| PR tracking | Track pull requests through project board columns | [pr-review](pr-review.md) |
+| Route from hub | "manage my project board" or "set up sprints" | [github-hub](./github-hub.md) |
+| Issue triage | After triaging issues, add them to a project board | [issue-tracker](./issue-tracker.md) |
+| PR tracking | Track pull requests through project board columns | [pr-review](./pr-review.md) |
 
 </details>
 
@@ -124,13 +124,15 @@ Use projects-manager when:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [github-hub](github-hub.md) | Parent router -- delegates project commands here |
-| [issue-tracker](issue-tracker.md) | Triages issues that feed into project boards |
-| [pr-review](pr-review.md) | Reviews PRs that are tracked on project boards |
-| [repo-manager](repo-manager.md) | Sets up repo infrastructure that projects organize |
-| [analytics](analytics.md) | Provides metrics that inform project planning |
+| [github-hub](./github-hub.md) | Parent router -- delegates project commands here |
+| [issue-tracker](./issue-tracker.md) | Triages issues that feed into project boards |
+| [pr-review](./pr-review.md) | Reviews PRs that are tracked on project boards |
+| [repo-manager](./repo-manager.md) | Sets up repo infrastructure that projects organize |
+| [analytics](./analytics.md) | Provides metrics that inform project planning |
 
 ---
 

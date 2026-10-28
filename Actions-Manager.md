@@ -26,11 +26,11 @@ Use actions-manager when:
 ### GitHub Copilot (VS Code)
 
 ```text
-@actions-manager show recent workflow runs
-@actions-manager why did CI fail on this PR?
-@actions-manager re-run the failed jobs on run 12345
-@actions-manager show logs for the "test" job
-@actions-manager list artifacts from the latest build
+/actions-manager show recent workflow runs
+/actions-manager why did CI fail on this PR?
+/actions-manager re-run the failed jobs on run 12345
+/actions-manager show logs for the "test" job
+/actions-manager list artifacts from the latest build
 ```
 
 ### Claude Code (Terminal)
@@ -45,8 +45,8 @@ Use actions-manager when:
 ### Via GitHub Hub
 
 ```text
-@github-hub why did CI fail?
-@github-hub re-run the failed build
+/github-hub why did CI fail?
+/github-hub re-run the failed build
 ```
 
 ---
@@ -115,9 +115,9 @@ Use actions-manager when:
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Route from hub | "check CI status" or "why did the build fail" | [github-hub](github-hub.md) |
-| PR context | After diagnosing a CI failure on a PR, hand off for code review | [pr-review](pr-review.md) |
-| Issue creation | When a CI failure reveals a bug, create an issue to track it | [issue-tracker](issue-tracker.md) |
+| Route from hub | "check CI status" or "why did the build fail" | [github-hub](./github-hub.md) |
+| PR context | After diagnosing a CI failure on a PR, hand off for code review | [pr-review](./pr-review.md) |
+| Issue creation | When a CI failure reveals a bug, create an issue to track it | [issue-tracker](./issue-tracker.md) |
 
 </details>
 
@@ -125,13 +125,15 @@ Use actions-manager when:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [github-hub](github-hub.md) | Parent router -- delegates CI and workflow commands here |
-| [pr-review](pr-review.md) | Reviews PRs whose CI status this agent inspects |
-| [issue-tracker](issue-tracker.md) | Creates issues for bugs discovered through CI failures |
-| [repo-manager](repo-manager.md) | Scaffolds the workflow files that this agent monitors |
-| [security-dashboard](security-dashboard.md) | Triages security alerts that may surface through CI scans |
+| [github-hub](./github-hub.md) | Parent router -- delegates CI and workflow commands here |
+| [pr-review](./pr-review.md) | Reviews PRs whose CI status this agent inspects |
+| [issue-tracker](./issue-tracker.md) | Creates issues for bugs discovered through CI failures |
+| [repo-manager](./repo-manager.md) | Scaffolds the workflow files that this agent monitors |
+| [security-dashboard](./security-dashboard.md) | Triages security alerts that may surface through CI scans |
 
 ---
 

@@ -1,4 +1,4 @@
-# email-accessibility — Email Accessibility Specialist
+# email-accessibility - Email Accessibility Specialist
 
 > Audits HTML email templates for accessibility under email client rendering constraints. Covers table-based layout, inline styling, image blocking fallbacks, semantic structure, dark mode adaptation, and screen reader compatibility across Outlook, Gmail, and Apple Mail.
 
@@ -32,6 +32,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When email templates are identified in a web audit scope |
@@ -41,16 +43,16 @@
 ## Sample Usage
 
 ```text
-@email-accessibility Audit this MJML email template for screen reader accessibility
+/email-accessibility Audit this MJML email template for screen reader accessibility
 
-@email-accessibility Check our newsletter HTML for image blocking fallbacks and dark mode support
+/email-accessibility Check our newsletter HTML for image blocking fallbacks and dark mode support
 
-@email-accessibility Review this transactional email template for Outlook compatibility
+/email-accessibility Review this transactional email template for Outlook compatibility
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [alt-text-headings](alt-text-headings.md) - Image alt text and heading structure review
-- [contrast-master](contrast-master.md) - Color contrast verification, useful for dark mode email testing
-- [link-checker](link-checker.md) - Ambiguous link text detection in email content
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [alt-text-headings](./alt-text-headings.md) - Image alt text and heading structure review
+- [contrast-master](./contrast-master.md) - Color contrast verification, useful for dark mode email testing
+- [link-checker](./link-checker.md) - Ambiguous link text detection in email content

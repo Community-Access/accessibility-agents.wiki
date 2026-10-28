@@ -4,18 +4,22 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [github-hub](../agents/github-hub.md) | Routing and repo-wide discovery |
-| [daily-briefing](../agents/daily-briefing.md) | Multi-stream parallel collection |
-| [issue-tracker](../agents/issue-tracker.md) | Issue search queries |
-| [pr-review](../agents/pr-review.md) | Pull request search queries |
-| [analytics](../agents/analytics.md) | Repository-level data collection |
-| [insiders-a11y-tracker](../agents/insiders-a11y-tracker.md) | Accessibility commit and release tracking |
+| [github-hub](../skills/github-hub.md) | Routing and repo-wide discovery |
+| [daily-briefing](../skills/daily-briefing.md) | Multi-stream parallel collection |
+| [issue-tracker](../skills/issue-tracker.md) | Issue search queries |
+| [pr-review](../skills/pr-review.md) | Pull request search queries |
+| [analytics](../skills/analytics.md) | Repository-level data collection |
+| [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md) | Accessibility commit and release tracking |
 
 ## Search Query Patterns by Intent
 
 ### Issues
+
+Each intent, with its query pattern.
 
 | Intent | Query Pattern |
 |--------|--------------|
@@ -28,6 +32,8 @@
 
 ### Pull Requests
 
+Each intent, with its query pattern.
+
 | Intent | Query Pattern |
 |--------|--------------|
 | Awaiting your review | `review-requested:USERNAME state:open` |
@@ -36,6 +42,8 @@
 | Org-wide | `org:ORGNAME state:open` |
 
 ### Date Range Handling
+
+Each user say, with its GitHub qualifier.
 
 | User Says | GitHub Qualifier |
 |-----------|-----------------|
@@ -47,6 +55,8 @@
 
 ## Scope Narrowing
 
+Each scope, with its qualifier.
+
 | Scope | Qualifier |
 |-------|-----------|
 | Single repo | `repo:owner/name` |
@@ -56,7 +66,7 @@
 
 ## Preferences File Integration
 
-Read `.github/agents/preferences.md` before searching. Key settings:
+Read `.github/accessibility-agents/preferences.md` before searching. Key settings:
 
 | Preference Key | Effect |
 |----------------|--------|
@@ -73,6 +83,8 @@ Run independent streams simultaneously. Don't serialize calls with no dependenci
 
 ### Daily Briefing - 3 Batches
 
+Each batch, with its streams (run in parallel).
+
 | Batch | Streams (run in parallel) |
 |-------|--------------------------|
 | 1 | Issues + Pull Requests + Releases + Accessibility updates |
@@ -82,6 +94,8 @@ Run independent streams simultaneously. Don't serialize calls with no dependenci
 Batch 2 can overlap with Batch 3. Both depend on Batch 1 completing first.
 
 ### Analytics - 2 Batches
+
+Each batch, with its streams.
 
 | Batch | Streams |
 |-------|---------|
@@ -133,4 +147,4 @@ _"Assigned, @mentioned"_ - priority = highest-scoring signal only, not additive.
 
 ## Skill Location
 
-`.github/skills/github-scanning/SKILL.md`
+`skills/kb-github-scanning/SKILL.md`

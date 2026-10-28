@@ -1,62 +1,42 @@
-## Getting Started
+## Start
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
-- [Architecture](Architecture)
-- [Configuration](Configuration)
+- [Documentation](Documentation)
+- [Troubleshooting](Troubleshooting)
 
-## Agents
+## Skills
 
 - [Agents Overview](Agents-Overview)
-
-### Orchestrators
-
 - [Accessibility Lead](Agent:-Accessibility-Lead)
 - [Web Accessibility Wizard](Agent:-Web-Accessibility-Wizard)
 - [Document Accessibility Wizard](Agent:-Document-Accessibility-Wizard)
+- [Markdown Assistant](Markdown-A11y-Assistant)
+- [Developer Hub](Developer-Hub)
+- [GitHub Hub](Github-Hub)
 
-### Web Specialists
+## How it works
 
-- [Alt Text and Headings](Agent:-Alt-Text-and-Headings)
-- [ARIA Specialist](Agent:-ARIA-Specialist)
-- [Contrast Master](Agent:-Contrast-Master)
-- [Forms Specialist](Agent:-Forms-Specialist)
-- [Keyboard Navigator](Agent:-Keyboard-Navigator)
-- [Link Checker](Agent:-Link-Checker)
-- [Live Region Controller](Agent:-Live-Region-Controller)
-- [Modal Specialist](Agent:-Modal-Specialist)
-- [Tables Data Specialist](Agent:-Tables-Data-Specialist)
-
-### Document Specialists
-
-- [Word Accessibility](Agent:-Word-Accessibility)
-- [Excel Accessibility](Agent:-Excel-Accessibility)
-- [PowerPoint Accessibility](Agent:-PowerPoint-Accessibility)
-- [PDF Accessibility](Agent:-PDF-Accessibility)
-- [Office Scan Config](Agent:-Office-Scan-Config)
-- [PDF Scan Config](Agent:-PDF-Scan-Config)
-
-### Learning
-
-- [Testing Coach](Agent:-Testing-Coach)
-- [WCAG Guide](Agent:-WCAG-Guide)
+- [Architecture](Architecture)
+- [Configuration](Configuration)
+- [Hooks](Hooks)
+- [Hooks by client](Hooks-By-Client)
+- [MCP Tools](MCP-Tools)
 
 ## Scanning
 
 - [Office Scanning](Office-Scanning)
 - [PDF Scanning](PDF-Scanning)
 - [Scan Configuration](Scan-Configuration)
-- [Custom Prompts](Custom-Prompts)
 
-## Tools
+## Standards
 
-- [MCP Tools](MCP-Tools)
-- [Axe-Core Integration](Axe-Core-Integration)
-- [VPAT Generation](VPAT-Generation)
+- [Standards](Standards)
+- [WCAG](WCAG)
+- [Conformance](Conformance)
+- [Open Source Accessibility Framework](Open-Source-Accessibility-Framework)
 
-## Advanced
+## Releases
 
-- [Advanced Scanning Patterns](Advanced-Scanning-Patterns)
-- [Cross-Platform Handoff](Cross-Platform-Handoff)
-- [Platform References](Platform-References)
-- [Plugin Packaging](Plugin-Packaging)
+- [7.1](RELEASE-7.1.0)
+- [7.0](RELEASE-7.0.0)

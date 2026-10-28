@@ -1,86 +1,160 @@
-# security-dashboard
+# security-dashboard - Security Alert Triage
 
-Show a security alert summary across repositories — Dependabot vulnerability alerts and Renovate PRs — grouped by severity with per-repo tables and remediation recommendations.
+> GitHub security alerts command center -- triage Dependabot, code scanning, and secret scanning alerts entirely from the editor. Bypasses the color-dependent, focus-trapping security UI that is largely inaccessible to screen readers.
 
-## When to Use It
+---
 
-- Weekly security check to find unaddressed Dependabot alerts
-- Before a release to verify no critical vulnerabilities are unpatched
-- Tracking which repos have the most unresolved security debt
-- Getting a quick severity breakdown without navigating each repo's Security tab
+## What This Agent Is For
+
+GitHub's security tab packs three distinct scanning systems into a single interface that relies heavily on color-coded severity badges, icon-only dismiss buttons, and dropdown menus that trap focus. For screen reader users, triaging a dozen Dependabot alerts can take longer than fixing the vulnerabilities themselves.
+
+The security-dashboard brings all three scanning domains -- Dependabot alerts, code scanning alerts, and secret scanning alerts -- into a single conversational interface. Every alert can be listed, filtered, inspected, dismissed, or escalated without leaving the editor.
+
+Use security-dashboard when:
+
+- You need to review open Dependabot alerts and decide which to update or dismiss
+- A code scanning run has flagged potential vulnerabilities and you need to triage them
+- A secret has been detected in your repository and you need to assess exposure
+- You want a summary of your repository's overall security posture
+- You need to filter alerts by severity, package, or scanning tool
+- You want to dismiss alerts with a reason or create issues for follow-up
+
+---
 
 ## How to Launch It
 
-**In GitHub Copilot Chat:**
-```
-/security-dashboard owner/repo
-```
+### GitHub Copilot (VS Code)
 
-For an org:
-```
-/security-dashboard org:myorg
-```
-
-## What to Expect
-
-1. **Fetch Dependabot alerts** — Queries open vulnerability alerts with severity, package, and CVE
-2. **Fetch security-related PRs** — Finds open Dependabot and Renovate PRs
-3. **Group by severity** — Critical → High → Medium → Low → Pending
-4. **Render per-repo table** — Each repo shows counts by severity and oldest unfixed alert
-5. **Top recommendations** — Calls out critical and high-severity items that need urgent action
-
-### Severity Levels
-
-| Level | CVSS range | Action |
-|-------|-----------|--------|
-| Critical | 9.0–10.0 | Fix immediately |
-| High | 7.0–8.9 | Fix this sprint |
-| Medium | 4.0–6.9 | Plan for upcoming sprint |
-| Low | 0.1–3.9 | Address when possible |
-
-### Sample Output
-
-```
-Security Dashboard — org:myorg (2 repos)
-─────────────────────────────────────────
-Repo                  Critical  High  Medium  Low  Pending PRs
-────────────────────  ────────  ────  ──────  ───  ───────────
-owner/auth-app        1         2     4       0    3 Dependabot PRs
-owner/docs-site       0         0     1       2    0
-
-⚠ Critical — owner/auth-app
-  lodash < 4.17.21 — Prototype pollution (CVE-2021-23337)
-  Opened 14 days ago — no action taken
-
-High — owner/auth-app  
-  semver < 5.7.2 — ReDoS vulnerability (CVE-2022-25883)
-  jsonwebtoken ≤ 8.5.1 — Secret disclosure (CVE-2022-23529)
-  Pending Dependabot PR: #104
+```text
+/security-dashboard show all open security alerts
+/security-dashboard list critical Dependabot alerts
+/security-dashboard triage code scanning results
+/security-dashboard check for exposed secrets
+/security-dashboard summarize security posture for this repo
 ```
 
-### Dependabot PR Status
+### Claude Code (Terminal)
 
-The agent also shows:
-- Open Dependabot or Renovate PRs and their CI status
-- PRs where auto-merge is enabled vs. blocked
-- Oldest open security PR (a PR older than 30 days is flagged)
-
-## Example Variations
-
-```
-/security-dashboard owner/repo                # One repo
-/security-dashboard org:myorg                 # All org repos
-/security-dashboard critical only             # Only critical alerts
-/security-dashboard owner/repo with prs       # Include PR list
+```bash
+/security-dashboard show dependabot alerts
+/security-dashboard list code scanning alerts
+/security-dashboard check secret scanning
+/security-dashboard security summary
 ```
 
-## Connected Agents
+### Via GitHub Hub
 
-| Agent | Role |
-|-------|------|
-| daily-briefing agent | Executes this prompt |
+```text
+/github-hub check security alerts
+/github-hub are there any exposed secrets?
+```
 
-## Related Prompts
+---
 
-- [daily-briefing](daily-briefing.md) — full briefing that includes security summary
-- [ci-status](ci-status.md) — CI health including security scan workflows
+## Capabilities
+
+<details>
+<summary>Expand full capability reference</summary>
+
+| Category | What it does | API |
+|----------|-------------|-----|
+| **Dependabot alerts** | List, filter, inspect, dismiss, and reopen Dependabot alerts | REST API Dependabot alerts |
+| **Dependabot details** | Show CVE, severity, affected package, patched version, and advisory link | REST API alert details |
+| **Code scanning alerts** | List, filter, inspect, and dismiss code scanning results | REST API code scanning alerts |
+| **Code scanning details** | Show rule ID, severity, file location, and suggested fix | REST API alert instances |
+| **Secret scanning alerts** | List, filter, inspect, and resolve secret scanning detections | REST API secret scanning alerts |
+| **Secret details** | Show secret type, commit, file path, and exposure timeline | REST API alert details |
+| **Severity filtering** | Filter any alert type by critical, high, medium, or low severity | Query parameters |
+| **Dismissal with reason** | Dismiss alerts with a documented reason (false positive, won't fix, used in tests) | REST API dismiss endpoint |
+| **Security summary** | Aggregate counts across all three domains with severity breakdown | Combined queries |
+| **Issue escalation** | Create a tracking issue for alerts that need follow-up work | Handoff to issue-tracker |
+
+</details>
+
+---
+
+## What to Expect - Step by Step
+
+### Full Security Review
+
+1. **Overview scan:**
+
+   ```text
+    Fetching security alerts for acme/backend...
+    Dependabot: 3 critical, 5 high, 12 medium
+    Code scanning: 1 high, 4 medium
+    Secret scanning: 1 active alert
+   ```
+
+2. **Dependabot triage.** The agent lists critical alerts first, showing the vulnerable package, current version, patched version, and CVE summary. For each alert, you decide: update, dismiss (with reason), or create an issue.
+
+3. **Code scanning review.** Each alert is shown with its rule name, severity, file location, and a snippet of the flagged code. You can dismiss false positives or mark alerts for fix.
+
+4. **Secret scanning response.** Active secret alerts are shown with the secret type, the commit that introduced it, and whether the secret is still present in HEAD. The agent guides you through revocation steps.
+
+5. **Summary report.** The agent produces a final tally: alerts resolved, alerts remaining, and recommended next actions.
+
+### Triaging Dependabot Alerts
+
+1. The agent lists all open alerts sorted by severity (critical first)
+2. For each alert, it shows the package name, vulnerability description, and fix availability
+3. You can dismiss with a reason: "false positive," "used in tests," or "risk accepted"
+4. For alerts with available patches, the agent shows the upgrade path
+5. Alerts needing code changes are escalated to issue-tracker
+
+### Responding to a Secret Leak
+
+1. The agent shows the secret type (API key, token, password) and where it was committed
+2. It reports whether the secret is still present in the current branch
+3. The agent provides revocation guidance specific to the secret type
+4. After revocation, the agent helps you resolve the alert
+
+---
+
+## Handoffs
+
+<details>
+<summary>Expand agent connections</summary>
+
+| Handoff | When | Agent |
+|---------|------|-------|
+| Route from hub | "check security" or "any vulnerabilities?" | [github-hub](./github-hub.md) |
+| PR for fix | After identifying a vulnerability, review the fix PR | [pr-review](./pr-review.md) |
+| Issue tracking | Create tracking issues for alerts requiring code changes | [issue-tracker](./issue-tracker.md) |
+
+</details>
+
+---
+
+## Related Agents
+
+Each agent, with its relationship.
+
+| Agent | Relationship |
+|-------|-------------|
+| [github-hub](./github-hub.md) | Parent router -- delegates security commands here |
+| [pr-review](./pr-review.md) | Reviews PRs that fix security vulnerabilities |
+| [issue-tracker](./issue-tracker.md) | Tracks issues created from security alerts |
+| [actions-manager](./actions-manager.md) | Monitors CI runs that include security scanning steps |
+| [repo-manager](./repo-manager.md) | Configures Dependabot and security scanning workflows |
+
+---
+
+## Troubleshooting
+
+<details>
+<summary>Show troubleshooting help</summary>
+
+**"No Dependabot alerts found."**
+Dependabot must be enabled for the repository. Check Settings > Code security and analysis. If it was just enabled, alerts may take a few minutes to appear.
+
+**"Code scanning alerts are empty."**
+Code scanning requires a configured workflow (e.g., CodeQL). Ask repo-manager to scaffold a code scanning workflow if none exists.
+
+**"Secret scanning is not available."**
+Secret scanning is available on public repos and on private repos with GitHub Advanced Security. Check your plan and settings.
+
+**"I dismissed an alert by mistake."**
+Use "show dismissed alerts" to find it, then "reopen alert #N" to restore it.
+
+</details>

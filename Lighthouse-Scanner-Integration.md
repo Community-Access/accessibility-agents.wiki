@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Run Lighthouse CI
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12
         with:
@@ -69,6 +69,8 @@ jobs:
 ```
 
 ### Lighthouse CI Action Inputs
+
+Each input, with its required and description.
 
 | Input | Required | Description |
 |-------|----------|-------------|
@@ -86,6 +88,7 @@ jobs:
 The `lighthouse-bridge` is a hidden helper agent that bridges Lighthouse CI data into the agent ecosystem. It is not user-invokable -- other agents call it automatically.
 
 **What it does:**
+
 - Detects Lighthouse CI workflows and `lighthouserc.*` config files
 - Parses Lighthouse accessibility reports (overall score and individual audit failures)
 - Maps Lighthouse weight-based severity to the agent model (Critical/Serious/Moderate/Minor)
@@ -109,6 +112,8 @@ Discovers Lighthouse-related issues and tracks Lighthouse accessibility score ch
 Reports Lighthouse score regressions in the CI Scanner section and surfaces new Lighthouse-identified issues.
 
 ## Confidence Model
+
+Each source, with its confidence.
 
 | Sources | Confidence |
 |---------|------------|
@@ -151,6 +156,6 @@ Lighthouse runs a subset of axe-core rules for its accessibility category. Key a
 ## Related
 
 - [Lighthouse CI GitHub Action](https://github.com/treosh/lighthouse-ci-action) -- the CI action
-- [lighthouse-scanner Skill](../skills/lighthouse-scanner.md) -- knowledge domain reference
-- [lighthouse-bridge Agent](../agents/lighthouse-bridge.md) -- agent documentation
-- [web-accessibility-wizard](../agents/web-accessibility-wizard.md) -- primary consumer of lighthouse-bridge data
+- [lighthouse-scanner Skill](../knowledge-domains/lighthouse-scanner.md) -- knowledge domain reference
+- [lighthouse-bridge Agent](../skills/lighthouse-bridge.md) -- agent documentation
+- [web-accessibility-wizard](../skills/web-accessibility-wizard.md) -- primary consumer of lighthouse-bridge data

@@ -13,17 +13,18 @@
 - Migrating from legacy `__gestures` dicts to `@script` decorators
 - Adding settings panels, configuration persistence, or extension points
 - Reviewing addon code for common anti-patterns (main thread blocking, monkey-patching, missing nextHandler)
+- Migrating addons to NVDA 2026.1 (64-bit Python 3.13 transition, 32-bit DLL recompilation, API breaking changes)
 
 ## What It Does NOT Do
 
 - Does not build wxPython GUI layouts (routes to wxpython-specialist)
 - Does not perform screen reader testing (routes to desktop-a11y-testing-coach)
 - Does not handle web or document accessibility auditing
-- Does not implement platform accessibility APIs directly (routes to desktop-a11y-specialist for UIA, MSAA, ATK)
+- Does not implement platform accessibility APIs directly (routes to desktop-a11y-specialist for UIA, MSAA, NSAccessibility)
 
 ## Accessibility Audit Mode
 
-When asked to audit NVDA addon code, the agent uses 16 structured detection rules (NVDA-001 through NVDA-016) covering:
+When asked to audit NVDA addon code, the agent uses 18 structured detection rules (NVDA-001 through NVDA-018) covering:
 
 | Rule Range | What It Covers |
 |---|---|
@@ -33,6 +34,8 @@ When asked to audit NVDA addon code, the agent uses 16 structured detection rule
 | NVDA-010 | Serious: Background thread UI updates without wx.CallAfter() |
 | NVDA-011..012 | Moderate/Minor: Missing check() on drivers, bare except clauses |
 | NVDA-013..016 | Serious/Minor/Moderate: Incompatible versions, missing SHA256, wrong config pattern, secure mode vulnerability |
+| NVDA-017 | Critical: 32-bit native library on 64-bit NVDA (2026.1+) |
+| NVDA-018 | Serious: minimumNVDAVersion below 2019.3.0 (Python 3 floor) |
 
 Returns a structured report with NVDA source file references, expected behavior, and specific code fixes.
 
@@ -47,18 +50,21 @@ Returns a structured report with NVDA source file references, expected behavior,
 - "Migrate my addon from the legacy __gestures dict to @script decorators"
 - "Add internationalization support to my addon"
 - "My addon works in NVDA 2024.1 but crashes in 2025.1"
+- "My addon ships a 32-bit DLL -- how do I migrate to NVDA 2026.1?"
 - "Write a braille display driver stub for a new HID device"
 
 ## Skills Used
 
+Each skill, with its purpose.
+
 | Skill | Purpose |
 |-------|----------|
-| [python-development](../skills/python-development.md) | Python packaging, testing, pyproject.toml patterns |
+| [python-development](../knowledge-domains/python-development.md) | Python packaging, testing, pyproject.toml patterns |
 
 ## Related Agents
 
-- [wxpython-specialist](wxpython-specialist.md) -- routes here for addon GUI components (settings panels, dialogs)
-- [desktop-a11y-specialist](desktop-a11y-specialist.md) -- routes here for platform API understanding (how NVDA interacts with UIA/MSAA)
-- [desktop-a11y-testing-coach](desktop-a11y-testing-coach.md) -- bidirectional: build then test with NVDA
-- [a11y-tool-builder](a11y-tool-builder.md) -- routes here for building scanning tools into addons
-- [developer-hub](developer-hub.md) -- routes here for NVDA addon development tasks
+- [wxpython-specialist](./wxpython-specialist.md) -- routes here for addon GUI components (settings panels, dialogs)
+- [desktop-a11y-specialist](./desktop-a11y-specialist.md) -- routes here for platform API understanding (how NVDA interacts with UIA/MSAA)
+- [desktop-a11y-testing-coach](./desktop-a11y-testing-coach.md) -- bidirectional: build then test with NVDA
+- [a11y-tool-builder](./a11y-tool-builder.md) -- routes here for building scanning tools into addons
+- [developer-hub](./developer-hub.md) -- routes here for NVDA addon development tasks

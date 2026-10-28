@@ -43,13 +43,15 @@
 
 ## Skills Used
 
+Each skill, with its purpose.
+
 | Skill | Purpose |
 |-------|---------|
-| [python-development](../skills/python-development.md) | Python patterns, packaging, testing for tool development |
+| [python-development](../knowledge-domains/python-development.md) | Python patterns, packaging, testing for tool development |
 
 ## Related Agents
 
-- [python-specialist](python-specialist.md) -- bidirectional handoffs for tool code needing Python expertise
-- [developer-hub](developer-hub.md) -- routes here for tool building tasks
-- [document-accessibility-wizard](document-accessibility-wizard.md) -- reference implementation for document scanning
-- [web-accessibility-wizard](web-accessibility-wizard.md) -- reference implementation for web scanning
+- [python-specialist](./python-specialist.md) -- bidirectional handoffs for tool code needing Python expertise
+- [developer-hub](./developer-hub.md) -- routes here for tool building tasks
+- [document-accessibility-wizard](./document-accessibility-wizard.md) -- reference implementation for document scanning
+- [web-accessibility-wizard](./web-accessibility-wizard.md) -- reference implementation for web scanning

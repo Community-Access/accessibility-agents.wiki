@@ -1,4 +1,4 @@
-# web-component-specialist — Web Component Accessibility Specialist
+# web-component-specialist - Web Component Accessibility Specialist
 
 > Audits web components (custom elements, Shadow DOM) for accessibility. Covers ElementInternals API, cross-shadow ARIA delegation, slot-based composition, form-associated custom elements, and shadow DOM focus management.
 
@@ -30,6 +30,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When custom elements are detected during a web audit |
@@ -40,16 +42,16 @@
 ## Sample Usage
 
 ```text
-@web-component-specialist Audit this custom dropdown component for shadow DOM accessibility
+/web-component-specialist Audit this custom dropdown component for shadow DOM accessibility
 
-@web-component-specialist Check if our Lit-based form controls use ElementInternals correctly
+/web-component-specialist Check if our Lit-based form controls use ElementInternals correctly
 
-@web-component-specialist Review ARIA delegation in our design system's custom elements
+/web-component-specialist Review ARIA delegation in our design system's custom elements
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [aria-specialist](aria-specialist.md) - Deep ARIA pattern expertise for complex widget roles
-- [keyboard-navigator](keyboard-navigator.md) - Focus management and keyboard interaction auditing
-- [forms-specialist](forms-specialist.md) - Form accessibility, complementary for form-associated custom elements
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [aria-specialist](./aria-specialist.md) - Deep ARIA pattern expertise for complex widget roles
+- [keyboard-navigator](./keyboard-navigator.md) - Focus management and keyboard interaction auditing
+- [forms-specialist](./forms-specialist.md) - Form accessibility, complementary for form-associated custom elements

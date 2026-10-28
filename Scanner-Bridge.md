@@ -63,13 +63,15 @@ The scanner-bridge returns structured JSON:
 
 ## Platform Availability
 
+Each platform, with its file and tools.
+
 | Platform | File | Tools |
 |----------|------|-------|
-| GitHub Copilot | `.github/agents/scanner-bridge.agent.md` | `github/*`, fetch, readFile, textSearch |
-| Claude Code | `.claude/agents/scanner-bridge.md` | Read, Grep, Glob, WebFetch, GitHub |
+| GitHub Copilot | `skills/scanner-bridge/SKILL.md` | `github/*`, fetch, readFile, textSearch |
+| Claude Code | `skills/scanner-bridge/SKILL.md` | Read, Grep, Glob, WebFetch, GitHub |
 
 ## Related
 
 - [GitHub Accessibility Scanner Integration](../tools/github-a11y-scanner-integration.md) -- full setup and configuration guide
-- [github-a11y-scanner Skill](../skills/github-a11y-scanner.md) -- knowledge domain reference
-- [web-accessibility-wizard](web-accessibility-wizard.md) -- the primary consumer of scanner-bridge data
+- [github-a11y-scanner Skill](../knowledge-domains/github-a11y-scanner.md) -- knowledge domain reference
+- [web-accessibility-wizard](./web-accessibility-wizard.md) -- the primary consumer of scanner-bridge data

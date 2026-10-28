@@ -4,16 +4,20 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [developer-hub](../agents/developer-hub.md) | Reference data for routing and scaffolding decisions |
-| [python-specialist](../agents/python-specialist.md) | Python version reference, pyproject.toml patterns, PyInstaller modes, common pitfalls |
-| [wxpython-specialist](../agents/wxpython-specialist.md) | wxPython sizer/event/threading cheat sheets, desktop accessibility essentials |
-| [desktop-a11y-specialist](../agents/desktop-a11y-specialist.md) | Desktop accessibility API reference, screen reader interaction model |
-| [desktop-a11y-testing-coach](../agents/desktop-a11y-testing-coach.md) | Testing quick reference, pywinauto patterns |
-| [a11y-tool-builder](../agents/a11y-tool-builder.md) | Python packaging and testing patterns for tool development |
+| [developer-hub](../skills/developer-hub.md) | Reference data for routing and scaffolding decisions |
+| [python-specialist](../skills/python-specialist.md) | Python version reference, pyproject.toml patterns, PyInstaller modes, common pitfalls |
+| [wxpython-specialist](../skills/wxpython-specialist.md) | wxPython sizer/event/threading cheat sheets, desktop accessibility essentials |
+| [desktop-a11y-specialist](../skills/desktop-a11y-specialist.md) | Desktop accessibility API reference, screen reader interaction model |
+| [desktop-a11y-testing-coach](../skills/desktop-a11y-testing-coach.md) | Testing quick reference, pywinauto patterns |
+| [a11y-tool-builder](../skills/a11y-tool-builder.md) | Python packaging and testing patterns for tool development |
 
 ## What It Contains
+
+Each section, with its content.
 
 | Section | Content |
 |---------|---------|

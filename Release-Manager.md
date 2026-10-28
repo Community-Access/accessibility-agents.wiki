@@ -26,11 +26,11 @@ Use release-manager when:
 ### GitHub Copilot (VS Code)
 
 ```text
-@release-manager create a release for v3.0.0
-@release-manager generate release notes since v2.5.0
-@release-manager upload build artifacts to the latest release
-@release-manager promote the v3.0.0-rc.1 pre-release to stable
-@release-manager list all releases for this repo
+/release-manager create a release for v3.0.0
+/release-manager generate release notes since v2.5.0
+/release-manager upload build artifacts to the latest release
+/release-manager promote the v3.0.0-rc.1 pre-release to stable
+/release-manager list all releases for this repo
 ```
 
 ### Claude Code (Terminal)
@@ -45,8 +45,8 @@ Use release-manager when:
 ### Via GitHub Hub
 
 ```text
-@github-hub create a new release
-@github-hub upload a binary to the latest release
+/github-hub create a new release
+/github-hub upload a binary to the latest release
 ```
 
 ---
@@ -116,9 +116,9 @@ Use release-manager when:
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Route from hub | "create a release" or "publish a new version" | [github-hub](github-hub.md) |
-| PR review | Review the final PR before cutting a release | [pr-review](pr-review.md) |
-| Issue tracking | Close milestone issues associated with a release | [issue-tracker](issue-tracker.md) |
+| Route from hub | "create a release" or "publish a new version" | [github-hub](./github-hub.md) |
+| PR review | Review the final PR before cutting a release | [pr-review](./pr-review.md) |
+| Issue tracking | Close milestone issues associated with a release | [issue-tracker](./issue-tracker.md) |
 
 </details>
 
@@ -126,13 +126,15 @@ Use release-manager when:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [github-hub](github-hub.md) | Parent router -- delegates release commands here |
-| [pr-review](pr-review.md) | Reviews PRs that are included in a release |
-| [issue-tracker](issue-tracker.md) | Tracks issues resolved in each release |
-| [repo-manager](repo-manager.md) | Scaffolds changelog format and release workflows |
-| [actions-manager](actions-manager.md) | Monitors CI runs that produce release artifacts |
+| [github-hub](./github-hub.md) | Parent router -- delegates release commands here |
+| [pr-review](./pr-review.md) | Reviews PRs that are included in a release |
+| [issue-tracker](./issue-tracker.md) | Tracks issues resolved in each release |
+| [repo-manager](./repo-manager.md) | Scaffolds changelog format and release workflows |
+| [actions-manager](./actions-manager.md) | Monitors CI runs that produce release artifacts |
 
 ---
 

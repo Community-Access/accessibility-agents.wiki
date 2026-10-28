@@ -1,4 +1,4 @@
-# performance-accessibility — Performance Accessibility Specialist
+# performance-accessibility - Performance Accessibility Specialist
 
 > Audits the intersection of web performance optimization and accessibility. Covers lazy loading announcements, skeleton screen semantics, Cumulative Layout Shift impact on assistive technology, code splitting with accessible loading states, and progressive enhancement patterns.
 
@@ -30,6 +30,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When performance-related accessibility issues are detected |
@@ -40,16 +42,16 @@
 ## Sample Usage
 
 ```text
-@performance-accessibility Audit lazy loading and skeleton screens in our product listing page
+/performance-accessibility Audit lazy loading and skeleton screens in our product listing page
 
-@performance-accessibility Check if our infinite scroll implementation has a keyboard alternative
+/performance-accessibility Check if our infinite scroll implementation has a keyboard alternative
 
-@performance-accessibility Review the CLS impact of our hero image loading on screen reader users
+/performance-accessibility Review the CLS impact of our hero image loading on screen reader users
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [live-region-controller](live-region-controller.md) - Reviews live region announcements for dynamic content
-- [keyboard-navigator](keyboard-navigator.md) - Focus management during content loading and layout shifts
-- [aria-specialist](aria-specialist.md) - ARIA patterns for loading states and busy indicators
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [live-region-controller](./live-region-controller.md) - Reviews live region announcements for dynamic content
+- [keyboard-navigator](./keyboard-navigator.md) - Focus management during content loading and layout shifts
+- [aria-specialist](./aria-specialist.md) - ARIA patterns for loading states and busy indicators

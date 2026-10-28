@@ -1,4 +1,4 @@
-# accessibility-regression-detector — Accessibility Regression Detector
+# accessibility-regression-detector - Accessibility Regression Detector
 
 > Detects accessibility regressions by comparing audit results across commits, branches, or time periods. Tracks score trends, classifies issues as new/fixed/persistent/regressed, and integrates with CI pipelines for automated regression detection.
 
@@ -33,6 +33,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When audit results need comparison against a previous baseline |
@@ -43,15 +45,15 @@
 ## Sample Usage
 
 ```text
-@accessibility-regression-detector Compare the current audit against last month's baseline
+/accessibility-regression-detector Compare the current audit against last month's baseline
 
-@accessibility-regression-detector Check for accessibility regressions in the feature/checkout branch
+/accessibility-regression-detector Check for accessibility regressions in the feature/checkout branch
 
-@accessibility-regression-detector Track our remediation progress since the Q1 audit
+/accessibility-regression-detector Track our remediation progress since the Q1 audit
 ```
 
 ## Related
 
-- [web-accessibility-wizard](web-accessibility-wizard.md) - Runs full web audits that produce the reports this agent compares
-- [ci-accessibility](ci-accessibility.md) - Sets up CI pipelines for automated regression detection
-- [accessibility-lead](accessibility-lead.md) - Coordinates full accessibility audits and triages regression findings
+- [web-accessibility-wizard](./web-accessibility-wizard.md) - Runs full web audits that produce the reports this agent compares
+- [ci-accessibility](./ci-accessibility.md) - Sets up CI pipelines for automated regression detection
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full accessibility audits and triages regression findings

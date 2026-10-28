@@ -1,4 +1,4 @@
-# media-accessibility — Media Accessibility Specialist
+# media-accessibility - Media Accessibility Specialist
 
 > Audits video, audio, and streaming media for accessibility. Covers captions (WebVTT, SRT, TTML), audio descriptions, transcripts, accessible media player controls, live captioning, and WCAG 1.2.x time-based media criteria.
 
@@ -31,6 +31,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When media elements are detected during a web audit |
@@ -40,16 +42,16 @@
 ## Sample Usage
 
 ```text
-@media-accessibility Audit video captions and player controls on our course page
+/media-accessibility Audit video captions and player controls on our course page
 
-@media-accessibility Check if our podcast page has transcripts for all episodes
+/media-accessibility Check if our podcast page has transcripts for all episodes
 
-@media-accessibility Review audio description availability for our product demo videos
+/media-accessibility Review audio description availability for our product demo videos
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [aria-specialist](aria-specialist.md) - ARIA patterns for custom media player controls
-- [keyboard-navigator](keyboard-navigator.md) - Keyboard interaction for media player controls
-- [live-region-controller](live-region-controller.md) - Live region announcements for media state changes
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [aria-specialist](./aria-specialist.md) - ARIA patterns for custom media player controls
+- [keyboard-navigator](./keyboard-navigator.md) - Keyboard interaction for media player controls
+- [live-region-controller](./live-region-controller.md) - Live region announcements for media state changes

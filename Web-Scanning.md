@@ -4,12 +4,16 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [web-accessibility-wizard](../agents/web-accessibility-wizard.md) | Page scanning, URL crawling, audit orchestration |
-| [cross-page-analyzer](../agents/cross-page-analyzer.md) | Page inventory and cross-page pattern detection |
+| [web-accessibility-wizard](../skills/web-accessibility-wizard.md) | Page scanning, URL crawling, audit orchestration |
+| [cross-page-analyzer](../skills/cross-page-analyzer.md) | Page inventory and cross-page pattern detection |
 
 ## Supported Audit Methods
+
+Each method, with tool and when to use.
 
 | Method | Tool | When to Use |
 |--------|------|-------------|
@@ -23,19 +27,21 @@ Issues found by **both** axe-core and code review are automatically upgraded to 
 
 ```bash
 # Single page - WCAG 2.2 AA
-npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa
+npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa
 
 # Save results to JSON
-npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa --save ACCESSIBILITY-SCAN.json
+npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --save ACCESSIBILITY-SCAN.json
 
 # Multiple pages
-npx @axe-core/cli <URL1> <URL2> <URL3> --tags wcag2a,wcag2aa,wcag21a,wcag21aa --save ACCESSIBILITY-SCAN.json
+npx @axe-core/cli <URL1> <URL2> <URL3> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --save ACCESSIBILITY-SCAN.json
 
-# Headless Chrome
-npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa --chrome-flags="--headless --no-sandbox"
+# Headless Chrome is the default; pass extra Chrome flags, comma-separated
+npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --chrome-options="no-sandbox"
 ```
 
 ### Tag Reference
+
+Each tag, with its standard.
 
 | Tag | Standard |
 |-----|----------|
@@ -43,7 +49,7 @@ npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa --chrome-flags="-
 | `wcag2aa` | WCAG 2.0 Level AA |
 | `wcag21a` | WCAG 2.1 Level A |
 | `wcag21aa` | WCAG 2.1 Level AA |
-| `wcag22aa` | WCAG 2.2 Level AA |
+| `wcag22aa` | WCAG 2.2 Level AA (in axe-core 4.14, only `target-size`; it runs only when this tag is listed) |
 | `best-practice` | Best practices (not required by WCAG) |
 
 ## Screenshot Capture
@@ -62,6 +68,8 @@ npx capture-website-cli "<URL>" --output="screenshots/<page>-mobile.png" --full-
 ## Page Discovery
 
 ### Crawl Depth Modes
+
+Each mode, with its behavior and cap.
 
 | Mode | Behavior | Cap |
 |------|----------|-----|
@@ -84,6 +92,8 @@ curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
 - Cap at 50 pages unless overridden
 
 ## Framework Detection
+
+Each indicator, with its framework.
 
 | Indicator | Framework |
 |-----------|-----------|
@@ -114,7 +124,7 @@ curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
   "profile": "standard",
   "wcagLevel": "AA",
   "wcagVersion": "2.2",
-  "axeTags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+  "axeTags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
   "maxPages": 50,
   "screenshots": false,
   "framework": "auto",
@@ -127,6 +137,8 @@ curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
 
 ### Scan Profiles
 
+Each profile, with its thoroughness.
+
 | Profile | Thoroughness |
 |---------|-------------|
 | Quick | Errors and critical issues only (phases 1, 3, 4, 9) |
@@ -135,4 +147,4 @@ curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
 
 ## Skill Location
 
-`.github/skills/web-scanning/SKILL.md`
+`skills/kb-web-scanning/SKILL.md`

@@ -4,14 +4,16 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [analytics](../agents/analytics.md) | Health scoring, velocity metrics, bottleneck detection |
-| [daily-briefing](../agents/daily-briefing.md) | Priority scoring for morning triage |
-| [issue-tracker](../agents/issue-tracker.md) | Issue priority scoring and delta tracking |
-| [pr-review](../agents/pr-review.md) | PR priority scoring |
-| [repo-admin](../agents/repo-admin.md) | Repo health assessments |
-| [insiders-a11y-tracker](../agents/insiders-a11y-tracker.md) | Change impact scoring |
+| [analytics](../skills/analytics.md) | Health scoring, velocity metrics, bottleneck detection |
+| [daily-briefing](../skills/daily-briefing.md) | Priority scoring for morning triage |
+| [issue-tracker](../skills/issue-tracker.md) | Issue priority scoring and delta tracking |
+| [pr-review](../skills/pr-review.md) | PR priority scoring |
+| [repo-admin](../skills/repo-admin.md) | Repo health assessments |
+| [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md) | Change impact scoring |
 
 ## Repository Health Score
 
@@ -42,6 +44,8 @@ Floor: 0
 
 ## Score Grades
 
+Each score, with its grade and meaning.
+
 | Score | Grade | Meaning |
 |-------|-------|---------|
 | 90-100 | A | Excellent - healthy, minimal issues |
@@ -53,6 +57,8 @@ Floor: 0
 ## Priority Scoring
 
 ### Issues
+
+Each signal, with its points.
 
 | Signal | Points |
 |--------|--------|
@@ -68,6 +74,8 @@ Floor: 0
 
 ### Pull Requests
 
+Each signal, with its points.
+
 | Signal | Points |
 |--------|--------|
 | Review requested | +5 |
@@ -81,6 +89,8 @@ Floor: 0
 
 ## Confidence Levels
 
+Each level, with when to use.
+
 | Level | When to Use |
 |-------|------------|
 | **High** | Multiple corroborating signals, definitively observed |
@@ -88,6 +98,8 @@ Floor: 0
 | **Low** | Possible pattern - flag for human review, no score deduction |
 
 ## Delta Tracking
+
+Each status, with its definition.
 
 | Status | Definition |
 |--------|-----------|
@@ -100,6 +112,8 @@ Floor: 0
 
 ## Velocity Metrics
 
+Each metric, with its healthy, warning and critical.
+
 | Metric | Healthy | Warning | Critical |
 |--------|---------|---------|---------|
 | PR merge rate | >3/week | 1-3/week | <1/week |
@@ -109,6 +123,8 @@ Floor: 0
 | CI reliability (7-day) | >95% | 80-95% | <80% |
 
 ## Bottleneck Categories
+
+Each category, with its signals.
 
 | Category | Signals |
 |----------|---------|
@@ -121,6 +137,8 @@ Floor: 0
 
 ## Trend Classification
 
+Each trend, with its definition.
+
 | Trend | Definition |
 |-------|-----------|
 | Improving | Score up 5+ points vs previous report |
@@ -130,4 +148,4 @@ Floor: 0
 
 ## Skill Location
 
-`.github/skills/github-analytics-scoring/SKILL.md`
+`skills/kb-github-analytics-scoring/SKILL.md`

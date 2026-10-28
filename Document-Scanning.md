@@ -4,12 +4,16 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [document-accessibility-wizard](../agents/document-accessibility-wizard.md) | Discovery and delegation for all document scans |
-| [document-inventory](../agents/document-inventory.md) | Building file inventories and detecting changed files |
+| [document-accessibility-wizard](../skills/document-accessibility-wizard.md) | Discovery and delegation for all document scans |
+| [document-inventory](../skills/document-inventory.md) | Building file inventories and detecting changed files |
 
 ## Supported File Types
+
+Each extension, with its type and sub-agent.
 
 | Extension | Type | Sub-Agent |
 |-----------|------|-----------|
@@ -30,10 +34,10 @@ Get-ChildItem -Path "<folder>" -File -Include *.docx,*.xlsx,*.pptx,*.pdf,*.epub
 # Recursive - excluding temp and lock files
 Get-ChildItem -Path "<folder>" -File -Include *.docx,*.xlsx,*.pptx,*.pdf,*.epub -Recurse |
   Where-Object { $_.Name -notlike '~$*' -and $_.Name -notlike '*.tmp' -and $_.Name -notlike '*.bak' } |
-  Where-Object { $_.FullName -notmatch '[\\/](\.git|node_modules|__pycache__|\.vscode)[\\/]' }
+  Where-Object { $_.FullName -notmatch '(?:[\\/])(?:\.git|node_modules|__pycache__|\.vscode)(?:[\\/])' }
 ```
 
-### Bash (macOS / Linux)
+### Bash (macOS)
 
 ```bash
 # Recursive
@@ -70,6 +74,8 @@ Get-ChildItem -Path "<folder>" -Recurse -File -Include *.docx,*.xlsx,*.pptx,*.pd
 
 ## Scan Profiles
 
+Each profile, with severities reported and use case.
+
 | Profile | Severities Reported | Use Case |
 |---------|---------------------|----------|
 | **Strict** | Error, Warning, Tip | Public-facing or legally required documents |
@@ -77,6 +83,8 @@ Get-ChildItem -Path "<folder>" -Recurse -File -Include *.docx,*.xlsx,*.pptx,*.pd
 | **Minimal** | Error only | Triaging large document libraries |
 
 ## Configuration Files
+
+Each file, with its controls.
 
 | File | Controls |
 |------|---------|
@@ -100,4 +108,4 @@ When delegating to a format-specific sub-agent, always provide:
 
 ## Skill Location
 
-`.github/skills/document-scanning/SKILL.md`
+`skills/kb-document-scanning/SKILL.md`

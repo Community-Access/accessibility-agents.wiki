@@ -16,7 +16,7 @@ Default location: `.a11y-epub-config.json` in the workspace root.
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/taylorarndt/a11y-agent-team/main/schemas/epub-scan-config.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Community-Access/accessibility-agents/main/.github/schemas/epub-config.schema.json",
   "version": "1.0",
   "description": "Moderate profile - errors and warnings",
   "epub": {
@@ -29,6 +29,8 @@ Default location: `.a11y-epub-config.json` in the workspace root.
 ```
 
 ### Fields
+
+Each field, with its type, default and description.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
@@ -55,11 +57,13 @@ Copy-Item templates\epub-config-moderate.json .a11y-epub-config.json
 ```
 
 ```bash
-# macOS / Linux
+# macOS
 cp templates/epub-config-moderate.json .a11y-epub-config.json
 ```
 
 ## All Configurable Rules
+
+Each rule ID, with its name, default severity and WCAG SC.
 
 | Rule ID | Name | Default Severity | WCAG SC |
 |---------|------|-----------------|---------|
@@ -96,7 +100,9 @@ To exclude EPUB-T002 and EPUB-T003 from all scans:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [epub-accessibility](epub-accessibility.md) | Reads this config during every ePub scan |
-| [document-accessibility-wizard](document-accessibility-wizard.md) | Invokes this agent during Phase 0 config setup |
+| [epub-accessibility](./epub-accessibility.md) | Reads this config during every ePub scan |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | Invokes this agent during Phase 0 config setup |

@@ -19,13 +19,15 @@
 
 ## Team Members
 
+Each agent, with its expertise.
+
 | Agent | Expertise |
 |-------|-----------|
-| [python-specialist](python-specialist.md) | Python debugging, packaging, testing, type checking, async, optimization |
-| [wxpython-specialist](wxpython-specialist.md) | wxPython GUI: sizers, events, AUI, custom controls, threading |
-| [desktop-a11y-specialist](desktop-a11y-specialist.md) | Platform accessibility APIs (UIA, MSAA, ATK, NSAccessibility) |
-| [desktop-a11y-testing-coach](desktop-a11y-testing-coach.md) | Screen reader testing, Accessibility Insights, automated UIA tests |
-| [a11y-tool-builder](a11y-tool-builder.md) | Rule engines, document parsers, report generators, CLI/GUI scanners |
+| [python-specialist](./python-specialist.md) | Python debugging, packaging, testing, type checking, async, optimization |
+| [wxpython-specialist](./wxpython-specialist.md) | wxPython GUI: sizers, events, AUI, custom controls, threading |
+| [desktop-a11y-specialist](./desktop-a11y-specialist.md) | Platform accessibility APIs (UIA, MSAA, NSAccessibility) |
+| [desktop-a11y-testing-coach](./desktop-a11y-testing-coach.md) | Screen reader testing, Accessibility Insights, automated UIA tests |
+| [a11y-tool-builder](./a11y-tool-builder.md) | Rule engines, document parsers, report generators, CLI/GUI scanners |
 
 ## Example Prompts
 
@@ -37,11 +39,13 @@
 
 ## Skills Used
 
+Each skill, with its purpose.
+
 | Skill | Purpose |
 |-------|---------|
-| [python-development](../skills/python-development.md) | Python version reference, pyproject.toml patterns, PyInstaller modes, wxPython cheat sheets |
+| [python-development](../knowledge-domains/python-development.md) | Python version reference, pyproject.toml patterns, PyInstaller modes, wxPython cheat sheets |
 
 ## Related Agents
 
-- [web-accessibility-wizard](web-accessibility-wizard.md) -- cross-team handoff for web content auditing
-- [document-accessibility-wizard](document-accessibility-wizard.md) -- cross-team handoff for document auditing
+- [web-accessibility-wizard](./web-accessibility-wizard.md) -- cross-team handoff for web content auditing
+- [document-accessibility-wizard](./document-accessibility-wizard.md) -- cross-team handoff for document auditing

@@ -13,6 +13,8 @@ The `convert_pdf_form_to_html` MCP tool extracts AcroForm fields from a PDF and 
 
 ## Field Type Mapping
 
+Each PDF field type, with its pdf-lib class and HTML output.
+
 | PDF Field Type | pdf-lib Class | HTML Output |
 |---------------|---------------|-------------|
 | Text (single-line) | `PDFTextField` | `<input type="text">` with `<label>` |
@@ -42,10 +44,12 @@ The `convert_pdf_form_to_html` MCP tool extracts AcroForm fields from a PDF and 
 convert_pdf_form_to_html filePath="forms/application.pdf" title="Job Application"
 
 # Copilot Chat
-@document-accessibility-wizard convert the enrollment PDF form to accessible HTML
+/document-accessibility-wizard convert the enrollment PDF form to accessible HTML
 ```
 
 ## Parameters
+
+Each parameter, with its type, required and description.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -56,7 +60,7 @@ convert_pdf_form_to_html filePath="forms/application.pdf" title="Job Application
 
 For a PDF with 3 text fields, 1 checkbox, and 1 dropdown, the tool generates:
 
-```
+```html
 PDF FORM CONVERSION: application.pdf
 Fields extracted: 5 (text: 3, checkbox: 1, select: 1)
 
@@ -92,6 +96,8 @@ Fields extracted: 5 (text: 3, checkbox: 1, select: 1)
 
 ## Limitations
 
+Each form type, with its support level and notes.
+
 | Form Type | Support Level | Notes |
 |-----------|--------------|-------|
 | Standard AcroForm | Full | Text, checkbox, radio, dropdown, multi-select, button |
@@ -118,8 +124,10 @@ pdf-lib is a pure JavaScript library with zero native dependencies. It works on 
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [pdf-accessibility](../agents/pdf-accessibility.md) | Scan the source PDF for accessibility issues before conversion |
-| [forms-specialist](../agents/forms-specialist.md) | Review the generated HTML form for additional accessibility improvements |
-| [web-issue-fixer](../agents/web-issue-fixer.md) | Apply fixes to the generated HTML if issues are found |
+| [pdf-accessibility](../skills/pdf-accessibility.md) | Scan the source PDF for accessibility issues before conversion |
+| [forms-specialist](../skills/forms-specialist.md) | Review the generated HTML form for additional accessibility improvements |
+| [web-issue-fixer](../skills/web-issue-fixer.md) | Apply fixes to the generated HTML if issues are found |

@@ -26,11 +26,11 @@ Use wiki-manager when:
 ### GitHub Copilot (VS Code)
 
 ```text
-@wiki-manager list all wiki pages
-@wiki-manager create a Getting Started page
-@wiki-manager edit the Installation page
-@wiki-manager search the wiki for "authentication"
-@wiki-manager reorganize the sidebar
+/wiki-manager list all wiki pages
+/wiki-manager create a Getting Started page
+/wiki-manager edit the Installation page
+/wiki-manager search the wiki for "authentication"
+/wiki-manager reorganize the sidebar
 ```
 
 ### Claude Code (Terminal)
@@ -45,8 +45,8 @@ Use wiki-manager when:
 ### Via GitHub Hub
 
 ```text
-@github-hub create a wiki page
-@github-hub search the wiki
+/github-hub create a wiki page
+/github-hub search the wiki
 ```
 
 ---
@@ -124,8 +124,8 @@ Use wiki-manager when:
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Route from hub | "create a wiki page" or "search the wiki" | [github-hub](github-hub.md) |
-| Repo infrastructure | After wiki content is created, set up repo docs structure | [repo-manager](repo-manager.md) |
+| Route from hub | "create a wiki page" or "search the wiki" | [github-hub](./github-hub.md) |
+| Repo infrastructure | After wiki content is created, set up repo docs structure | [repo-manager](./repo-manager.md) |
 
 </details>
 
@@ -133,13 +133,15 @@ Use wiki-manager when:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [github-hub](github-hub.md) | Parent router -- delegates wiki commands here |
-| [repo-manager](repo-manager.md) | Manages repo infrastructure alongside wiki documentation |
-| [template-builder](template-builder.md) | Creates templates that may reference wiki pages |
-| [issue-tracker](issue-tracker.md) | Issues may link to wiki documentation |
-| [daily-briefing](daily-briefing.md) | May surface wiki changes in the morning overview |
+| [github-hub](./github-hub.md) | Parent router -- delegates wiki commands here |
+| [repo-manager](./repo-manager.md) | Manages repo infrastructure alongside wiki documentation |
+| [template-builder](./template-builder.md) | Creates templates that may reference wiki pages |
+| [issue-tracker](./issue-tracker.md) | Issues may link to wiki documentation |
+| [daily-briefing](./daily-briefing.md) | May surface wiki changes in the morning overview |
 
 ---
 

@@ -1,6 +1,6 @@
 # markdown-csv-reporter
 
-> **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [markdown-a11y-assistant](markdown-a11y-assistant.md) during CSV export workflows. You do not need to invoke it directly - use the `export-markdown-csv` prompt instead.
+> **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [markdown-a11y-assistant](./markdown-a11y-assistant.md) during CSV export workflows. You do not need to invoke it directly - use the `export-markdown-csv` prompt instead.
 
 ## What It Does
 
@@ -54,15 +54,17 @@ All CSV files follow these conventions:
 
 ## Platforms
 
+Each platform, with its file.
+
 | Platform | File |
 |----------|------|
-| VS Code / GitHub Copilot | `.github/agents/markdown-csv-reporter.agent.md` |
-| Claude Code | `.claude/agents/markdown-csv-reporter.md` |
+| VS Code / GitHub Copilot | `skills/markdown-csv-reporter/SKILL.md` |
+| Claude Code | `skills/markdown-csv-reporter/SKILL.md` |
 
 ## Related
 
-- [markdown-a11y-assistant](markdown-a11y-assistant.md) - the orchestrating wizard that invokes this agent
-- [markdown-scanner](markdown-scanner.md) - per-file scanning sub-agent
-- [markdown-fixer](markdown-fixer.md) - interactive fix sub-agent
-- [web-csv-reporter](web-csv-reporter.md) - equivalent CSV exporter for web audits
-- [document-csv-reporter](document-csv-reporter.md) - equivalent CSV exporter for document audits
+- [markdown-a11y-assistant](./markdown-a11y-assistant.md) - the orchestrating wizard that invokes this agent
+- [markdown-scanner](./markdown-scanner.md) - per-file scanning sub-agent
+- [markdown-fixer](./markdown-fixer.md) - interactive fix sub-agent
+- [web-csv-reporter](./web-csv-reporter.md) - equivalent CSV exporter for web audits
+- [document-csv-reporter](./document-csv-reporter.md) - equivalent CSV exporter for document audits

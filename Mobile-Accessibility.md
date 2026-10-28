@@ -24,6 +24,8 @@ The `mobile-accessibility` agent audits React Native, Expo, iOS (SwiftUI/UIKit),
 
 ### React Native / Expo Props
 
+Each category, with its props checked.
+
 | Category | Props Checked |
 |----------|--------------|
 | Naming | `accessibilityLabel`, `accessibilityHint`, `aria-label`, `aria-describedby` |
@@ -54,6 +56,8 @@ The `mobile-accessibility` agent audits React Native, Expo, iOS (SwiftUI/UIKit),
 
 ### Touch Target Sizes
 
+Each platform, with its minimum and recommended.
+
 | Platform | Minimum | Recommended |
 |----------|---------|-------------|
 | iOS | 44 x 44 pt | 44 x 44 pt (HIG) |
@@ -80,7 +84,7 @@ All `TouchableOpacity`, `TouchableHighlight`, `Pressable`, and `accessible={true
 
 ## Skill Reference
 
-This agent uses the `mobile-accessibility` skill in `.github/skills/mobile-accessibility/SKILL.md`, which contains:
+This agent uses the `mobile-accessibility` skill in `skills/kb-mobile-accessibility/SKILL.md`, which contains:
 
 - Full React Native accessibility props reference table (30+ props with types, values, WCAG mapping, and required/optional status)
 - Accessibility role values reference table (28 roles mapped to iOS traits and Android roles)
@@ -91,6 +95,8 @@ This agent uses the `mobile-accessibility` skill in `.github/skills/mobile-acces
 - Testing tool commands: Xcode Accessibility Inspector, Android Accessibility Scanner, ADB TalkBack enablement, React Native Testing Library examples, Detox examples, Maestro YAML examples
 
 ## Testing Tools Covered
+
+Each tool, with its platform and type.
 
 | Tool | Platform | Type |
 |------|---------|------|

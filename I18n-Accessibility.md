@@ -1,4 +1,4 @@
-# i18n-accessibility — Internationalization Accessibility Specialist
+# i18n-accessibility - Internationalization Accessibility Specialist
 
 > Audits internationalization and RTL accessibility: dir attributes, BCP 47 lang tags, bidirectional text handling, mixed-direction forms, icon mirroring, and inline language switches. Ensures multilingual and RTL content is accessible to assistive technologies.
 
@@ -30,6 +30,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When multilingual or RTL issues are detected during a full audit |
@@ -39,16 +41,16 @@
 ## Sample Usage
 
 ```text
-@i18n-accessibility Audit lang attributes and dir handling across this multilingual site
+/i18n-accessibility Audit lang attributes and dir handling across this multilingual site
 
-@i18n-accessibility Check RTL support for the Arabic version of our checkout form
+/i18n-accessibility Check RTL support for the Arabic version of our checkout form
 
-@i18n-accessibility Review bidi content handling in the user profile page
+/i18n-accessibility Review bidi content handling in the user profile page
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [alt-text-headings](alt-text-headings.md) - Reviews images and headings, including lang attributes on multilingual content
-- [forms-specialist](forms-specialist.md) - Audits form accessibility, complementary for mixed-direction form layouts
-- [keyboard-navigator](keyboard-navigator.md) - Reviews tab order, important for RTL logical navigation
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [alt-text-headings](./alt-text-headings.md) - Reviews images and headings, including lang attributes on multilingual content
+- [forms-specialist](./forms-specialist.md) - Audits form accessibility, complementary for mixed-direction form layouts
+- [keyboard-navigator](./keyboard-navigator.md) - Reviews tab order, important for RTL logical navigation

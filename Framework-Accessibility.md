@@ -4,16 +4,20 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [accessibility-lead](../agents/accessibility-lead.md) | Orchestrated framework-aware audits |
-| [aria-specialist](../agents/aria-specialist.md) | Framework-specific ARIA misuse patterns |
-| [forms-specialist](../agents/forms-specialist.md) | Framework form label and validation patterns |
-| [keyboard-navigator](../agents/keyboard-navigator.md) | Route-change focus management patterns |
+| [accessibility-lead](../skills/accessibility-lead.md) | Orchestrated framework-aware audits |
+| [aria-specialist](../skills/aria-specialist.md) | Framework-specific ARIA misuse patterns |
+| [forms-specialist](../skills/forms-specialist.md) | Framework form label and validation patterns |
+| [keyboard-navigator](../skills/keyboard-navigator.md) | Route-change focus management patterns |
 
 ## React / Next.js
 
 ### Common Pitfalls
+
+Each pattern, with its issue and fix.
 
 | Pattern | Issue | Fix |
 |---------|-------|-----|
@@ -45,6 +49,8 @@ useEffect(() => {
 
 ### Common Pitfalls
 
+Each pattern, with its issue and fix.
+
 | Pattern | Issue | Fix |
 |---------|-------|-----|
 | `v-if` on live regions | Removes element from DOM | Use `v-show` for live regions instead |
@@ -61,6 +67,8 @@ useEffect(() => {
 ## Angular
 
 ### Common Pitfalls
+
+Each pattern, with its issue and fix.
 
 | Pattern | Issue | Fix |
 |---------|-------|-----|
@@ -79,6 +87,8 @@ this.router.events.pipe(filter(e => e instanceof NavigationEnd))
 ## Svelte
 
 ### Common Pitfalls
+
+Each pattern, with its issue and fix.
 
 | Pattern | Issue | Fix |
 |---------|-------|-----|
@@ -100,6 +110,8 @@ this.router.events.pipe(filter(e => e instanceof NavigationEnd))
 
 ### Common Pitfalls
 
+Each pattern, with its issue and fix.
+
 | Pattern | Issue | Fix |
 |---------|-------|-----|
 | `outline-none` alone | Removes focus indicator | Pair with `focus-visible:ring-2` |
@@ -107,6 +119,8 @@ this.router.events.pipe(filter(e => e instanceof NavigationEnd))
 | No `motion-reduce:` variant | Animations ignore user preference | Add `motion-reduce:transition-none` |
 
 ### Contrast-Safe Tailwind Pairs
+
+Each background, with its minimum text and ratio.
 
 | Background | Minimum Text | Ratio |
 |-----------|-------------|-------|
@@ -130,4 +144,4 @@ this.router.events.pipe(filter(e => e instanceof NavigationEnd))
 
 ## Skill Location
 
-`.github/skills/framework-accessibility/SKILL.md`
+`skills/kb-framework-accessibility/SKILL.md`

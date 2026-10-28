@@ -52,10 +52,10 @@ Missing alt attributes (that is alt-text-headings), invalid ARIA syntax (that is
 ### GitHub Copilot
 
 ```text
-@text-quality-reviewer scan alt text for code syntax or template variables
-@text-quality-reviewer check aria-labels in this component
-@text-quality-reviewer find duplicate button labels on this page
-@text-quality-reviewer audit non-visual text quality in src/components/
+/text-quality-reviewer scan alt text for code syntax or template variables
+/text-quality-reviewer check aria-labels in this component
+/text-quality-reviewer find duplicate button labels on this page
+/text-quality-reviewer audit non-visual text quality in src/components/
 ```
 
 </details>
@@ -76,10 +76,12 @@ Missing alt attributes (that is alt-text-headings), invalid ARIA syntax (that is
 
 ## Connections
 
+Each connection, with connect to and when.
+
 | Connect to | When |
 |------------|------|
-| [alt-text-headings](alt-text-headings.md) | The alt attribute is missing entirely (structural issue, not a content quality issue) |
-| [aria-specialist](aria-specialist.md) | The ARIA attribute itself is invalid or structurally wrong |
-| [forms-specialist](forms-specialist.md) | The form label is not programmatically associated with the control |
-| [link-checker](link-checker.md) | The link text is vague ("click here") rather than defective (template variable) |
-| [accessibility-lead](accessibility-lead.md) | For full-page audits that combine text quality with all other accessibility domains |
+| [alt-text-headings](./alt-text-headings.md) | The alt attribute is missing entirely (structural issue, not a content quality issue) |
+| [aria-specialist](./aria-specialist.md) | The ARIA attribute itself is invalid or structurally wrong |
+| [forms-specialist](./forms-specialist.md) | The form label is not programmatically associated with the control |
+| [link-checker](./link-checker.md) | The link text is vague ("click here") rather than defective (template variable) |
+| [accessibility-lead](./accessibility-lead.md) | For full-page audits that combine text quality with all other accessibility domains |

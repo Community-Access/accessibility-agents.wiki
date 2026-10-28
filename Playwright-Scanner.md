@@ -1,14 +1,16 @@
 # playwright-scanner Agent
 
 **Type:** Hidden helper sub-agent (not user-invokable)  
-**Platforms:** Copilot (`.github/agents/playwright-scanner.agent.md`), Claude Code (`.claude/agents/playwright-scanner.md`)  
+**Platforms:** Copilot (`skills/playwright-scanner/SKILL.md`), Claude Code (`skills/playwright-scanner/SKILL.md`)  
 **Invoked by:** `web-accessibility-wizard` during Phase 10 (Behavioral Testing)
 
 ## Purpose
 
-Behavioral accessibility testing using Playwright. Runs live browser-based tests that detect accessibility defects which cannot be found by static code review or axe-core CLI scans — keyboard traps, focus management failures, dynamic state violations, responsive reflow issues, and computed contrast failures after CSS cascade.
+Behavioral accessibility testing using Playwright. Runs live browser-based tests that detect accessibility defects which cannot be found by static code review or axe-core CLI scans - keyboard traps, focus management failures, dynamic state violations, responsive reflow issues, and computed contrast failures after CSS cascade.
 
 ## MCP Tools Used
+
+Each tool, with what it tests.
 
 | Tool | What It Tests |
 |------|--------------|
@@ -20,12 +22,12 @@ Behavioral accessibility testing using Playwright. Runs live browser-based tests
 
 ## Scan Modes
 
-- **full** — Run all 5 scan types (default)
-- **keyboard-only** — Tab traversal and trap detection
-- **states-only** — Dynamic state scanning
-- **viewport-only** — Responsive viewport scanning
-- **contrast-only** — Computed contrast verification
-- **tree-only** — Accessibility tree snapshot
+- **full** - Run all 5 scan types (default)
+- **keyboard-only** - Tab traversal and trap detection
+- **states-only** - Dynamic state scanning
+- **viewport-only** - Responsive viewport scanning
+- **contrast-only** - Computed contrast verification
+- **tree-only** - Accessibility tree snapshot
 
 ## Output Contract
 
@@ -39,11 +41,11 @@ Returns structured text with sections for each scan type, including finding coun
 
 ## Skills
 
-- `playwright-testing` — Scan patterns, test templates, CI integration
-- `web-severity-scoring` — Finding severity classification
+- `playwright-testing` - Scan patterns, test templates, CI integration
+- `web-severity-scoring` - Finding severity classification
 
 ## Related Agents
 
-- `web-accessibility-wizard` — Orchestrator that dispatches this agent
-- `playwright-verifier` — Fix verification counterpart
-- `cross-page-analyzer` — Consumes accessibility tree diffs across pages
+- `web-accessibility-wizard` - Orchestrator that dispatches this agent
+- `playwright-verifier` - Fix verification counterpart
+- `cross-page-analyzer` - Consumes accessibility tree diffs across pages

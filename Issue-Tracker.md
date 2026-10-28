@@ -1,4 +1,4 @@
-# issue-tracker — GitHub Issue Command Center
+# issue-tracker - GitHub Issue Command Center
 
 > Find, triage, review, and respond to GitHub issues without leaving VS Code. Generates prioritized dashboards and full issue reports saved to your workspace. Handles the complete issue lifecycle: create, comment, label, assign, close, and file with reactions.
 
@@ -6,9 +6,10 @@
 
 ## What This Agent Is For
 
-The issue-tracker agent is your full-service GitHub issues workplace. It replaces the GitHub.com issues tab with something smarter: it does not just list your issues, it *thinks* about them — deduplicates, cross-references linked PRs and discussions, scores priority, and tells you which ones are silently blocking other work.
+The issue-tracker agent is your full-service GitHub issues workplace. It replaces the GitHub.com issues tab with something smarter: it does not just list your issues, it *thinks* about them - deduplicates, cross-references linked PRs and discussions, scores priority, and tells you which ones are silently blocking other work.
 
 Beyond reading issues, it handles the complete lifecycle:
+
 - Create issues from scratch or templates
 - Comment, reply to specific comments, and batch-reply across multiple issues
 - Manage labels, assignees, milestones, and state
@@ -16,6 +17,7 @@ Beyond reading issues, it handles the complete lifecycle:
 - Generate VPAT-ready reports documenting your issue history
 
 Use issue-tracker when:
+
 - You want to triage a backlog and get a priority-sorted action list
 - You want to deep-dive into a specific issue's full thread history
 - You want to reply to issues or comments without leaving the editor
@@ -28,10 +30,10 @@ Use issue-tracker when:
 
 ### GitHub Copilot (VS Code)
 
-```
-@issue-tracker show my open issues
-@issue-tracker triage my backlog
-@issue-tracker deep dive into taylorarndt/a11y-agent-team#42
+```text
+/issue-tracker show my open issues
+/issue-tracker triage my backlog
+/issue-tracker deep dive into community-access/accessibility-agents#42
 ```
 
 ### Claude Code (Terminal)
@@ -44,9 +46,9 @@ Use issue-tracker when:
 
 ### Via GitHub Hub
 
-```
-@github-hub triage issues
-@github-hub show me my issue backlog
+```text
+/github-hub triage issues
+/github-hub show me my issue backlog
 ```
 
 ---
@@ -61,9 +63,9 @@ Use issue-tracker when:
 | `my issues` / `what's open` | Search and display your issues |
 | `triage` / `what needs attention` | Priority dashboard + document |
 | `show me #42` | Full thread with every comment |
-| `reply to #42 — I'll look at this Thursday` | Post a comment |
+| `reply to #42 - I'll look at this Thursday` | Post a comment |
 | `reply to @alice's comment on #42` | Reply to a specific existing comment |
-| `create issue — users cannot tab into the date picker` | Create a new issue |
+| `create issue - users cannot tab into the date picker` | Create a new issue |
 | `thumbs up #42` / `react to #42` | Add a reaction |
 | `add label "bug" to #42` | Manage labels |
 | `assign @alice to #42` | Assign the issue |
@@ -75,16 +77,17 @@ Use issue-tracker when:
 
 ---
 
-## What to Expect — Step by Step
+## What to Expect - Step by Step
 
 ### Triage Mode
 
 1. **Scope detection.** The agent reads `preferences.md` to determine which repos to search and which label filters to apply. Defaults to all your repos for the last 30 days.
 
 2. **Progress collection.**
-   ```
-   ⚙️ Searching issues across your repos…
-   ✅ Found 38 open issues: 6 assigned to you, 12 @mentions, 20 to monitor
+
+   ```text
+    Searching issues across your repos...
+    Found 38 open issues: 6 assigned to you, 12 @mentions, 20 to monitor
    ```
 
 3. **Priority scoring.** Each issue is ranked using:
@@ -98,8 +101,8 @@ Use issue-tracker when:
 
    | Priority | Issue | Age | Labels | Linked PRs |
    |----------|-------|-----|--------|-----------|
-   | 🔴 Critical | #87 Focus lost after delete | 14d | `a11y`, `regression` | — |
-   | 🟠 High | #64 Contrast fails on dark mode | 8d | `a11y`, `needs-fix` | #88 |
+   |  Critical | #87 Focus lost after delete | 14d | `a11y`, `regression` | - |
+   |  High | #64 Contrast fails on dark mode | 8d | `a11y`, `needs-fix` | #88 |
 
 5. **Action prompts.** After the dashboard, the agent offers: "Reply to the top issue?" "Create tasks from this list?" "Add to tomorrow's briefing?"
 
@@ -113,6 +116,7 @@ Use issue-tracker when:
 ### Create Mode
 
 The agent guides you through creating a high-quality issue:
+
 1. Asks for the repository (defaults to workspace repo)
 2. Checks existing issues for duplicates before creating
 3. Suggests labels based on the content
@@ -126,7 +130,7 @@ The agent guides you through creating a high-quality issue:
 <details>
 <summary>Expand priority scoring signals</summary>
 
-The issue-tracker scores each issue on a 0–100 scale based on multiple signals:
+The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 | Signal | Weight | Notes |
 |--------|--------|-------|
@@ -136,7 +140,7 @@ The issue-tracker scores each issue on a 0–100 scale based on multiple signals
 | @mentions | Medium | Your name in comments or body |
 | Reaction count | Medium | Community weight indicator |
 | Comment velocity (last 3d) | Medium | Fresh activity = likely needs response |
-| Linked open PR | Medium | Elevates — someone is working on it |
+| Linked open PR | Medium | Elevates - someone is working on it |
 | Milestone due date | High if <7d | Deadline pressure |
 | `wontfix` / `duplicate` label | Negative | Demoted in triage |
 
@@ -151,39 +155,39 @@ The issue-tracker scores each issue on a 0–100 scale based on multiple signals
 
 ### Discovery and Triage
 
-```
-@issue-tracker show my open issues from the last 2 weeks
-@issue-tracker triage everything assigned to me
-@issue-tracker what issues are blocking the next release?
-@issue-tracker find all WCAG regression issues
-@issue-tracker show issues with no response in 7+ days
+```text
+/issue-tracker show my open issues from the last 2 weeks
+/issue-tracker triage everything assigned to me
+/issue-tracker what issues are blocking the next release?
+/issue-tracker find all WCAG regression issues
+/issue-tracker show issues with no response in 7+ days
 ```
 
 ### Deep Dives
 
-```
-@issue-tracker deep dive into #42
-@issue-tracker show the full thread on the focus management issue
-@issue-tracker what's the status of the contrast bug?
-@issue-tracker summarize the discussion on #87
+```text
+/issue-tracker deep dive into #42
+/issue-tracker show the full thread on the focus management issue
+/issue-tracker what's the status of the contrast bug?
+/issue-tracker summarize the discussion on #87
 ```
 
 ### Create and Manage
 
-```
-@issue-tracker create a bug: tabbing into the modal does not trap focus
-@issue-tracker create 3 issues from this accessibility audit report
-@issue-tracker close #42 as resolved — fixed in PR #88
-@issue-tracker add label "needs-repro" to #64
-@issue-tracker assign @alice to all unassigned critical issues
+```text
+/issue-tracker create a bug: tabbing into the modal does not trap focus
+/issue-tracker create 3 issues from this accessibility audit report
+/issue-tracker close #42 as resolved - fixed in PR #88
+/issue-tracker add label "needs-repro" to #64
+/issue-tracker assign @alice to all unassigned critical issues
 ```
 
 ### Report Generation
 
-```
-@issue-tracker weekly report for the team meeting
-@issue-tracker generate a status document for all open a11y issues
-@issue-tracker show me a summary of issues closed this month
+```text
+/issue-tracker weekly report for the team meeting
+/issue-tracker generate a status document for all open a11y issues
+/issue-tracker show me a summary of issues closed this month
 ```
 
 </details>
@@ -212,8 +216,8 @@ The issue-tracker scores each issue on a 0–100 scale based on multiple signals
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Review related PR | A PR is linked to the issue | [pr-review](pr-review.md) |
-| Add to daily briefing | Include issue status in tomorrow's briefing | [daily-briefing](daily-briefing.md) |
+| Review related PR | A PR is linked to the issue | [pr-review](./pr-review.md) |
+| Add to daily briefing | Include issue status in tomorrow's briefing | [daily-briefing](./daily-briefing.md) |
 
 </details>
 
@@ -228,7 +232,7 @@ The issue-tracker scores each issue on a 0–100 scale based on multiple signals
 - Always checks for duplicates before creating a new issue
 - Label operations always show current labels before and after changes
 - Close operations always confirm: "Close #42 as [reason]?" before acting
-- Priority scores are always shown with the signals that drove the score — never a mystery number
+- Priority scores are always shown with the signals that drove the score - never a mystery number
 - Searching "my issues" searches across all configured repos, not just the workspace repo
 
 </details>

@@ -24,6 +24,8 @@ The `cognitive-accessibility` agent audits web content for WCAG 2.2 cognitive su
 
 ### WCAG 2.2 Cognitive Success Criteria
 
+Each success criterion, with its level and description.
+
 | Success Criterion | Level | Description |
 |------------------|-------|-------------|
 | 2.2.1 Timing Adjustable | A | Users can turn off, adjust, or extend time limits |
@@ -64,7 +66,7 @@ The `cognitive-accessibility` agent audits web content for WCAG 2.2 cognitive su
 
 ## Skill Reference
 
-This agent uses the `cognitive-accessibility` skill in `.github/skills/cognitive-accessibility/SKILL.md`, which contains:
+This agent uses the `cognitive-accessibility` skill in `skills/kb-cognitive-accessibility/SKILL.md`, which contains:
 
 - Full WCAG 2.2 cognitive SC reference tables (Level A/AA/AAA with descriptions and links)
 - Authentication pattern analysis tables (failing patterns: CAPTCHA, riddles, puzzles; passing patterns: email magic link, OAuth, passkey, copy-paste from manager)

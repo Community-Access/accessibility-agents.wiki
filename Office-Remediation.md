@@ -4,15 +4,19 @@
 
 ## Agents That Use This Skill
 
+Each agent, with its why.
+
 | Agent | Why |
 |-------|-----|
-| [office-remediator](../agents/office-remediator.md) | Primary consumer - programmatic Office document remediation |
-| [document-accessibility-wizard](../agents/document-accessibility-wizard.md) | References patterns when suggesting remediation |
-| [word-accessibility](../agents/word-accessibility.md) | Word-specific remediation patterns |
-| [excel-accessibility](../agents/excel-accessibility.md) | Excel-specific remediation patterns |
-| [powerpoint-accessibility](../agents/powerpoint-accessibility.md) | PowerPoint-specific remediation patterns |
+| [office-remediator](../skills/office-remediator.md) | Primary consumer - programmatic Office document remediation |
+| [document-accessibility-wizard](../skills/document-accessibility-wizard.md) | References patterns when suggesting remediation |
+| [word-accessibility](../skills/word-accessibility.md) | Word-specific remediation patterns |
+| [excel-accessibility](../skills/excel-accessibility.md) | Excel-specific remediation patterns |
+| [powerpoint-accessibility](../skills/powerpoint-accessibility.md) | PowerPoint-specific remediation patterns |
 
 ## python-docx Patterns (Word .docx)
+
+Each operation, with its API reference.
 
 | Operation | API Reference |
 |-----------|---------------|
@@ -25,6 +29,8 @@
 
 ## openpyxl Patterns (Excel .xlsx)
 
+Each operation, with its API reference.
+
 | Operation | API Reference |
 |-----------|---------------|
 | Set workbook title | `wb.properties.title = "Title"` |
@@ -33,6 +39,8 @@
 | Detect merged cells | Iterate `ws.merged_cells.ranges` and flag spans > 1 |
 
 ## python-pptx Patterns (PowerPoint .pptx)
+
+Each operation, with its API reference.
 
 | Operation | API Reference |
 |-----------|---------------|
@@ -46,11 +54,13 @@
 
 The skill includes PowerShell COM patterns for automating Office fixes without Python:
 
-- **Word** — `New-Object -ComObject Word.Application` for document property updates, style application, and table header marking
-- **Excel** — `New-Object -ComObject Excel.Application` for workbook metadata, sheet naming, and cell formatting
-- **PowerPoint** — `New-Object -ComObject PowerPoint.Application` for presentation metadata, slide title insertion, and alt text
+- **Word** - `New-Object -ComObject Word.Application` for document property updates, style application, and table header marking
+- **Excel** - `New-Object -ComObject Excel.Application` for workbook metadata, sheet naming, and cell formatting
+- **PowerPoint** - `New-Object -ComObject PowerPoint.Application` for presentation metadata, slide title insertion, and alt text
 
 ## Key OOXML Paths
+
+Each format, with its ZIP path and XML element.
 
 | Format | ZIP Path | XML Element |
 |--------|----------|-------------|
@@ -63,5 +73,5 @@ The skill includes PowerShell COM patterns for automating Office fixes without P
 
 ## Source
 
-- **Copilot skill**: `.github/skills/office-remediation/SKILL.md`
-- **Gemini skill**: `.gemini/extensions/a11y-agents/skills/office-remediation/SKILL.md`
+- **Copilot skill**: `skills/kb-office-remediation/SKILL.md`
+- **Skill**: `skills/kb-office-remediation/SKILL.md`, read by every client

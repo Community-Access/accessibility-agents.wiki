@@ -1,4 +1,4 @@
-# data-visualization-accessibility — Data Visualization Accessibility Specialist
+# data-visualization-accessibility - Data Visualization Accessibility Specialist
 
 > Audits charts, graphs, dashboards, and data visualizations for accessibility. Covers SVG ARIA patterns, data table alternatives, color-safe palettes, keyboard interaction models, and library-specific APIs (Highcharts, Chart.js, D3, Recharts). Uses the Chartability framework.
 
@@ -30,6 +30,8 @@
 
 ## Handoffs
 
+Each direction, with its agent and when.
+
 | Direction | Agent | When |
 |-----------|-------|------|
 | Receives from | accessibility-lead | When data visualizations are detected during a web audit |
@@ -40,16 +42,16 @@
 ## Sample Usage
 
 ```text
-@data-visualization-accessibility Audit this D3 bar chart for screen reader accessibility
+/data-visualization-accessibility Audit this D3 bar chart for screen reader accessibility
 
-@data-visualization-accessibility Check our dashboard's color palette for color blindness safety
+/data-visualization-accessibility Check our dashboard's color palette for color blindness safety
 
-@data-visualization-accessibility Review keyboard navigation in our Highcharts scatter plot
+/data-visualization-accessibility Review keyboard navigation in our Highcharts scatter plot
 ```
 
 ## Related
 
-- [accessibility-lead](accessibility-lead.md) - Coordinates full web accessibility audits
-- [contrast-master](contrast-master.md) - Color contrast verification for chart elements and series
-- [keyboard-navigator](keyboard-navigator.md) - Keyboard interaction patterns for interactive charts
-- [alt-text-headings](alt-text-headings.md) - Text alternatives and descriptions for complex images
+- [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
+- [contrast-master](./contrast-master.md) - Color contrast verification for chart elements and series
+- [keyboard-navigator](./keyboard-navigator.md) - Keyboard interaction patterns for interactive charts
+- [alt-text-headings](./alt-text-headings.md) - Text alternatives and descriptions for complex images

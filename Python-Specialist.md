@@ -47,12 +47,14 @@
 
 ## Skills Used
 
+Each skill, with its purpose.
+
 | Skill | Purpose |
 |-------|---------|
-| [python-development](../skills/python-development.md) | Version reference, pyproject.toml patterns, PyInstaller cheat sheet, common pitfalls |
+| [python-development](../knowledge-domains/python-development.md) | Version reference, pyproject.toml patterns, PyInstaller cheat sheet, common pitfalls |
 
 ## Related Agents
 
-- [wxpython-specialist](wxpython-specialist.md) -- bidirectional handoffs for Python-in-GUI and GUI-needing-Python
-- [developer-hub](developer-hub.md) -- routes here for Python language tasks
-- [a11y-tool-builder](a11y-tool-builder.md) -- bidirectional handoffs for tool code needing Python expertise
+- [wxpython-specialist](./wxpython-specialist.md) -- bidirectional handoffs for Python-in-GUI and GUI-needing-Python
+- [developer-hub](./developer-hub.md) -- routes here for Python language tasks
+- [a11y-tool-builder](./a11y-tool-builder.md) -- bidirectional handoffs for tool code needing Python expertise

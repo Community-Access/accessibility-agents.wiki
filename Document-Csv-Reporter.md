@@ -1,12 +1,10 @@
 # document-csv-reporter
 
-> **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [document-accessibility-wizard](document-accessibility-wizard.md) and [cross-document-analyzer](cross-document-analyzer.md) during CSV export workflows. You do not need to invoke it directly - use the `export-document-csv` prompt instead.
+> **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [document-accessibility-wizard](./document-accessibility-wizard.md) and [cross-document-analyzer](./cross-document-analyzer.md) during CSV export workflows. You do not need to invoke it directly - use the `export-document-csv` prompt instead.
 
 ## What It Does
 
 `document-csv-reporter` converts document accessibility audit findings into structured CSV files with help documentation links for every issue. For Office documents (Word, Excel, PowerPoint), links point to Microsoft support pages. For PDF documents, links point to Adobe accessibility documentation.
-
-Each row includes application-specific fix steps so teams can resolve issues directly from the spreadsheet without searching for remediation guidance.
 
 ## When It Runs
 
@@ -70,6 +68,8 @@ Prioritized action items:
 
 ### Microsoft Office Documents
 
+Each format, with its help URL base.
+
 | Format | Help URL Base |
 |--------|--------------|
 | Word (.docx) | `https://support.microsoft.com/en-us/office/...` (accessibility checker topics) |
@@ -78,9 +78,11 @@ Prioritized action items:
 
 ### PDF Documents
 
+Each source, with its help URL base.
+
 | Source | Help URL Base |
 |--------|--------------|
-| Adobe PDF | `https://helpx.adobe.com/acrobat/using/...` (PDF accessibility topics) |
+| Adobe PDF | `https://helpx.adobe.com/acrobat/using/creating-accessible-pdfs.html` (PDF accessibility topics) |
 
 ## Fix Step Examples
 
@@ -104,9 +106,10 @@ Fix steps are tailored to the application. For example:
 
 ## Connections
 
+Each component, with its role.
+
 | Component | Role |
 |-----------|------|
-| [document-accessibility-wizard](document-accessibility-wizard.md) | Parent orchestrator that triggers CSV export |
-| [cross-document-analyzer](cross-document-analyzer.md) | Provides cross-document data for export |
-| [help-url-reference](../skills/help-url-reference.md) | Skill providing Microsoft and Adobe URL mappings |
-| [export-document-csv](../prompts/documents/export-document-csv.md) | User-facing prompt that invokes this agent |
+| [document-accessibility-wizard](./document-accessibility-wizard.md) | Parent orchestrator that triggers CSV export |
+| [cross-document-analyzer](./cross-document-analyzer.md) | Provides cross-document data for export |
+| [help-url-reference](../knowledge-domains/help-url-reference.md) | Skill providing Microsoft and Adobe URL mappings |

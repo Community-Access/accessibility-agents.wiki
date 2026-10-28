@@ -26,11 +26,11 @@ Use notifications-manager when:
 ### GitHub Copilot (VS Code)
 
 ```text
-@notifications-manager show my unread notifications
-@notifications-manager filter notifications for this repo
-@notifications-manager mark all as read
-@notifications-manager unsubscribe from thread 12345
-@notifications-manager what repos am I watching?
+/notifications-manager show my unread notifications
+/notifications-manager filter notifications for this repo
+/notifications-manager mark all as read
+/notifications-manager unsubscribe from thread 12345
+/notifications-manager what repos am I watching?
 ```
 
 ### Claude Code (Terminal)
@@ -45,8 +45,8 @@ Use notifications-manager when:
 ### Via GitHub Hub
 
 ```text
-@github-hub show my notifications
-@github-hub mark notifications as read
+/github-hub show my notifications
+/github-hub mark notifications as read
 ```
 
 ---
@@ -116,9 +116,9 @@ Use notifications-manager when:
 
 | Handoff | When | Agent |
 |---------|------|-------|
-| Route from hub | "check my notifications" or "what happened overnight" | [github-hub](github-hub.md) |
-| Issue follow-up | After reading a notification about an issue, triage it | [issue-tracker](issue-tracker.md) |
-| PR review | After reading a review request notification, start the review | [pr-review](pr-review.md) |
+| Route from hub | "check my notifications" or "what happened overnight" | [github-hub](./github-hub.md) |
+| Issue follow-up | After reading a notification about an issue, triage it | [issue-tracker](./issue-tracker.md) |
+| PR review | After reading a review request notification, start the review | [pr-review](./pr-review.md) |
 
 </details>
 
@@ -126,13 +126,15 @@ Use notifications-manager when:
 
 ## Related Agents
 
+Each agent, with its relationship.
+
 | Agent | Relationship |
 |-------|-------------|
-| [github-hub](github-hub.md) | Parent router -- delegates notification commands here |
-| [issue-tracker](issue-tracker.md) | Follows up on issue notifications |
-| [pr-review](pr-review.md) | Handles review-requested notifications |
-| [daily-briefing](daily-briefing.md) | Provides a broader morning overview including notifications |
-| [analytics](analytics.md) | Tracks notification volume as a contributor engagement metric |
+| [github-hub](./github-hub.md) | Parent router -- delegates notification commands here |
+| [issue-tracker](./issue-tracker.md) | Follows up on issue notifications |
+| [pr-review](./pr-review.md) | Handles review-requested notifications |
+| [daily-briefing](./daily-briefing.md) | Provides a broader morning overview including notifications |
+| [analytics](./analytics.md) | Tracks notification volume as a contributor engagement metric |
 
 ---
 

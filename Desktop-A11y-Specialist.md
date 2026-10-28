@@ -1,10 +1,10 @@
 # desktop-a11y-specialist - Desktop Application Accessibility
 
-> Desktop application accessibility expert -- platform APIs (UI Automation, MSAA/IAccessible2, ATK/AT-SPI, NSAccessibility), accessible control patterns, screen reader Name/Role/Value/State, focus management, high contrast, and custom widget accessibility for Windows, macOS, and Linux desktop applications.
+> Desktop application accessibility expert -- platform APIs (UI Automation, MSAA/IAccessible2, NSAccessibility), accessible control patterns, screen reader Name/Role/Value/State, focus management, high contrast, and custom widget accessibility for Windows and macOS desktop applications.
 
 ## When to Use It
 
-- Implementing platform accessibility APIs (UIA, MSAA, ATK, NSAccessibility)
+- Implementing platform accessibility APIs (UIA, MSAA/IAccessible2, NSAccessibility)
 - Making custom widgets accessible to screen readers
 - Fixing focus management issues (lost focus, wrong focus target)
 - Adding high contrast and system color support
@@ -43,12 +43,14 @@ Returns a structured report with platform API context, expected vs actual behavi
 
 ## Skills Used
 
+Each skill, with its purpose.
+
 | Skill | Purpose |
 |-------|---------|
-| [python-development](../skills/python-development.md) | Desktop accessibility API reference, wxPython accessibility patterns |
+| [python-development](../knowledge-domains/python-development.md) | Desktop accessibility API reference, wxPython accessibility patterns |
 
 ## Related Agents
 
-- [wxpython-specialist](wxpython-specialist.md) -- bidirectional handoffs for GUI accessibility patterns
-- [desktop-a11y-testing-coach](desktop-a11y-testing-coach.md) -- bidirectional: implement then test
-- [developer-hub](developer-hub.md) -- routes here for platform API accessibility work
+- [wxpython-specialist](./wxpython-specialist.md) -- bidirectional handoffs for GUI accessibility patterns
+- [desktop-a11y-testing-coach](./desktop-a11y-testing-coach.md) -- bidirectional: implement then test
+- [developer-hub](./developer-hub.md) -- routes here for platform API accessibility work

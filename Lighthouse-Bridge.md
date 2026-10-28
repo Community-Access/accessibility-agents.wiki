@@ -68,13 +68,15 @@ The lighthouse-bridge returns structured JSON:
 
 ## Platform Availability
 
+Each platform, with its file and tools.
+
 | Platform | File | Tools |
 |----------|------|-------|
-| GitHub Copilot | `.github/agents/lighthouse-bridge.agent.md` | `github/*`, fetch, readFile, textSearch |
-| Claude Code | `.claude/agents/lighthouse-bridge.md` | Read, Grep, Glob, WebFetch, GitHub |
+| GitHub Copilot | `skills/lighthouse-bridge/SKILL.md` | `github/*`, fetch, readFile, textSearch |
+| Claude Code | `skills/lighthouse-bridge/SKILL.md` | Read, Grep, Glob, WebFetch, GitHub |
 
 ## Related
 
 - [Lighthouse CI Scanner Integration](../tools/lighthouse-scanner-integration.md) -- full setup and configuration guide
-- [lighthouse-scanner Skill](../skills/lighthouse-scanner.md) -- knowledge domain reference
-- [web-accessibility-wizard](web-accessibility-wizard.md) -- the primary consumer of lighthouse-bridge data
+- [lighthouse-scanner Skill](../knowledge-domains/lighthouse-scanner.md) -- knowledge domain reference
+- [web-accessibility-wizard](./web-accessibility-wizard.md) -- the primary consumer of lighthouse-bridge data

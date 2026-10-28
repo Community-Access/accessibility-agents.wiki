@@ -4,13 +4,12 @@
 
 ## Agents That Use This Skill
 
-All 11 GitHub workflow agents: [github-hub](../agents/github-hub.md), [daily-briefing](../agents/daily-briefing.md), [issue-tracker](../agents/issue-tracker.md), [pr-review](../agents/pr-review.md), [analytics](../agents/analytics.md), [repo-admin](../agents/repo-admin.md), [team-manager](../agents/team-manager.md), [contributions-hub](../agents/contributions-hub.md), [insiders-a11y-tracker](../agents/insiders-a11y-tracker.md), [repo-manager](../agents/repo-manager.md), [template-builder](../agents/template-builder.md).
+All 20 GitHub workflow agents: [github-hub](../skills/github-hub.md), [nexus](../skills/nexus.md), [daily-briefing](../skills/daily-briefing.md), [issue-tracker](../skills/issue-tracker.md), [pr-review](../skills/pr-review.md), [analytics](../skills/analytics.md), [repo-admin](../skills/repo-admin.md), [team-manager](../skills/team-manager.md), [contributions-hub](../skills/contributions-hub.md), [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md), [repo-manager](../skills/repo-manager.md), [template-builder](../skills/template-builder.md), [projects-manager](../skills/projects-manager.md), [actions-manager](../skills/actions-manager.md), [security-dashboard](../skills/security-dashboard.md), [release-manager](../skills/release-manager.md), [notifications-manager](../skills/notifications-manager.md), [wiki-manager](../skills/wiki-manager.md).
 
 ## Authentication
 
-1. Check for `[SESSION CONTEXT - injected automatically]` first. If the `SessionStart` hook injected repo, branch, org, and git user, use those values - skip API discovery calls.
-2. If no session context: call `github_get_me` to identify the authenticated user. Cache for the session.
-3. Detect workspace context from `.git/config` or `package.json` - use as smart default for repo scope.
+1. Call `github_get_me` to identify the authenticated user. Cache for the session.
+2. Detect workspace context from `.git/config` or `package.json` - use as smart default for repo scope.
 
 ## Smart Defaults
 
@@ -23,6 +22,8 @@ All 11 GitHub workflow agents: [github-hub](../agents/github-hub.md), [daily-bri
 - **Never ask what can be inferred** from context, workspace, or conversation history
 
 ## Repository Discovery Modes
+
+Each mode, with its behavior.
 
 | Mode | Behavior |
 |------|----------|
@@ -52,7 +53,7 @@ Rules:
 
 - **Never expose tool names or API calls** in progress messages
 - Number steps when there are 3 or more: `(1/7)`, `(2/7)`, etc.
-- Always show a count or summary after each 
+- Always show a count or summary after each
 
 ## Dual Output - Markdown + HTML
 
@@ -79,7 +80,7 @@ Every HTML document must include:
 ## Markdown Output Standards
 
 1. **Heading hierarchy** - `#` -> `##` -> `###`, never skip levels
-2. **Descriptive link text** - `[PR #123: Fix login bug](url)`, not `[#123](url)`
+2. **Descriptive link text** - `[PR #123: Fix login bug](https://example.com/pr/123)`, not `[#123](https://example.com/pr/123)`
 3. **Summary before detail** - lead every section with a one-line summary
 4. **Section counts in headings** - `## Needs Your Action (3 items)` aids screen reader navigation
 5. **Specific action items** - `- [ ] Respond to @alice on repo#42 - she asked about the migration timeline`
@@ -108,4 +109,4 @@ Wait for all streams to complete before computing scores, priorities, or summari
 
 ## Skill Location
 
-`.github/skills/github-workflow-standards/SKILL.md`
+`skills/kb-github-workflow-standards/SKILL.md`
