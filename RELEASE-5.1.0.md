@@ -1,6 +1,6 @@
-# Accessibility Agents 5.1: Leaner, Smarter, Faster on Claude Code
+## Accessibility Agents 5.1: Leaner, Smarter, Faster on Claude Code
 
-## The Problem We Solved
+### The Problem We Solved
 
 If you were using Accessibility Agents on Claude Code, you were paying a hidden tax.
 
@@ -10,7 +10,7 @@ Version 5.1 eliminates that tax entirely.
 
 ---
 
-## The Fix: On-Demand Specialists
+### The Fix: On-Demand Specialists
 
 The root cause was architectural: all 73 specialist agents were registered in the Claude Code schema, so they were always serialized — even when you never needed them.
 
@@ -32,9 +32,9 @@ That's it. The specialist runs with full capability, reads no more schema than i
 
 ---
 
-## What Else Is in 5.1
+### What Else Is in 5.1
 
-### All 80 Copilot Agents Are Structurally Clean
+#### All 80 Copilot Agents Are Structurally Clean
 
 Every `.github/agents/` file now passes the full validation suite:
 
@@ -46,37 +46,37 @@ Every `.github/agents/` file now passes the full validation suite:
 
 The pre-commit hook enforces this on every future commit — no regressions.
 
-### New Severity Mapping Skill
+#### New Severity Mapping Skill
 
 A new `severity-mapping` skill provides canonical severity level definitions shared across web, document, and markdown audits. Previously each audit domain defined its own severity thresholds. Now there is one source of truth, and cross-format severity normalization is consistent.
 
-### Gemini CLI Parity
+#### Gemini CLI Parity
 
 All 25 GitHub Copilot skills are now synced to `.gemini/extensions/a11y-agents/skills/`. Gemini CLI users get the same knowledge modules as Copilot users, with no manual sync required.
 
-### New Agent Terminology Instruction File
+#### New Agent Terminology Instruction File
 
 `agent-terminology.instructions.md` applies to all `.md` and `.agent.md` files. It enforces consistent vocabulary — specialist vs. orchestrator, dispatch vs. invoke, loaded vs. registered — so agent documentation reads as a coherent whole rather than a patchwork of individual authors.
 
 ---
 
-## Upgrade Guide
+### Upgrade Guide
 
-### For Claude Code Users
+#### For Claude Code Users
 
 No action required. The specialist move is transparent — orchestrators handle dispatch automatically. If you have custom agents that import from `.claude/agents/`, update those paths to `.claude/specialists/` for the moved files.
 
-### For Copilot Users
+#### For Copilot Users
 
 No changes. `.github/agents/` is unchanged in functionality; only the internal structure was cleaned up.
 
-### For Gemini CLI Users
+#### For Gemini CLI Users
 
 Pull the latest `.gemini/extensions/` directory. The `skills/` subfolder is new in this release.
 
 ---
 
-## Numbers
+### Numbers
 
 Each metric, with its 5.0, 5.1 and change.
 
@@ -91,13 +91,13 @@ Each metric, with its 5.0, 5.1 and change.
 
 ---
 
-## Full Changelog
+### Full Changelog
 
 See [CHANGELOG.md](../../CHANGELOG.md) for the complete list of changes in this release.
 
 ---
 
-## What's Next
+### What's Next
 
 The 5.2 roadmap focuses on:
 

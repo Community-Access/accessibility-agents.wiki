@@ -1,8 +1,8 @@
-# compliance-mapping - Legal Compliance Mapping
+## compliance-mapping - Legal Compliance Mapping
 
 > Maps accessibility audit results to legal frameworks including Section 508, EN 301 549, EAA/European Accessibility Act, ADA, and AODA. Generates VPAT 2.5Rev reports in WCAG, 508, EU and INT editions with conformance claims, known limitations, and remediation timelines.
 
-## When to Use It
+### When to Use It
 
 - Generating VPAT 2.5Rev / ACR reports from completed accessibility audits
 - Mapping WCAG 2.2 findings to Section 508 functional performance criteria
@@ -10,7 +10,7 @@
 - Understanding which legal framework applies to your product or region
 - Converting between different compliance reporting formats
 
-## Legal Frameworks
+### Legal Frameworks
 
 <details>
 <summary>Expand - 5 supported frameworks</summary>
@@ -25,7 +25,7 @@
 
 </details>
 
-## VPAT Editions
+### VPAT Editions
 
 <details>
 <summary>Expand - 4 VPAT 2.5Rev editions</summary>
@@ -39,7 +39,7 @@
 
 </details>
 
-## Process
+### Process
 
 1. **Ingest audit results** - reads completed web or document accessibility audit reports
 2. **Map to framework** - correlates WCAG success criteria to the selected legal framework's requirements
@@ -47,7 +47,7 @@
 4. **Generate report** - produces the VPAT or compliance document in the appropriate format
 5. **Add context** - includes known limitations, remediation timelines, and testing methodology
 
-## Handoffs
+### Handoffs
 
 Each target, with its when.
 
@@ -57,7 +57,7 @@ Each target, with its when.
 | `document-accessibility-wizard` | Run a document audit to generate findings for mapping |
 | `accessibility-statement` | Generate a public accessibility statement from the compliance report |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /compliance-mapping Generate a VPAT 2.5Rev INT edition from the web audit 
@@ -69,10 +69,10 @@ report in WEB-ACCESSIBILITY-AUDIT.md.
 EU procurement compliance.
 ```
 
-## Required Tools
+### Required Tools
 
 - `read`, `search`, `edit`, `askQuestions`
 
-## API Scopes
+### API Scopes
 
 No GitHub API access required. Operates on local audit report files.

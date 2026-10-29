@@ -1,4 +1,4 @@
-# Model Context Protocol
+## Model Context Protocol
 
 The protocol the scanner server speaks, and the parts of it this package
 depends on.
@@ -13,7 +13,7 @@ depends on.
 | Distribution | the bundle inside the plugins, the Gemini extension archive, and, from 7.1.0 once published, npm (`@community-access/accessibility-agents-mcp`, bin `accessibility-agents-mcp`, the bundle only) and the MCP Registry (`io.github.Community-Access/accessibility-agents`, described by `server.json`, schema 2025-12-11) |
 | Checked by | `mcp-server/mcp-conformance.test.js`, which connects a real client over stdio |
 
-## The clauses this package depends on
+### The clauses this package depends on
 
 **Tool annotations.** A tool may declare `readOnlyHint`, `destructiveHint`,
 `idempotentHint` and `openWorldHint`. They are hints, not a security boundary;
@@ -34,7 +34,7 @@ conformance test lists twice and asserts the order is identical.
 **Result size.** A tool that can return a whole document declares
 `_meta["anthropic/maxResultSizeChars"]`, so a client can plan for it.
 
-## What 2026-07-28 changes, and where this server stands
+### What 2026-07-28 changes, and where this server stands
 
 The latest revision, 2026-07-28, removes `initialize`, the `Mcp-Session-Id`
 header and the HTTP GET endpoint, adds `server/discover`, requires `ttlMs` and
@@ -50,7 +50,7 @@ already keeps its tool listing deterministic. Adopting the 2026-07-28 model and
 the caching fields is on the [roadmap](../../ROADMAP.md); nothing about the
 tool surface changes when it lands.
 
-## The tool surface, measured
+### The tool surface, measured
 
 From a connected client, not from the source:
 
@@ -65,7 +65,7 @@ descriptions > 200ch  0
 The full table with each tool's hints is generated into
 [MCP tools](../reference/mcp-tools.md).
 
-## How the metadata is kept honest
+### How the metadata is kept honest
 
 All annotations and output schemas live in one table,
 `mcp-server/tool-metadata.js`, applied when the server is built. A tool
@@ -78,7 +78,7 @@ The test found two mistakes in the first version of that table. The Glow
 tools call a remote service and write the result back; they had been marked
 local. That is what the test is for.
 
-## The version
+### The version
 
 The server used to hard-code its version in three places while its manifest
 said something else, so the handshake reported a build two releases stale.
@@ -86,7 +86,7 @@ It now reads `SERVER_VERSION` from `mcp-server/version.js`, which reads
 `package.json`, and `scripts/check-release-consistency.js` fails on any
 hard-coded version string.
 
-## Sources
+### Sources
 
 - MCP specification, tools: <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 - MCP changelog: <https://modelcontextprotocol.io/specification/2026-07-28/changelog>

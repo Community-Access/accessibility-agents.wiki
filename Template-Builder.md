@@ -1,10 +1,10 @@
-# template-builder - Interactive GitHub Template Wizard
+## template-builder - Interactive GitHub Template Wizard
 
 > A step-by-step guided wizard for creating GitHub issue templates, PR templates, and discussion templates. Answer questions in plain English and get production-ready YAML - no manual YAML writing required. Every template is previewed before it is saved.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 GitHub issue templates are the front door of your project. A good template collects exactly the information needed to fix a bug or evaluate a feature. A bad one gets ignored or half-filled. Writing the YAML by hand is fiddly, and most people leave it unfinished.
 
@@ -22,9 +22,9 @@ Use template-builder when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /template-builder create accessibility bug template
@@ -33,7 +33,7 @@ Use template-builder when:
 /template-builder what templates do I have?
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /template-builder create issue template
@@ -41,7 +41,7 @@ Use template-builder when:
 /template-builder list existing templates
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub build template
@@ -50,11 +50,11 @@ Use template-builder when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
 The wizard runs in three phases. Here is a complete walkthrough starting from `/template-builder create accessibility bug template`:
 
-### Phase 1 - Template Metadata
+#### Phase 1 - Template Metadata
 
 The agent asks four questions:
 
@@ -72,7 +72,7 @@ title: "[A11Y] "
 labels: ["bug", "accessibility", "triage"]
 ```
 
-### Phase 2 - Adding Fields One by One
+#### Phase 2 - Adding Fields One by One
 
 For each field the agent asks:
 
@@ -102,7 +102,7 @@ Example generated field:
       required: true
 ```
 
-### Phase 3 - Review and Save
+#### Phase 3 - Review and Save
 
 1. The agent shows the complete YAML template in a code block.
 2. Asks: "Does this capture everything you need? Any fields to reorder or remove?"
@@ -111,7 +111,7 @@ Example generated field:
 
 ---
 
-## Pre-Built: Guided Accessibility Template
+### Pre-Built: Guided Accessibility Template
 
 The most common use case has a dedicated shortcut. Say "create accessibility template" and the agent pre-populates Phase 2 with the standard accessibility bug fields:
 
@@ -138,12 +138,12 @@ You still walk through each field to confirm or adjust before the YAML is genera
 
 ---
 
-## Template Types You Can Build
+### Template Types You Can Build
 
 <details>
 <summary>Expand all supported template types</summary>
 
-### Issue Templates (YAML form format)
+#### Issue Templates (YAML form format)
 
 Saved to `.github/ISSUE_TEMPLATE/{name}.yml`. The wizard supports all YAML field types:
 
@@ -153,11 +153,11 @@ Saved to `.github/ISSUE_TEMPLATE/{name}.yml`. The wizard supports all YAML field
 - `dropdown` - single or multi-select list
 - `checkboxes` - multiple required acknowledgments (e.g., "I have searched existing issues")
 
-### Pull Request Template
+#### Pull Request Template
 
 Saved to `.github/PULL_REQUEST_TEMPLATE.md`. The agent generates a checklist-driven Markdown template with: what the PR does, why, how it was tested, and a pre-submit checklist.
 
-### Template Chooser Config
+#### Template Chooser Config
 
 Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the "New Issue" chooser:
 
@@ -168,12 +168,12 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Starting the Wizard
+#### Starting the Wizard
 
 ```text
 /template-builder create a bug report template
@@ -182,7 +182,7 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 /template-builder create a security vulnerability report template
 ```
 
-### Managing Existing Templates
+#### Managing Existing Templates
 
 ```text
 /template-builder list my existing issue templates
@@ -191,7 +191,7 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 /template-builder create the template chooser config for my repo
 ```
 
-### PR and Discussion Templates
+#### PR and Discussion Templates
 
 ```text
 /template-builder create a PR template with an accessibility checklist
@@ -203,7 +203,7 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -218,7 +218,7 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -234,7 +234,7 @@ Saved to `.github/ISSUE_TEMPLATE/config.yml`. Controls what GitHub shows in the 
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

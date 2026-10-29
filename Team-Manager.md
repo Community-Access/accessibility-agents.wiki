@@ -1,10 +1,10 @@
-# team-manager - Organization Team and Membership Manager
+## team-manager - Organization Team and Membership Manager
 
 > Create and configure GitHub org teams, add and remove members, sync access across repositories, and run complete onboarding and offboarding checklists - all with a principle of least privilege and confirmation before every change.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The team-manager agent handles the organizational layer above individual repo access: GitHub Teams within an organization. A GitHub Team is a named group (e.g., `frontend`, `accessibility-reviewers`, `release-managers`) that can be granted consistent access across multiple repos at once. Managing this through the GitHub UI requires many separate steps. This agent does it in one conversation.
 
@@ -20,9 +20,9 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /team-manager add @alice to the frontend team
@@ -32,7 +32,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 /team-manager show all teams and members
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /team-manager onboard @newdev
@@ -40,7 +40,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 /team-manager create team
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub team management
@@ -50,7 +50,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -72,9 +72,9 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Full Onboarding
+#### Full Onboarding
 
 1. You say: `/team-manager onboard @newdev - joining the accessibility team with write access to a11y-agent-team`
 
@@ -103,7 +103,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 4. Saves an onboarding record to your workspace with a checklist of what was done and what is pending.
 
-### Full Offboarding
+#### Full Offboarding
 
 1. You say: `/team-manager offboard @alice - she is leaving the project`
 
@@ -132,7 +132,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 4. Executes each step and saves an offboarding record.
 
-### Create a New Team
+#### Create a New Team
 
 1. You say: `/team-manager create a team called "a11y-reviewers" with access to a11y-agent-team`
 
@@ -155,7 +155,7 @@ This agent is for org admins and team leads who manage GitHub organization struc
 
 ---
 
-## Principle of Least Privilege - Built In
+### Principle of Least Privilege - Built In
 
 <details>
 <summary>Expand least privilege defaults</summary>
@@ -176,12 +176,12 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Basic Member Operations
+#### Basic Member Operations
 
 ```text
 /team-manager add @alice to the frontend team
@@ -191,7 +191,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 /team-manager who is in the accessibility-reviewers team?
 ```
 
-### Onboarding and Offboarding
+#### Onboarding and Offboarding
 
 ```text
 /team-manager onboard @newdev - frontend team, write access to main repo
@@ -199,7 +199,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 /team-manager generate an onboarding record for @newdev
 ```
 
-### Team Structure
+#### Team Structure
 
 ```text
 /team-manager create team "qa-reviewers" with read access to all repos
@@ -212,7 +212,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -228,7 +228,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -242,7 +242,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -256,7 +256,7 @@ If you ask for a higher permission level, the agent notes the impact: "Granting 
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

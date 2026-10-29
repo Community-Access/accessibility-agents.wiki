@@ -1,8 +1,8 @@
-# scanner-bridge - CI Scanner Data Bridge
+## scanner-bridge - CI Scanner Data Bridge
 
 > Hidden helper agent that bridges GitHub Accessibility Scanner CI data into the agent ecosystem. Fetches scanner-created issues, normalizes findings, deduplicates against local scans, and tracks Copilot fix status.
 
-## When to Use It
+### When to Use It
 
 You do not invoke this agent directly. It is called automatically by:
 
@@ -10,7 +10,7 @@ You do not invoke this agent directly. It is called automatically by:
 - **insiders-a11y-tracker** -- when discovering CI scanner issues
 - **daily-briefing** -- when collecting accessibility updates
 
-## What It Does
+### What It Does
 
 1. **Detects scanner configuration** -- Reads `.github/workflows/` to find `github/accessibility-scanner` usage and parse configured URLs
 2. **Fetches scanner issues** -- Searches GitHub for issues created by `author:app/github-actions` with accessibility labels
@@ -19,7 +19,7 @@ You do not invoke this agent directly. It is called automatically by:
 5. **Tracks Copilot fixes** -- Monitors whether scanner issues are assigned to Copilot and whether fix PRs exist
 6. **Generates structured output** -- Returns JSON with findings, metrics, and correlation data
 
-## Output Contract
+### Output Contract
 
 The scanner-bridge returns structured JSON:
 
@@ -52,7 +52,7 @@ The scanner-bridge returns structured JSON:
 }
 ```
 
-## Behavioral Rules
+### Behavioral Rules
 
 1. **Read-only** -- Never creates, edits, or closes issues. Only reads and reports.
 2. **Structured output** -- Always returns JSON matching the output contract.
@@ -61,7 +61,7 @@ The scanner-bridge returns structured JSON:
 5. **No user interaction** -- Never prompts the user. Works silently as a subagent.
 6. **Deduplication** -- When correlating with axe-core, matches by rule ID and URL, not exact element selector.
 
-## Platform Availability
+### Platform Availability
 
 Each platform, with its file and tools.
 
@@ -70,7 +70,7 @@ Each platform, with its file and tools.
 | GitHub Copilot | `skills/scanner-bridge/SKILL.md` | `github/*`, fetch, readFile, textSearch |
 | Claude Code | `skills/scanner-bridge/SKILL.md` | Read, Grep, Glob, WebFetch, GitHub |
 
-## Related
+### Related
 
 - [GitHub Accessibility Scanner Integration](../tools/github-a11y-scanner-integration.md) -- full setup and configuration guide
 - [github-a11y-scanner Skill](../knowledge-domains/github-a11y-scanner.md) -- knowledge domain reference

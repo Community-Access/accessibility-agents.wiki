@@ -1,8 +1,8 @@
-# cognitive-accessibility Skill
+## cognitive-accessibility Skill
 
 > Cognitive, learning, and neurological accessibility reference covering WCAG 2.2 AA + key AAA criteria, COGA W3C guidance, plain language analysis, reading level computation, authentication pattern detection (SC 3.3.7-3.3.9), timeout analysis, and error message quality rubrics.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -13,9 +13,9 @@ Each agent, with its why.
 | [accessibility-lead](../skills/accessibility-lead.md) | Cognitive layer in orchestrated audits |
 | [forms-specialist](../skills/forms-specialist.md) | Error message quality and redundant entry detection |
 
-## WCAG 2.2 Cognitive Criteria
+### WCAG 2.2 Cognitive Criteria
 
-### Level A (Must Fix)
+#### Level A (Must Fix)
 
 Each SC, with name and what to check.
 
@@ -27,7 +27,7 @@ Each SC, with name and what to check.
 | 3.3.2 | Labels or Instructions | Format requirements shown before errors occur |
 | **3.3.7** | **Redundant Entry** *(new in 2.2)* | Previously-entered info not re-requested in same session unless security-essential |
 
-### Level AA (Should Fix)
+#### Level AA (Should Fix)
 
 Each SC, with name and what to check.
 
@@ -39,7 +39,7 @@ Each SC, with name and what to check.
 | 3.3.4 | Error Prevention | Review step before irreversible submissions |
 | **3.3.8** | **Accessible Authentication Min.** *(new in 2.2)* | No cognitive function test unless an alternative exists - no `autocomplete="off"`, no paste-disabled passwords |
 
-### Level AAA (Advisory)
+#### Level AAA (Advisory)
 
 Each SC, with its name and target.
 
@@ -48,9 +48,9 @@ Each SC, with its name and target.
 | 3.1.5 | Reading Level | <= Grade 8 for general consumer content |
 | **3.3.9** | **Accessible Authentication Enhanced** *(new in 2.2)* | No cognitive function test at all |
 
-## Authentication Pattern Detection (SC 3.3.8)
+### Authentication Pattern Detection (SC 3.3.8)
 
-### Failing Patterns
+#### Failing Patterns
 
 Each pattern, with why it fails.
 
@@ -61,7 +61,7 @@ Each pattern, with why it fails.
 | CAPTCHA with only distorted-text option | No cognitive-free alternative |
 | Security questions requiring exact recall | Pure memory test |
 
-### Passing Patterns
+#### Passing Patterns
 
 Each pattern, with why it passes.
 
@@ -72,7 +72,7 @@ Each pattern, with why it passes.
 | Email magic link | No cognitive test at all |
 | CAPTCHA with audio alternative | Non-visual option available |
 
-## Redundant Entry Detection (SC 3.3.7)
+### Redundant Entry Detection (SC 3.3.7)
 
 Flag any form step that requests data already collected earlier in the same session, unless:
 
@@ -81,7 +81,7 @@ Flag any form step that requests data already collected earlier in the same sess
 
 Common violations: email re-entered on step 3; billing name not pre-filled from shipping name.
 
-## Plain Language Analysis
+### Plain Language Analysis
 
 Each metric, with its target.
 
@@ -92,7 +92,7 @@ Each metric, with its target.
 | Double negatives | Zero tolerance |
 | Consistent terminology | Same term for same concept throughout |
 
-### Error Message Quality Rubric (0-3 per dimension)
+#### Error Message Quality Rubric (0-3 per dimension)
 
 Each dimension, with its pass threshold.
 
@@ -104,13 +104,13 @@ Each dimension, with its pass threshold.
  Fail: `"Invalid input."` - no field, no cause, no fix  
  Pass: `"Email must include @ - for example, name@company.com"`
 
-## Reading Level Formula
+### Reading Level Formula
 
 $$GL = 0.39 \times \frac{W}{S} + 11.8 \times \frac{Sy}{W} - 15.59$$
 
 Where $W$ = words, $S$ = sentences, $Sy$ = syllables. Targets: general consumer <= Grade 8; government <= Grade 6; healthcare <= Grade 6.
 
-## Severity of Cognitive Findings
+### Severity of Cognitive Findings
 
 Each finding, with its severity.
 
@@ -124,6 +124,6 @@ Each finding, with its severity.
 | Inconsistent terminology in same flow | Medium |
 | Missing progress indicator in multi-step | Medium |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-cognitive-accessibility/SKILL.md`

@@ -1,8 +1,8 @@
-# Copilot CLI Troubleshooting Guide
+## Copilot CLI Troubleshooting Guide
 
 This guide helps diagnose and fix common issues when using accessibility agents with GitHub Copilot CLI.
 
-## Quick Diagnostics
+### Quick Diagnostics
 
 Run these commands in Copilot CLI to diagnose loading issues:
 
@@ -16,7 +16,7 @@ Run these commands in Copilot CLI to diagnose loading issues:
 
 ---
 
-## Agents Not Loading
+### Agents Not Loading
 
 Accessibility Agents 7.x ships no custom agent files (`.agent.md`). Every
 accessibility agent is an Agent Skill, so `/agent` listing only the built-in
@@ -24,15 +24,15 @@ agents is expected. Look for the skills instead, as below.
 
 ---
 
-## Skills Not Loading
+### Skills Not Loading
 
-### Symptoms
+#### Symptoms
 
 - `/skills list` shows empty or missing skills
 - Agent can't access domain knowledge it should have
 - "Skill not found" messages
 
-### Diagnosis
+#### Diagnosis
 
 **Check where the skills are installed:**
 
@@ -72,7 +72,7 @@ folder name.
 model-invocable; the rest set `disable-model-invocation: true`, and a router
 dispatches them.
 
-### Solutions
+#### Solutions
 
 **1. Reload skills:**
 
@@ -95,9 +95,9 @@ This shows where CLI is looking for skills and which ones are loaded.
 
 ---
 
-## Tool Errors
+### Tool Errors
 
-### Permission denied errors
+#### Permission denied errors
 
 **Cause:** CLI needs approval for certain tools (edit, execute).
 
@@ -108,14 +108,14 @@ This shows where CLI is looking for skills and which ones are loaded.
 
 ---
 
-## Instructions Not Applied
+### Instructions Not Applied
 
-### Symptoms
+#### Symptoms
 
 - Accessibility guidance not present in responses
 - The edit gate never refuses a UI edit
 
-### Diagnosis and solutions
+#### Diagnosis and solutions
 
 This package's always-on contract is `AGENTS.md`; it no longer ships
 `.github/copilot-instructions.md` or `*.instructions.md` files.
@@ -128,9 +128,9 @@ This package's always-on contract is `AGENTS.md`; it no longer ships
 
 ---
 
-## Performance Issues
+### Performance Issues
 
-### Slow agent responses
+#### Slow agent responses
 
 **Possible causes:**
 
@@ -144,7 +144,7 @@ This package's always-on contract is `AGENTS.md`; it no longer ships
 2. Disable unused skills with `/skills` (toggle off)
 3. Check context usage with `/context`
 
-### High token usage
+#### High token usage
 
 ```bash
 /usage
@@ -158,9 +158,9 @@ This shows token consumption. High usage may indicate:
 
 ---
 
-## Session Issues
+### Session Issues
 
-### Can't resume previous session
+#### Can't resume previous session
 
 ```bash
 # List available sessions
@@ -170,7 +170,7 @@ This shows token consumption. High usage may indicate:
 copilot --continue
 ```
 
-### Session state corrupted
+#### Session state corrupted
 
 ```bash
 # Start fresh session
@@ -182,7 +182,7 @@ copilot
 
 ---
 
-## Debug Mode
+### Debug Mode
 
 For detailed diagnostics, enable agent debug logging in VS Code settings (these affect CLI too):
 
@@ -201,7 +201,7 @@ Then in CLI:
 
 This analyzes debug logs to identify why agents/instructions aren't loading.
 
-### Export debug session
+#### Export debug session
 
 Debug sessions can be exported as JSONL for sharing:
 
@@ -212,9 +212,9 @@ Debug sessions can be exported as JSONL for sharing:
 
 ---
 
-## Platform-Specific Issues
+### Platform-Specific Issues
 
-### Windows
+#### Windows
 
 **PowerShell version:**
 CLI requires PowerShell v6+. Check with:
@@ -237,7 +237,7 @@ $HOME + "\.agents\skills"
 # Should show: C:\Users\YourName\.agents\skills
 ```
 
-### macOS
+#### macOS
 
 **Permissions:**
 Agent files should be readable:
@@ -249,7 +249,7 @@ chmod 644 ~/.agents/skills/*/SKILL.md
 
 ---
 
-## Getting Help
+### Getting Help
 
 If issues persist:
 

@@ -1,8 +1,8 @@
-# web-accessibility-wizard - Guided Accessibility Audit
+## web-accessibility-wizard - Guided Accessibility Audit
 
 > Runs a full, interactive accessibility audit of your project by coordinating all specialist agents in sequence. Instead of dumping a wall of issues at you, it walks you through eleven phases, one accessibility domain at a time, and asks you questions at each step to focus the review on what matters for your specific project.
 
-## When to Use It
+### When to Use It
 
 - You want a comprehensive audit but do not know where to start
 - You are new to accessibility and want guided, educational reviews
@@ -11,7 +11,7 @@
 - You are onboarding a team and want to show them the full scope of accessibility
 - A feature is shipping and you want a final pre-launch review
 
-## The Eleven Phases
+### The Eleven Phases
 
 <details>
 <summary>Expand phase details</summary>
@@ -34,12 +34,12 @@
 
 At the end, it generates a prioritized report with issues grouped by severity (Critical > Serious > Moderate > Minor), WCAG criterion references, and a suggested fix order.
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /web-accessibility-wizard run a full audit on this project
@@ -48,7 +48,7 @@ At the end, it generates a prioritized report with issues grouped by severity (C
 /web-accessibility-wizard walk me through accessibility for the dashboard
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /web-accessibility-wizard audit this project for accessibility
@@ -59,7 +59,7 @@ At the end, it generates a prioritized report with issues grouped by severity (C
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

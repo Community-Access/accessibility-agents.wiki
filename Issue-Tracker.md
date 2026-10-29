@@ -1,10 +1,10 @@
-# issue-tracker - GitHub Issue Command Center
+## issue-tracker - GitHub Issue Command Center
 
 > Find, triage, review, and respond to GitHub issues without leaving VS Code. Generates prioritized dashboards and full issue reports saved to your workspace. Handles the complete issue lifecycle: create, comment, label, assign, close, and file with reactions.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The issue-tracker agent is your full-service GitHub issues workplace. It replaces the GitHub.com issues tab with something smarter: it does not just list your issues, it *thinks* about them - deduplicates, cross-references linked PRs and discussions, scores priority, and tells you which ones are silently blocking other work.
 
@@ -26,9 +26,9 @@ Use issue-tracker when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /issue-tracker show my open issues
@@ -36,7 +36,7 @@ Use issue-tracker when:
 /issue-tracker deep dive into community-access/accessibility-agents#42
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /issue-tracker triage
@@ -44,7 +44,7 @@ Use issue-tracker when:
 /issue-tracker create issue from this bug report
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub triage issues
@@ -53,7 +53,7 @@ Use issue-tracker when:
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -77,9 +77,9 @@ Use issue-tracker when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Triage Mode
+#### Triage Mode
 
 1. **Scope detection.** The agent reads `preferences.md` to determine which repos to search and which label filters to apply. Defaults to all your repos for the last 30 days.
 
@@ -106,14 +106,14 @@ Use issue-tracker when:
 
 5. **Action prompts.** After the dashboard, the agent offers: "Reply to the top issue?" "Create tasks from this list?" "Add to tomorrow's briefing?"
 
-### Deep Dive Mode
+#### Deep Dive Mode
 
 1. Pulls the complete issue thread: title, body, all comments, timeline events, linked PRs, linked discussions
 2. Shows a structured summary: what the issue reports, what has been tried, what the current status is, who is waiting on whom
 3. Drafts a response if you ask for one
 4. Shows reaction summary so you can gauge community interest
 
-### Create Mode
+#### Create Mode
 
 The agent guides you through creating a high-quality issue:
 
@@ -125,7 +125,7 @@ The agent guides you through creating a high-quality issue:
 
 ---
 
-## Priority Scoring Explained
+### Priority Scoring Explained
 
 <details>
 <summary>Expand priority scoring signals</summary>
@@ -148,12 +148,12 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Discovery and Triage
+#### Discovery and Triage
 
 ```text
 /issue-tracker show my open issues from the last 2 weeks
@@ -163,7 +163,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 /issue-tracker show issues with no response in 7+ days
 ```
 
-### Deep Dives
+#### Deep Dives
 
 ```text
 /issue-tracker deep dive into #42
@@ -172,7 +172,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 /issue-tracker summarize the discussion on #87
 ```
 
-### Create and Manage
+#### Create and Manage
 
 ```text
 /issue-tracker create a bug: tabbing into the modal does not trap focus
@@ -182,7 +182,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 /issue-tracker assign @alice to all unassigned critical issues
 ```
 
-### Report Generation
+#### Report Generation
 
 ```text
 /issue-tracker weekly report for the team meeting
@@ -194,7 +194,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -209,7 +209,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -223,7 +223,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -239,7 +239,7 @@ The issue-tracker scores each issue on a 0-100 scale based on multiple signals:
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

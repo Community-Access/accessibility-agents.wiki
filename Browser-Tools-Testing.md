@@ -1,8 +1,8 @@
-# Browser Tool Testing Guide & Play Scripts
+## Browser Tool Testing Guide & Play Scripts
 
 **Phase 5.4:** Testing & Iteration | **Version:** 3.0.0 | **Last Updated:** March 5, 2026
 
-## 1. Testing Overview
+### 1. Testing Overview
 
 This guide provides step-by-step play scripts for manual testing of agentic browser tools with the web-accessibility-wizard and web-issue-fixer agents.
 
@@ -19,9 +19,9 @@ This guide provides step-by-step play scripts for manual testing of agentic brow
 
 ---
 
-## 2. Pre-Test Setup
+### 2. Pre-Test Setup
 
-### 2.1 Environment Requirements
+#### 2.1 Environment Requirements
 
 **Required:**
 
@@ -36,7 +36,7 @@ This guide provides step-by-step play scripts for manual testing of agentic brow
 - Multiple machines for Windows and macOS testing
 - Different frameworks (React, Vue, vanilla HTML)
 
-### 2.2 VS Code Configuration
+#### 2.2 VS Code Configuration
 
 **Option A: Enable browser tools globally**
 
@@ -57,7 +57,7 @@ This guide provides step-by-step play scripts for manual testing of agentic brow
 }
 ```
 
-### 2.3 Start Example Dev Server
+#### 2.3 Start Example Dev Server
 
 **For example/ directory:**
 
@@ -79,13 +79,13 @@ npm run dev
 
 ---
 
-## 3. Test 1: Browser Tools Availability Check
+### 3. Test 1: Browser Tools Availability Check
 
 **Goal:** Verify browser tools are available and callable.
 
 **Duration:** 5 minutes
 
-### Steps
+#### Steps
 
 1. **Open Copilot Chat** in VS Code (Ctrl+Alt+I / Cmd+Cmd)
 
@@ -107,7 +107,7 @@ npm run dev
    - Toggle: "Enabled"
    - Result: Agent should now show browser tools as available
 
-### Pass Criteria
+#### Pass Criteria
 
 - Browser setting is detected correctly
 - Agent responds with availability status
@@ -115,13 +115,13 @@ npm run dev
 
 ---
 
-## 4. Test 2: Fix Verification Workflow
+### 4. Test 2: Fix Verification Workflow
 
 **Goal:** End-to-end test of applying a fix and verifying it in the browser.
 
 **Duration:** 20 minutes
 
-### Setup
+#### Setup
 
 Use the example project with known issues:
 
@@ -131,7 +131,7 @@ Use the example project with known issues:
 <button style="color: #666; background: #AA9977;">Click me</button>  <!-- Low contrast -->
 ```
 
-### Steps
+#### Steps
 
 1. **Start web-accessibility-wizard:**
 
@@ -175,7 +175,7 @@ Use the example project with known issues:
    - `.a11y-screenshots/` directory created
    - Screenshots present with naming: `{timestamp}-fix{n}-{selector}.png`
 
-### Pass Criteria
+#### Pass Criteria
 
 - Wizard detects issues correctly
 - Fixes are proposed and applied to code
@@ -185,7 +185,7 @@ Use the example project with known issues:
 - Report includes visual evidence
 - Page reloads after fix application (shows updated code)
 
-### Fail Handling
+#### Fail Handling
 
 - If dev server not detected, wizard should ask user to provide URL
 - If browser not available, wizard should show graceful degradation message
@@ -193,13 +193,13 @@ Use the example project with known issues:
 
 ---
 
-## 5. Test 3: Visual Verification (Contrast)
+### 5. Test 3: Visual Verification (Contrast)
 
 **Goal:** Test browser-assisted verification of color/contrast fixes.
 
 **Duration:** 15 minutes
 
-### Setup
+#### Setup
 
 Create test file with contrast issue:
 
@@ -208,7 +208,7 @@ Create test file with contrast issue:
 <button style="color: #999; background: #EEE;">Low Contrast</button>
 ```
 
-### Steps
+#### Steps
 
 1. **Start web-accessibility-wizard:**
 
@@ -236,7 +236,7 @@ Create test file with contrast issue:
    - URL is captured
    - Fix number is in filename
 
-### Pass Criteria
+#### Pass Criteria
 
 - Contrast fix is applied to code
 - Browser screenshot verifies new contrast
@@ -246,13 +246,13 @@ Create test file with contrast issue:
 
 ---
 
-## 6. Test 4: Interaction Testing (Focus Management)
+### 6. Test 4: Interaction Testing (Focus Management)
 
 **Goal:** Test browser verification of keyboard/focus fixes.
 
 **Duration:** 20 minutes
 
-### Setup
+#### Setup
 
 Create test file with focus issue:
 
@@ -264,7 +264,7 @@ Create test file with focus issue:
 <button id="submit">Submit Form</button>
 ```
 
-### Steps
+#### Steps
 
 1. **Start web-accessibility-wizard:**
 
@@ -292,7 +292,7 @@ Create test file with focus issue:
    - File timestamp matches fix application time
    - Metadata captured with URL and timestamp
 
-### Pass Criteria
+#### Pass Criteria
 
 - Focus fix is applied (CSS rule added)
 - Browser simulates Tab key interaction
@@ -301,13 +301,13 @@ Create test file with focus issue:
 
 ---
 
-## 7. Test 5: Failure Mode 1 (Browser Not Available)
+### 7. Test 5: Failure Mode 1 (Browser Not Available)
 
 **Goal:** Test graceful degradation when browser tools disabled.
 
 **Duration:** 10 minutes
 
-### Steps
+#### Steps
 
 1. **Disable browser tools:**
    - Open settings: Ctrl+,
@@ -347,7 +347,7 @@ Create test file with focus issue:
    - No screenshots captured
    - Report shows "verification: NOT_AVAILABLE"
 
-### Pass Criteria
+#### Pass Criteria
 
 - Graceful degradation message displays correctly
 - Fixes are still applied even without browser tools
@@ -356,13 +356,13 @@ Create test file with focus issue:
 
 ---
 
-## 8. Test 6: Failure Mode 2 (Dev Server Not Running)
+### 8. Test 6: Failure Mode 2 (Dev Server Not Running)
 
 **Goal:** Test behavior when Dev server is unreachable.
 
 **Duration:** 10 minutes
 
-### Steps
+#### Steps
 
 1. **Stop dev server:**
 
@@ -401,7 +401,7 @@ Create test file with focus issue:
    - `npm run dev`
    - Retry verification to Success
 
-### Pass Criteria
+#### Pass Criteria
 
 - Timeout handling works correctly
 - User gets helpful error message with solutions
@@ -410,13 +410,13 @@ Create test file with focus issue:
 
 ---
 
-## 9. Test 7: Failure Mode 3 (Element Not Found)
+### 9. Test 7: Failure Mode 3 (Element Not Found)
 
 **Goal:** Test handling of selector mismatch.
 
 **Duration:** 10 minutes
 
-### Steps
+#### Steps
 
 1. **Run web-accessibility-wizard on test page:**
 
@@ -455,7 +455,7 @@ Create test file with focus issue:
    - Screenshot shows full page (for context)
    - Error is reported clearly
 
-### Pass Criteria
+#### Pass Criteria
 
 - Missing elements are detected correctly
 - User gets helpful error message
@@ -465,13 +465,13 @@ Create test file with focus issue:
 
 ---
 
-## 10. Test 8: Failure Mode 4 (Screenshot Analysis Fails)
+### 10. Test 8: Failure Mode 4 (Screenshot Analysis Fails)
 
 **Goal:** Test fallback when visual analysis cannot extract colors.
 
 **Duration:** 10 minutes
 
-### Steps
+#### Steps
 
 1. **Create test page with unusual content:**
    - Animated element (colors change)
@@ -511,7 +511,7 @@ Create test file with focus issue:
    - Verification status: "NEEDS_REVIEW"
    - Wizard continues (doesn't crash)
 
-### Pass Criteria
+#### Pass Criteria
 
 - Visual analysis tries but gracefully fails
 - Screenshot still captured
@@ -521,13 +521,13 @@ Create test file with focus issue:
 
 ---
 
-## 11. Test 9: Cross-Framework Testing
+### 11. Test 9: Cross-Framework Testing
 
 **Goal:** Verify browser tools work across different frameworks.
 
 **Duration:** 30 minutes (10 min per framework)
 
-### Test with React
+#### Test with React
 
 ```bash
 # Create React test project
@@ -544,7 +544,7 @@ Run web-accessibility-wizard on React app:
 
 Expected: Browser tools work with React
 
-### Test with Vue
+#### Test with Vue
 
 ```bash
 # Create Vue test project
@@ -561,7 +561,7 @@ Run web-accessibility-wizard:
 
 Expected: Browser tools work with Vue
 
-### Test with Vanilla HTML
+#### Test with Vanilla HTML
 
 ```bash
 # Use example/ in this repo
@@ -577,7 +577,7 @@ Run web-accessibility-wizard:
 
 Expected: Browser tools work with vanilla HTML
 
-### Pass Criteria
+#### Pass Criteria
 
 - Browser tools work on React apps
 - Browser tools work on Vue apps
@@ -587,13 +587,13 @@ Expected: Browser tools work with vanilla HTML
 
 ---
 
-## 12. Test 10: Screenshot & Evidence Quality
+### 12. Test 10: Screenshot & Evidence Quality
 
 **Goal:** Verify screenshots are clear, timestamped, and usable.
 
 **Duration:** 15 minutes
 
-### Steps
+#### Steps
 
 1. **Run full audit with 5+ fixes:**
 
@@ -632,7 +632,7 @@ Expected: Browser tools work with vanilla HTML
    - Verify: All screenshots are `.png`
    - Verify: No compression artifacts
 
-### Pass Criteria
+#### Pass Criteria
 
 - Screenshots are clear and readable
 - Naming convention is consistent: `{YYYY-MM-DD-HH-mm}-fix{n}-{selector}.png`
@@ -644,13 +644,13 @@ Expected: Browser tools work with vanilla HTML
 
 ---
 
-## 13. Performance Metrics
+### 13. Performance Metrics
 
 **Goal:** Document performance baselines for browser tools.
 
 **Duration:** 20 minutes
 
-### Measurements to Capture
+#### Measurements to Capture
 
 For each test session, time the following operations:
 
@@ -663,7 +663,7 @@ For each test session, time the following operations:
 | Report generation | < 3 sec | ? | Pass/Fail |
 | Full fix cycle (5 fixes) | < 30 sec | ? | Pass/Fail |
 
-### Capture Method
+#### Capture Method
 
 ```bash
 # Terminal
@@ -678,7 +678,7 @@ Or measure manually with stopwatch:
 
 Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 
-### Pass Criteria
+#### Pass Criteria
 
 - Page opens within 5 seconds
 - Screenshot capture < 2 seconds
@@ -688,11 +688,11 @@ Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 
 ---
 
-## 14. OS-Specific Testing
+### 14. OS-Specific Testing
 
 **Goal:** Verify browser tools work on Windows and macOS.
 
-### Windows Testing
+#### Windows Testing
 
 **Environment:** VS Code on Windows 10/11
 
@@ -702,7 +702,7 @@ Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 4. Verify file paths use backslashes correctly
 5. Result: Pass/Fail
 
-### macOS Testing
+#### macOS Testing
 
 **Environment:** VS Code on macOS 13+
 
@@ -712,7 +712,7 @@ Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 4. Verify file paths use forward slashes
 5. Result: Pass/Fail
 
-### Pass Criteria
+#### Pass Criteria
 
 - Browser tools work on both supported OSes
 - File paths are handled correctly per OS
@@ -722,7 +722,7 @@ Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 
 ---
 
-## 15. Test Results Summary
+### 15. Test Results Summary
 
 **Tester:** [Name]  
 **Date:** [YYYY-MM-DD]  
@@ -761,25 +761,25 @@ Record in: `BROWSER-TOOLS-PERFORMANCE.md`
 
 ---
 
-## 16. Continuous Testing
+### 16. Continuous Testing
 
 After release, continuous tests to run:
 
-### Weekly Manual Smoke Tests
+#### Weekly Manual Smoke Tests
 
 - [ ] Open example project, run full audit
 - [ ] Verify browser verification for 3+ fixes
 - [ ] Check screenshots are captured
 - [ ] Verify report generation
 
-### Automated Testing (CI/CD)
+#### Automated Testing (CI/CD)
 
 - [ ] Run test suite on every commit to `skills/web-*/SKILL.md`
 - [ ] Verify no syntax errors in agent definitions
 - [ ] Test agent invocation from CLI (if applicable)
 - [ ] Check cross-agent compatibility
 
-### User Reports
+#### User Reports
 
 - [ ] Monitor GitHub issues for browser tool failures
 - [ ] Track which failure modes users encounter most
@@ -787,7 +787,7 @@ After release, continuous tests to run:
 
 ---
 
-## 17. Phase 5.4 Completion Checklist
+### 17. Phase 5.4 Completion Checklist
 
 - [x] Documentation created (this file)
 - [x] Test 1-10 designed with step-by-step instructions
@@ -804,7 +804,7 @@ After release, continuous tests to run:
 
 ---
 
-## 18. References
+### 18. References
 
 - [Agentic Browser Tools Design](../reference/browser-tools.md)
 - [Web Accessibility Wizard Agent](../../skills/web-accessibility-wizard/SKILL.md)

@@ -1,11 +1,11 @@
-# Accessibility Agents documentation
+## Accessibility Agents documentation
 
 One package of Agent Skills, read natively by Claude Code, Codex, GitHub
 Copilot, Gemini CLI and Antigravity. This index is the front door; every page
 below is reachable from here, and every section says what kind of page it holds
 so you can skip what you do not need.
 
-## Start here
+### Start here
 
 Four places to begin, matched to what you are trying to do.
 
@@ -16,7 +16,7 @@ Four places to begin, matched to what you are trying to do.
 | See what it conforms to and what proves it | [Conformance](standards/conformance.md) |
 | Know how it fits together and why | [Architecture](architecture/README.md) |
 
-## Sections
+### Sections
 
 **[Getting started](getting-started/)** - install on each client, run a first
 audit, apply a first fix, and what to expect from the enforcement gate.
@@ -84,13 +84,13 @@ The records kept, and what each holds:
 - `history/context-*.json`, the context-cost measurements before, during and
   after the migration, cited by the [conformance dossier](standards/conformance.md)
 
-## Conventions
+### Conventions
 
 No emoji, no decorative Unicode, plain ASCII punctuation, a sentence before
 every table. This is an accessibility project and its documentation is read
 aloud. `npm run verify:markdown` holds the line.
 
-## Regenerating what is generated
+### Regenerating what is generated
 
 ```bash
 node scripts/build-docs.mjs          # skills catalog and MCP tools reference

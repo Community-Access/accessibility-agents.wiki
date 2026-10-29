@@ -1,8 +1,8 @@
-# mobile-accessibility Skill
+## mobile-accessibility Skill
 
 > Mobile accessibility reference data for React Native, Expo, iOS, and Android auditing. Covers the complete React Native accessibility props table (including RN 0.73+ ARIA aliases), `accessibilityRole` values with iOS UIAccessibility and Android TalkBack mappings, touch target size requirements, SwiftUI and UIKit property references, Jetpack Compose semantics, common violation patterns with fixes, and testing tool commands.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -10,7 +10,7 @@ Each agent, with its why.
 |-------|-----|
 | [mobile-accessibility](../skills/mobile-accessibility.md) | Primary consumer - full mobile accessibility audit |
 
-## React Native Accessibility Props
+### React Native Accessibility Props
 
 Each prop, with its purpose and WCAG SC.
 
@@ -29,7 +29,7 @@ Each prop, with its purpose and WCAG SC.
 
 > RN 0.73+ introduces ARIA-aliased props (`aria-label`, `aria-role`, etc.) - use these in new code.
 
-## Key accessibilityRole Values
+### Key accessibilityRole Values
 
 Each role, with use for.
 
@@ -48,7 +48,7 @@ Each role, with use for.
 | `'progressbar'` | Progress indicators |
 | `'none'` | Suppress/remove role |
 
-## Touch Target Size Requirements
+### Touch Target Size Requirements
 
 Each platform, with its minimum and standard.
 
@@ -59,9 +59,9 @@ Each platform, with its minimum and standard.
 | Web mobile (WCAG 2.5.5 AAA) | 44 x 44 CSS px | WCAG |
 | Web mobile (WCAG 2.5.8 AA) | 24 x 24 CSS px with spacing | WCAG 2.2 |
 
-## Common Violations and Fixes
+### Common Violations and Fixes
 
-### Icon button missing label
+#### Icon button missing label
 
 ```tsx
 // VIOLATION
@@ -75,7 +75,7 @@ Each platform, with its minimum and standard.
 </TouchableOpacity>
 ```
 
-### TextInput using placeholder as label
+#### TextInput using placeholder as label
 
 ```tsx
 // VIOLATION - placeholder is not a label
@@ -92,7 +92,7 @@ Each platform, with its minimum and standard.
 </View>
 ```
 
-### Modal not trapping focus
+#### Modal not trapping focus
 
 ```tsx
 // FIX - Modal component traps VoiceOver automatically
@@ -105,7 +105,7 @@ Each platform, with its minimum and standard.
 </Modal>
 ```
 
-## iOS SwiftUI - Key Accessibility Modifiers
+### iOS SwiftUI - Key Accessibility Modifiers
 
 Each modifier, with its purpose.
 
@@ -118,7 +118,7 @@ Each modifier, with its purpose.
 | `.accessibilityAddTraits(.isButton)` | Adds role trait |
 | `.accessibilityAction(named: "...", {})` | Custom action in Actions rotor |
 
-## Android Compose - Key Semantics
+### Android Compose - Key Semantics
 
 Each modifier, with its purpose.
 
@@ -131,7 +131,7 @@ Each modifier, with its purpose.
 | `semantics { invisibleToUser() }` | Hides from TalkBack |
 | `semantics { mergeDescendants = true }` | Merges child semantics |
 
-## Testing Commands
+### Testing Commands
 
 ```bash
 # React Native Testing Library
@@ -149,6 +149,6 @@ adb shell settings put secure enabled_accessibility_services \
   com.google.android.marvin.talkback/.TalkBackService
 ```
 
-## Skill Location
+### Skill Location
 
 `skills/kb-mobile-accessibility/SKILL.md`

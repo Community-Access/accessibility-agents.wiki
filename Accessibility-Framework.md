@@ -1,4 +1,4 @@
-# Open Source Accessibility Framework in Accessibility Agents
+## Open Source Accessibility Framework in Accessibility Agents
 
 Accessibility Agents is adopting GitHub's
 [Open Source Accessibility Framework](https://open-source-accessibility.github.io/Open-Source-Accessibility-Framework/)
@@ -27,7 +27,7 @@ this package's `osaf-foundational`, `osaf-workflow`, `osaf-testing` and
 definition of done is met. "Recurring" means the mechanism is in place and must
 be repeated; it does not mean it has already been repeated.
 
-## Summary
+### Summary
 
 Status as of 29 October 2026, by phase.
 
@@ -39,7 +39,7 @@ Status as of 29 October 2026, by phase.
 | Community | 6 | 0 |
 | Total | 24 | 0 |
 
-## Foundational phase
+### Foundational phase
 
 The two actions that make the commitment visible and give accessibility work a
 label.
@@ -49,7 +49,7 @@ label.
 | 1 | Create an ACCESSIBILITY.md (`create-an-accessibilitymd`) | Done; recurring | [ACCESSIBILITY.md](../../ACCESSIBILITY.md) at the root; its opening says why accessibility matters to this project. Reviewed at each release and in the monthly review |
 | 2 | Use an accessibility label to track relevant work (`use-an-accessibility-label-to-track-relevant-work`) | Done; recurring | The `accessibility` label exists, the issue form applies it, and it is on every open accessibility issue: #255 to #263. Earlier accessibility work was not labelled; see "Lessons learned" in [the progress update](accessibility-progress.md) |
 
-## Workflow phase
+### Workflow phase
 
 The ten actions that put accessibility into how the project is written,
 reviewed and maintained.
@@ -67,7 +67,7 @@ reviewed and maintained.
 | 9 | Design accessible interfaces (`design-accessible-interfaces`) | Done; recurring | "Interfaces" under "Contributor expectations" in ACCESSIBILITY.md: requirements for terminal output, MCP tool output, reports, generated HTML and documentation pages. Reviewed through the pull request checklist and the owner's review, and for agent edits by the `accessibility-lead` gate. Keyboard access, focus and labels: the agent run in [the testing record](accessibility-testing.md#runs-so-far) found no step that needs a pointer; what it found is tracked in #255, #256, #257 and #263, and visible focus and the screen reader spot check were completed in #258 and #260 (Testing, actions 2 and 3) |
 | 10 | Evaluate key dependencies and upstream blockers (`evaluate-key-dependencies-and-upstream-blockers`) | Done; recurring | "Dependencies and upstream blockers" in ACCESSIBILITY.md lists the clients, Node.js, the MCP SDK, Playwright and Chromium, axe-core, veraPDF, pdf-lib, GLOW and the documentation hosts, with their effect, known barriers and workarounds. New dependencies are reviewed (contributor expectations, pull request checklist, owner responsibilities). The known upstream barrier, [anthropics/claude-code#61497](https://github.com/anthropics/claude-code/issues/61497), is linked and tracked in [#262](https://github.com/Community-Access/accessibility-agents/issues/262) with its workaround |
 
-## Testing phase
+### Testing phase
 
 The six actions that make checking repeatable.
 
@@ -80,7 +80,7 @@ The six actions that make checking repeatable.
 | 5 | Perform accessibility checks for documentation (`perform-accessibility-checks-for-documentation`) | Done; recurring | "Documentation checks" in the testing document covers structure, alternatives, links, captions, tables and code blocks; all 463 Markdown files pass the linter on every pull request; the representative set was reviewed on 2026-10-28 |
 | 6 | Document supported environments and known limitations (`document-supported-environments-and-known-limitations`) | Done; recurring | "Supported environments" in ACCESSIBILITY.md lists clients, operating systems, output and assistive technology, separating supported from tested and saying plainly that no screen reader test is recorded. "Known limitations" describes each barrier by its effect, with a workaround and an issue link |
 
-## Community phase
+### Community phase
 
 The six actions that involve the people who use and build the project.
 
@@ -93,7 +93,7 @@ The six actions that involve the people who use and build the project.
 | 5 | Publish accessibility progress updates (`publish-accessibility-progress-updates`) | Done; recurring | The first update is [the progress page](accessibility-progress.md), linked from ACCESSIBILITY.md and the README. It lists completed work, remaining work, known barriers and links. The practice, monthly prompted by the review issue and linked from each release's notes, is in ACCESSIBILITY.md and [below](#progress-update-practice) |
 | 6 | Share accessibility resources (`share-accessibility-resources`) | Done; recurring | [The resources page](accessibility-resources.md): the testing procedure and record, the Markdown linter, the issue form, the pull request checklist, the monthly review workflow and the framework skills, each with the problem it solves, prerequisites, limitations and where it does not apply; maintained by the accessibility owner |
 
-### Response record
+#### Response record
 
 How past reports were answered, checked on 28 October 2026 against the
 practice in "How we respond". None carried the `accessibility` label, so the
@@ -125,7 +125,7 @@ closed without a documented outcome (a merged fix or an `Outcome:` line), and
 invites the reporter to confirm a fix. The monthly review issue still asks
 whether every open report has been acknowledged.
 
-### Collaboration tools review
+#### Collaboration tools review
 
 The tools people use to take part, what was checked and the alternative
 offered. Reviewed on 28 October 2026 by an AI agent working for the
@@ -142,7 +142,7 @@ technology, and comments on the monthly review issue are welcome.
 | Meetings and calls | None are held or required | Not applicable |
 | The clients (Claude Code, Copilot, Codex, Gemini CLI, Antigravity) | Needed to use the package, not to contribute. Known barriers are in "Dependencies and upstream blockers" in ACCESSIBILITY.md | Contributions to the Markdown skills need only a text editor and Git |
 
-### Recognition practice
+#### Recognition practice
 
 - Before crediting anyone by name or handle, the maintainer asks how they want
   to be credited (name, handle, or not at all) and records the answer on the
@@ -170,7 +170,7 @@ technology, and comments on the monthly review issue are welcome.
   and other contributions, and warns about `credit: asked` items with no
   answer after 14 days: leave those contributors out, or ask them again.
 
-### Progress update practice
+#### Progress update practice
 
 - One update a month in [the progress page](accessibility-progress.md), newest
   first, prompted by the "Accessibility feedback and progress" issue that

@@ -1,4 +1,4 @@
-# The 7.1 standards audit (October 2026)
+## The 7.1 standards audit (October 2026)
 
 Pull request [#221](https://github.com/Community-Access/accessibility-agents/pull/221)
 audited the whole package against current standards and each client's own
@@ -6,7 +6,7 @@ documentation, as of 28 October 2026, and fixed what it found. The
 [changelog entry for 7.1.0](../../CHANGELOG.md) lists every change; this page
 records how the work was done, what was decided and what is left.
 
-## How the facts were checked
+### How the facts were checked
 
 - Two research passes read primary sources only: w3.org, federalregister.gov,
   ada.gov, etsi.org, iso.org, pdfa.org, and the documentation of VS Code,
@@ -21,7 +21,7 @@ records how the work was done, what was decided and what is left.
   Codex plugin route with Codex CLI 0.165.0, the Office snippets against
   generated files, and the CI workflows locally before pushing.
 
-## What was broken
+### What was broken
 
 - Installing as a plugin loaded no hooks and no MCP server on any client, and
   the server could not start without `node_modules`. It now ships bundled.
@@ -38,7 +38,7 @@ records how the work was done, what was decided and what is left.
 - The high-impact CI check scanned a page that is broken on purpose, so it
   could never pass; it had crashed before scanning, which hid that.
 
-## Decisions
+### Decisions
 
 - **MCP server:** bundled with esbuild into `mcp-server/dist/stdio.mjs`; a
   gate rebuilds it and fails on any difference.
@@ -56,7 +56,7 @@ records how the work was done, what was decided and what is left.
   changelog's Contributors section); the rest were superseded by 7.x or did
   not match their sources.
 
-## Known limits
+### Known limits
 
 - The Antigravity gate is tested against the documented hook payloads, not in
   a live Antigravity session.
@@ -67,9 +67,9 @@ records how the work was done, what was decided and what is left.
 - A few small claims had no primary source that could be reached; the audit
   logs list them, and they were left as written rather than guessed.
 
-## Where to go next
+### Where to go next
 
-### VS Code
+#### VS Code
 
 VS Code installs the package as an agent plugin; there is no extension to
 publish.
@@ -90,7 +90,7 @@ publish.
    to the plugin needs the Marketplace publisher's login. Its source is in
    git history before 7.1.0 (`vscode-extension/` at commit `decf6ba`).
 
-### Other follow-ups
+#### Other follow-ups
 
 - Run the Antigravity gate in a live Antigravity session once one is available.
 - Measure Copilot CLI in the live client check from a signed-in machine.

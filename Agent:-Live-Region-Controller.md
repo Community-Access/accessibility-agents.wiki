@@ -1,8 +1,8 @@
-# live-region-controller - Dynamic Content Announcements
+## live-region-controller - Dynamic Content Announcements
 
 > Bridges visual changes to screen reader awareness. Handles `aria-live` regions, toast notifications, loading states, search result counts, filter updates, progress indicators, and any content that changes without a full page reload.
 
-## When to Use It
+### When to Use It
 
 - Toast notifications and alerts
 - Search results (count changes, loading states)
@@ -13,7 +13,7 @@
 - Progress indicators and loading spinners
 - Any content that appears, disappears, or changes without navigating to a new page
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 7 live region issues detected</summary>
@@ -28,11 +28,11 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Visual styling of notifications (contrast-master), focus management when notifications appear (keyboard-navigator), or the structure of the notification content itself.
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -50,13 +50,13 @@ Visual styling of notifications (contrast-master), focus management when notific
 /live-region-controller how should I announce loading states?
 ```
 
-## The Problem This Agent Solves
+### The Problem This Agent Solves
 
 Screen readers only hear what changes in the DOM. When content updates without a page reload - a toast appears, search results load, a filter is applied, a form is submitted - a sighted user sees the change. A screen reader user hears nothing unless a live region is present to announce it.
 
 Live regions bridge this gap. `aria-live="polite"` tells the browser: "When this region's content changes, announce it at the next available pause in reading." `aria-live="assertive"` interrupts immediately (for critical alerts only).
 
-## Step-by-Step: Adding Live Region Coverage
+### Step-by-Step: Adding Live Region Coverage
 
 **You say:**
 
@@ -113,7 +113,7 @@ function SearchResults({ results, loading }) {
 3. `aria-live="polite"` does not interrupt ongoing speech
 4. The visual spinner is `aria-hidden="true"` because the live region already handles the announcement
 
-## Politeness Guide
+### Politeness Guide
 
 Each politeness guide, with use polite for and use assertive for.
 
@@ -128,7 +128,7 @@ Each politeness guide, with use polite for and use assertive for.
 
 `assertive` interrupts whatever the screen reader is currently reading. It creates a jarring experience. Reserve it for genuinely urgent content where the user must act immediately.
 
-## The Live Region Must Pre-Exist
+### The Live Region Must Pre-Exist
 
 This is the most common live region implementation mistake. This does NOT work:
 
@@ -163,7 +163,7 @@ function App() {
 }
 ```
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -178,7 +178,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /live-region-controller check search result announcements
@@ -187,7 +187,7 @@ Each connection, with connect to and when.
 /live-region-controller review all aria-live usage in this project
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /live-region-controller review dynamic content updates in this component
@@ -197,7 +197,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

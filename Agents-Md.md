@@ -1,4 +1,4 @@
-# AGENTS.md
+## AGENTS.md
 
 The always-on instruction file, in the format every agentic client reads.
 
@@ -10,7 +10,7 @@ The always-on instruction file, in the format every agentic client reads.
 | Governs here | the one file every client loads before the user has spoken |
 | Checked by | `scripts/validate-skills.mjs`, which asserts its size and that `CLAUDE.md` imports it |
 
-## What the specification says
+### What the specification says
 
 Plain Markdown, no required fields, placed at the repository root or closer to
 the files it governs. The nearest file wins; a chat prompt overrides all. There
@@ -23,7 +23,7 @@ is no size guidance in the specification itself, but the clients have some:
 | Gemini CLI, Antigravity | `context.fileName` in settings, or an extension's `contextFileName` | none stated |
 | Claude Code | `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md` | none stated |
 
-## How this package uses it
+### How this package uses it
 
 There is one `AGENTS.md`, about 800 tokens. It holds:
 
@@ -43,14 +43,14 @@ client-specific notes to this documentation.
 `.github/copilot-instructions.md` no longer exist; the clients that read them
 read `AGENTS.md`.
 
-## Why it is small
+### Why it is small
 
 Every token in this file is paid on every turn, on every client, by every user.
 Before 7.0 the equivalent files cost 5,400 tokens on Claude Code and 6,700 on
 Copilot, and most of that was tables the model could not act on. The contract
 is now the part that changes behaviour; the reference material is a link away.
 
-## Sources
+### Sources
 
 - AGENTS.md: <https://agents.md/>
 - Codex discovery and the 32 KiB limit: <https://learn.chatgpt.com/docs/agent-configuration/agents-md>

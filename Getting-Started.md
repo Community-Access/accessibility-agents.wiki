@@ -1,19 +1,19 @@
-# Getting started
+## Getting started
 
 Ten minutes from clone to a first audit, on any of the five clients. Nothing
 here needs a compiler, an extension, or a per-client layout: the package is one
 `skills/` directory that every client reads.
 
-## What you need
+### What you need
 
 - Node.js on an LTS line: 26, 24 or 22 (Node 20 reached end of life on 30 April 2026)
 - One of: Claude Code, Codex CLI, GitHub Copilot CLI or VS Code, Gemini CLI, Antigravity
 - For document scanning, nothing extra; for PDF/UA validation, veraPDF; for
   behavioural web scans, Playwright. Each is detected and reported, never assumed.
 
-## Install
+### Install
 
-### As a plugin, which loads the skills, the hooks and the MCP server registration
+#### As a plugin, which loads the skills, the hooks and the MCP server registration
 
 ```text
 Claude Code   /plugin marketplace add Community-Access/accessibility-agents
@@ -62,7 +62,7 @@ Gemini session. Listing in the Gemini extensions gallery needs the
 `gemini-cli-extension` repository topic; Gemini's documentation does not say
 outright whether the gallery lists a manifest found only in a release archive.
 
-### Directly from a checkout, for any client
+#### Directly from a checkout, for any client
 
 ```bash
 git clone https://github.com/Community-Access/accessibility-agents
@@ -88,7 +88,7 @@ left to merge by hand. It never overwrites a hooks file or a skill you have edit
 `~/.gemini/config/hooks.json`; its gate opens when Antigravity reads the lead's
 `SKILL.md`, and it is tested against the payloads Antigravity documents, not yet in a live Antigravity session.
 
-### In a GitHub Codespace
+#### In a GitHub Codespace
 
 The repository has a dev container (`.devcontainer/devcontainer.json`, Node 24).
 On first start it installs the root and MCP server dependencies, installs
@@ -98,7 +98,7 @@ workspace's `.vscode/mcp.json` registers the bundled MCP server. So Copilot Chat
 in a codespace has the skills, the MCP server and the browser scanners with no
 further steps. veraPDF is not installed; add it if you need PDF/UA validation.
 
-### For developing this repository
+#### For developing this repository
 
 ```bash
 node scripts/dev-link.mjs
@@ -107,7 +107,7 @@ node scripts/dev-link.mjs
 Links `.agents/skills` to `skills/` so Codex, Copilot, VS Code, Gemini CLI and Antigravity read the checkout directly.
 Claude Code needs no link: run it with `--plugin-dir .`.
 
-## Your first audit
+### Your first audit
 
 Describe the problem. You do not need to name a skill, but you can.
 
@@ -124,7 +124,7 @@ own context. 61 of those, such as `/aria-specialist`, are also in the slash
 menu; the 46 reference and helper skills set `user-invocable: false` and are
 not.
 
-## What the gate does
+### What the gate does
 
 Once installed, an edit to a user-facing file is refused until
 `accessibility-lead` has completed in the session:
@@ -138,7 +138,7 @@ That is the intended behaviour, not a fault. Build output, tests, stories and
 dependencies are exempt. The reminder that explains the gate appears once per
 session, not on every prompt.
 
-## Reading a report
+### Reading a report
 
 Every accessibility audit report has the same seven sections, because a script writes them from the
 skills' findings rather than the model typing them:
@@ -154,7 +154,7 @@ skills' findings rather than the model typing them:
 The merged findings are embedded at the end of the report, which is what makes
 the next run's delta free.
 
-## Verify the installation
+### Verify the installation
 
 ```bash
 npm run verify        # every gate
@@ -162,7 +162,7 @@ npm run verify:live   # what a real client session actually loads
 npm run measure       # what the package costs, per client
 ```
 
-## Next
+### Next
 
 - [Skills reference](../reference/skills/README.md): every skill, by tier and domain
 - [Configuration](../reference/configuration.md): scan config files and budgets

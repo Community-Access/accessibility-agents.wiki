@@ -1,4 +1,4 @@
-# Dependency supply chain
+## Dependency supply chain
 
 No shipped dependency carries a known high or critical advisory, and a gate
 checks that against the registry rather than assuming it.
@@ -10,7 +10,7 @@ checks that against the registry rather than assuming it.
 | Governs here | two dependency trees, root tooling and the MCP server, both gated |
 | Checked by | `npm run verify:deps`, part of `npm run verify` |
 
-## The two trees
+### The two trees
 
 Each tree, with what it is for and what fails the gate.
 
@@ -22,7 +22,7 @@ Each tree, with what it is for and what fails the gate.
 Offline is not a pass. When the registry cannot be reached the gate exits 2 and
 says so, rather than printing a green line it has not earned.
 
-## Transitive dependencies with no fixed parent
+### Transitive dependencies with no fixed parent
 
 Three of the MCP server's advisories were in packages it does not depend on
 directly: `fast-uri` through ajv, `hono` through the MCP SDK, and `ip-address`
@@ -47,7 +47,7 @@ An override raises a floor; it does not force an incompatible version. Remove
 one once its parent ships a range that cannot resolve below the patched
 release.
 
-## Why this gate exists
+### Why this gate exists
 
 Until 7.0.1 nothing in the repository checked any dependency tree. GitHub was
 reporting 58 advisories on the default branch, 24 of them high, and the only
@@ -55,14 +55,14 @@ place that appeared was the warning `git push` prints. A project that enforces
 accessibility on other people's code should not learn about its own supply
 chain from a push message.
 
-## Reproducing
+### Reproducing
 
 ```bash
 npm run verify:deps
 npm audit --prefix mcp-server
 ```
 
-## Sources
+### Sources
 
 - npm audit: <https://docs.npmjs.com/cli/commands/npm-audit>
 - npm overrides: <https://docs.npmjs.com/cli/configuring-npm/package-json#overrides>

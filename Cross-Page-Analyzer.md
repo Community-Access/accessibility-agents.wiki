@@ -1,8 +1,8 @@
-# cross-page-analyzer
+## cross-page-analyzer
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [web-accessibility-wizard](./web-accessibility-wizard.md) (and the accessibility-lead team) when auditing multiple web pages. You do not need to invoke it directly.
 
-## What It Does
+### What It Does
 
 `cross-page-analyzer` receives aggregated scan findings from multiple web page audits and:
 
@@ -11,7 +11,7 @@
 3. **Generates a cross-page comparison scorecard** - a table showing all pages side-by-side with scores and issue counts
 4. **Tracks remediation progress** - when a baseline is provided, classifies each finding as Fixed, New, Persistent, or Regressed
 
-## When It Runs
+### When It Runs
 
 The `web-accessibility-wizard` calls this agent during multi-page audits:
 
@@ -19,7 +19,7 @@ The `web-accessibility-wizard` calls this agent during multi-page audits:
 - `compare-web-audits` prompt - when comparing two audit reports across time
 - Full site audits triggered by the accessibility-lead in a comprehensive review
 
-## Scoring Formula
+### Scoring Formula
 
 Scores and grades come from `skills/a11y-core/scripts/merge-findings.mjs`,
 which `render-report.mjs` runs for every report; the analyzer does not compute
@@ -35,7 +35,7 @@ score   = max(0, round(100 - (penalty / checks) x 20))
 
 A finding found by two sources (for example axe-core and code review) is `high` confidence; there is no higher level or multiplier.
 
-### Grade Table
+#### Grade Table
 
 Each score band, with its grade.
 
@@ -47,7 +47,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-## Issue Classification
+### Issue Classification
 
 The agent examines which issues appear across multiple pages and assigns each a type:
 
@@ -59,7 +59,7 @@ The agent examines which issues appear across multiple pages and assigns each a 
 
 **Why this matters:** A systemic issue fixed in `<Header />` or `<Footer />` disappears from every page at once. Fixing the highest-impact systemic issues first produces the greatest accessibility improvement per hour of engineering work.
 
-## Comparison Scorecard
+### Comparison Scorecard
 
 For a 5-page audit, the agent produces a scorecard table like:
 
@@ -73,7 +73,7 @@ For a 5-page audit, the agent produces a scorecard table like:
 
 This scorecard appears in the audit report and in commit comments when the wizard posts results to a pull request.
 
-## Remediation Tracking
+### Remediation Tracking
 
 When baseline report data is provided, every finding is classified:
 
@@ -86,11 +86,11 @@ When baseline report data is provided, every finding is classified:
 
 The `compare-web-audits` prompt surfaces this classification to users as a progress overview: "12 Fixed, 3 New, 8 Persistent, 1 Regressed."
 
-## Playwright-Enhanced Analysis
+### Playwright-Enhanced Analysis
 
 When Playwright behavioral testing data is available from `playwright-scanner`, the cross-page analyzer gains two additional capabilities:
 
-### Accessibility Tree Diffing
+#### Accessibility Tree Diffing
 
 Compares browser accessibility tree snapshots across pages to detect:
 
@@ -101,7 +101,7 @@ Compares browser accessibility tree snapshots across pages to detect:
 
 Produces a **structural consistency score** (0-100) where 100 means all pages share identical structure.
 
-### Keyboard Flow Comparison
+#### Keyboard Flow Comparison
 
 Compares tab-order sequences across pages to detect:
 
@@ -110,7 +110,7 @@ Compares tab-order sequences across pages to detect:
 - **Tab count variance** - Pages with dramatically different tab stop counts flagged
 - **Focus management patterns** - How focus handles route changes across pages
 
-## Connections
+### Connections
 
 Each component, with its role.
 

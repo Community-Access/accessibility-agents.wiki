@@ -1,10 +1,10 @@
-# repo-manager - Repository Setup and Infrastructure Specialist
+## repo-manager - Repository Setup and Infrastructure Specialist
 
 > Scaffold issue templates, contributing guides, CI/CD workflows, labels, licenses, changelogs, README badges, and everything else a well-run open source repo needs - without touching a single line of application code. Every generated file is previewed before it is written.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 When you create a new GitHub repository, it is just an empty shell. Making it welcoming to contributors, navigable for users, and trustworthy to maintainers takes dozens of small files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue templates, PR templates, CI workflows, labels, `FUNDING.yml`, a proper README, and more.
 
@@ -23,9 +23,9 @@ Use repo-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /repo-manager set up this repo
@@ -35,7 +35,7 @@ Use repo-manager when:
 /repo-manager draft a release for v2.0
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /repo-manager set up repo
@@ -44,7 +44,7 @@ Use repo-manager when:
 /repo-manager create release
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub set up repo
@@ -53,7 +53,7 @@ Use repo-manager when:
 
 ---
 
-## What It Can Generate
+### What It Can Generate
 
 <details>
 <summary>Expand full capability reference (14 categories)</summary>
@@ -79,9 +79,9 @@ Use repo-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Full Setup Flow
+#### Full Setup Flow
 
 1. **Detection first:**
 
@@ -99,7 +99,7 @@ Use repo-manager when:
 
 5. **Provides next steps** after generation: file paths, `gh` commands to run, how to test templates in GitHub's UI.
 
-### Adding Issue Templates
+#### Adding Issue Templates
 
 The agent generates YAML form templates (the current GitHub standard, not legacy Markdown templates). Every template set includes a `config.yml` for the template chooser.
 
@@ -110,7 +110,7 @@ The default templates generated:
 
 To build a custom template interactively, use [template-builder](./template-builder.md).
 
-### Scaffolding CI/CD
+#### Scaffolding CI/CD
 
 The agent detects your language and generates an appropriate workflow. All generated CI files:
 
@@ -146,7 +146,7 @@ jobs:
       - run: npm test
 ```
 
-### Setting Up Labels
+#### Setting Up Labels
 
 The agent generates the standard label taxonomy and provides the `gh label create` commands to apply them:
 
@@ -158,7 +158,7 @@ gh label create "good first issue" --color "#7057ff" --description "Good for new
 
 Confirm before any `gh` commands are run.
 
-### Drafting a Release
+#### Drafting a Release
 
 1. The agent reads commit history since the last tag
 2. Groups commits by type (feat, fix, docs, chore)
@@ -167,12 +167,12 @@ Confirm before any `gh` commands are run.
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Full Setup
+#### Full Setup
 
 ```text
 /repo-manager set up this repo for open source contributions
@@ -180,7 +180,7 @@ Confirm before any `gh` commands are run.
 /repo-manager scaffold everything - templates, CI, labels, contributing guide
 ```
 
-### Individual Files
+#### Individual Files
 
 ```text
 /repo-manager add a CONTRIBUTING.md
@@ -191,7 +191,7 @@ Confirm before any `gh` commands are run.
 /repo-manager generate a license - help me choose
 ```
 
-### CI and Labels
+#### CI and Labels
 
 ```text
 /repo-manager scaffold a CI workflow for this project
@@ -200,7 +200,7 @@ Confirm before any `gh` commands are run.
 /repo-manager add the accessibility label
 ```
 
-### Releases and Changelogs
+#### Releases and Changelogs
 
 ```text
 /repo-manager draft a release for v2.0
@@ -208,7 +208,7 @@ Confirm before any `gh` commands are run.
 /repo-manager help me create and push a release tag
 ```
 
-### Contributor Pipeline
+#### Contributor Pipeline
 
 ```text
 /repo-manager seed good first issues from this repo's TODOs
@@ -220,7 +220,7 @@ Confirm before any `gh` commands are run.
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -235,7 +235,7 @@ Confirm before any `gh` commands are run.
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -253,7 +253,7 @@ Confirm before any `gh` commands are run.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

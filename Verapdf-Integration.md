@@ -1,17 +1,17 @@
-# veraPDF Integration
+## veraPDF Integration
 
-## Overview
+### Overview
 
 The `run_verapdf_scan` MCP tool integrates [veraPDF](https://verapdf.org/) - the reference implementation for PDF/UA (ISO 14289) validation - into the accessibility agent ecosystem. veraPDF is used by the PDF Association, Library of Congress, and EU accessibility bodies.
 
-## How It Works
+### How It Works
 
 1. The tool shells out to the `verapdf` CLI with `--format json` output
 2. Parses the structured JSON report
 3. Maps veraPDF findings to our internal PDFUA rule IDs (Matterhorn Protocol)
 4. Returns findings compatible with the document-accessibility-wizard workflow
 
-## Two-Tier PDF Scanning
+### Two-Tier PDF Scanning
 
 Each tier, with its tool, speed, coverage and dependency.
 
@@ -22,7 +22,7 @@ Each tier, with its tool, speed, coverage and dependency.
 
 When both tiers run, findings are correlated by rule ID. An issue found by both tiers is `high` confidence (factor 1.0); there is no higher tier or multiplier.
 
-## What veraPDF Catches That the Regex Parser Cannot
+### What veraPDF Catches That the Regex Parser Cannot
 
 Each capability, with its regex parser and verapdf.
 
@@ -37,17 +37,17 @@ Each capability, with its regex parser and verapdf.
 | Check font embedding completeness | Heuristic | Full |
 | Full Matterhorn Protocol (136 failure conditions) | ~30 rules | All 136 |
 
-## Installation
+### Installation
 
 veraPDF requires Java 11 or later.
 
-### macOS
+#### macOS
 
 ```bash
 brew install verapdf
 ```
 
-### Windows
+#### Windows
 
 Install Java first if it is not already present:
 
@@ -63,15 +63,15 @@ choco install verapdf
 
 If you do not use Chocolatey, use the manual installer from <https://docs.verapdf.org/install/>.
 
-### Alternative Install Path
+#### Alternative Install Path
 
 Use the manual installer from <https://docs.verapdf.org/install/>.
 
-### Manual Download
+#### Manual Download
 
 Download from <https://docs.verapdf.org/install/>
 
-### Verify Installation
+#### Verify Installation
 
 ```bash
 verapdf --version
@@ -79,7 +79,7 @@ verapdf --version
 
 On Windows, restart the terminal or editor after installing Java or veraPDF so the updated `PATH` is visible.
 
-## Validation Flavours
+### Validation Flavours
 
 Each flavour, with standard and use case.
 
@@ -92,13 +92,13 @@ Each flavour, with standard and use case.
 | `3a`, `3b`, `3u` | PDF/A-3 | Archival level 3 |
 | `4`, `4e`, `4f` | PDF/A-4 | Archival level 4 |
 
-## Graceful Degradation
+### Graceful Degradation
 
 If veraPDF is not installed, the tool returns installation instructions. The existing `scan_pdf_document` tool continues to work independently - veraPDF is purely additive.
 
-## MCP Tool API
+### MCP Tool API
 
-### `run_verapdf_scan`
+#### `run_verapdf_scan`
 
 **Input:**
 
@@ -108,7 +108,7 @@ If veraPDF is not installed, the tool returns installation instructions. The exi
 
 **Output:** Structured text with per-finding details including rule ID, severity, message, clause reference, and element context.
 
-## Related Components
+### Related Components
 
 Each component, with its role.
 

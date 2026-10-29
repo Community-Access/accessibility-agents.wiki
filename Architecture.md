@@ -1,10 +1,10 @@
-# Architecture
+## Architecture
 
 How the package fits together, and the reasons behind each choice. Every
 mechanism here is checked by a gate in `npm run verify`; the reasons are what
 this page adds.
 
-## The problem this shape solves
+### The problem this shape solves
 
 Models forget accessibility while generating code. The fix is to put a
 reviewer between the model and the file, every time, on every client. Doing
@@ -15,7 +15,7 @@ thorough and unaffordable.
 
 The 7.0 shape keeps the review and removes the cost.
 
-## One tree, four tiers
+### One tree, four tiers
 
 Every agent is an Agent Skill under `skills/`. There are no per-client copies:
 Claude Code, the Copilot CLI and VS Code can read the directory as a plugin;
@@ -45,7 +45,7 @@ A specialist that no router names is unreachable. Each router's
 by `scripts/build-dispatch-matrices.mjs`, and the validator fails when a
 specialist appears in no matrix.
 
-## Pointer dispatch
+### Pointer dispatch
 
 A router never reads a specialist's body. It sends the client's generic
 subagent a prompt under 300 tokens that names the skill:
@@ -67,7 +67,7 @@ to read it and once to send it: 26,929 tokens for the largest. It now pays
 about 120. `<skills-root>` is the folder holding the router's own folder, sent
 as an absolute path, because the subagent starts in the user's project.
 
-## Progressive disclosure
+### Progressive disclosure
 
 A skill's `SKILL.md` is under 6 KiB: role, the checklist, when to read more.
 The long tail lives in `references/`, opened only when a task reaches it. The
@@ -79,7 +79,7 @@ registries, scoring formulas. They are exempt from the body budget because a
 split lookup table is slower to use, and nothing loads one unless a skill cites
 it.
 
-## Findings, not prose
+### Findings, not prose
 
 Every accessibility scanning skill returns JSON against one schema,
 `skills/a11y-core/schemas/findings.schema.json`. That single decision gives
@@ -96,7 +96,7 @@ the package most of its new capabilities:
 The MCP server's 39 tools return the same shape, so a finding means the same
 thing whether a skill or a scanner produced it.
 
-## The enforcement gate
+### The enforcement gate
 
 One script, `hooks/guard.mjs`, and a manifest per client (the plugin files
 `hooks/hooks.json` and `com.github.copilot/hooks/hooks.json`, and direct-install
@@ -114,7 +114,7 @@ reading its `SKILL.md` with `view_file`: neither has a completion event, so the
 gate opens when the lead's instructions are loaded. On Claude Code the finalize
 behaviour remains the backstop; Antigravity has none wired.
 
-## Measured, budgeted, verified
+### Measured, budgeted, verified
 
 `skills/a11y-core/scripts/measure-context.mjs` reports what the package costs
 per client; `budgets.json` holds the ceilings; CI fails on regression.
@@ -122,7 +122,7 @@ per client; `budgets.json` holds the ceilings; CI fails on regression.
 checks and what a failure would cost a person. The evidence is in
 [the conformance dossier](../standards/conformance.md).
 
-## Decisions and trade-offs
+### Decisions and trade-offs
 
 **No native subagent definitions.** The old agent formats could restrict tools
 per agent; the Agent Skills standard cannot. The dispatch prompt carries

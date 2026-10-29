@@ -1,10 +1,10 @@
-# Plugin Packaging Guide
+## Plugin Packaging Guide
 
 How Accessibility Agents is packaged, distributed and installed in 7.x. The
 standard behind it, and exactly which manifest each client reads, is in
 [Agent Plugins 1.0](../../standards/agent-plugins.md).
 
-## What ships
+### What ships
 
 One repository, one copy of each skill. Every client reads the same files.
 
@@ -20,9 +20,9 @@ One repository, one copy of each skill. Every client reads the same files.
 | `mcp-server/` | the MCP server (39 tools); `mcp-server/dist/stdio.mjs` is the committed stdio bundle the plugins launch |
 | `templates/` | scan configuration profiles |
 
-## Distribution formats
+### Distribution formats
 
-### 1. Plugin (recommended where available)
+#### 1. Plugin (recommended where available)
 
 ```text
 Claude Code   /plugin marketplace add Community-Access/accessibility-agents
@@ -55,7 +55,7 @@ edit gate. For the gate, use `npm run setup` instead, which writes
 with `codex mcp add accessibility-agents -- node "<checkout>/mcp-server/dist/stdio.mjs"`.
 Use one route, not both.
 
-### 2. Direct install from a checkout
+#### 2. Direct install from a checkout
 
 ```bash
 git clone https://github.com/Community-Access/accessibility-agents
@@ -71,7 +71,7 @@ present, and writes the hook manifest for each client it finds. Claude Code
 does not read `~/.agents/skills`; use the plugin, or `claude --plugin-dir` on
 the checkout. See [Getting started](../../getting-started/README.md).
 
-### 3. MCP server only
+#### 3. MCP server only
 
 ```bash
 node mcp-server/dist/stdio.mjs   # stdio bundle, no install needed
@@ -98,7 +98,7 @@ The server provides 39 tools; the generated
 annotations. Without the skills, a client gets the tools but not the guided
 workflows.
 
-## Custom packages and extensions
+### Custom packages and extensions
 
 To add organization-specific rules or skills:
 
@@ -112,7 +112,7 @@ Trimming the package to a subset of skills is possible, but the routers'
 dispatch matrices are generated from the skills present, so rebuild them after
 removing any.
 
-## Version management
+### Version management
 
 Pin to a release tag or commit:
 

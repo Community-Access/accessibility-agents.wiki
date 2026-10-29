@@ -1,10 +1,10 @@
-# daily-briefing - Your Morning GitHub Command Center
+## daily-briefing - Your Morning GitHub Command Center
 
 > Generates a comprehensive, prioritized briefing of everything happening across your GitHub repos - open issues, PR queue, CI status, security alerts, accessibility updates, releases, and community activity - in both markdown and HTML formats, saved to your workspace.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The daily-briefing agent is the first thing you open each morning (or afternoon, or whenever your workday starts). Its job is to replace the 15-minute tab-switching ritual of manually checking GitHub, Slack, and email for what needs your attention. It collects from up to nine data streams simultaneously and produces a single, prioritized briefing document that tells you:
 
@@ -26,9 +26,9 @@ Use daily-briefing when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 1. Open Copilot Chat: `Ctrl+Shift+I` (Windows) or `Cmd+Shift+I` (macOS)
 2. Type your request:
@@ -39,7 +39,7 @@ Use daily-briefing when:
    /daily-briefing what happened since yesterday?
    ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /daily-briefing morning briefing
@@ -47,7 +47,7 @@ Use daily-briefing when:
 /daily-briefing what needs my attention today?
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub morning standup
@@ -58,7 +58,7 @@ GitHub Hub will route you automatically.
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -78,7 +78,7 @@ GitHub Hub will route you automatically.
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
 Collecting a full briefing takes 30 to 60 seconds for large multi-repo scopes. The agent announces progress throughout so you always know what is happening.
 
@@ -130,7 +130,7 @@ After the briefing is generated, the agent offers action paths. You can deep-div
 
 ---
 
-## Output Structure
+### Output Structure
 
 Every briefing document follows this structure:
 
@@ -169,7 +169,7 @@ Every briefing document follows this structure:
 
 ---
 
-## Preferences Configuration
+### Preferences Configuration
 
 Create `.github/accessibility-agents/preferences.md` in your workspace to control briefing behavior. See [preferences.example.md](../preferences.example.md) for the full reference. Key options:
 
@@ -203,12 +203,12 @@ sections:
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Daily Use
+#### Daily Use
 
 ```text
 /daily-briefing morning briefing
@@ -217,7 +217,7 @@ sections:
 /daily-briefing show me what happened overnight
 ```
 
-### Scoped Briefings
+#### Scoped Briefings
 
 ```text
 /daily-briefing briefing for community-access/accessibility-agents only
@@ -226,7 +226,7 @@ sections:
 /daily-briefing weekly summary for the team meeting
 ```
 
-### Follow-Up Actions
+#### Follow-Up Actions
 
 ```text
 /daily-briefing deep dive into issue #142
@@ -238,7 +238,7 @@ sections:
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -254,7 +254,7 @@ sections:
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -269,7 +269,7 @@ sections:
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

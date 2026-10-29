@@ -1,8 +1,8 @@
-# contrast-master - Color Contrast and Visual Accessibility
+## contrast-master - Color Contrast and Visual Accessibility
 
 > Verifies color contrast ratios, checks dark mode, ensures focus indicators are visible, validates that no information is conveyed by color alone, and provides comprehensive guidance on user preference media queries.
 
-## When to Use It
+### When to Use It
 
 - Choosing colors or creating themes
 - CSS styling, Tailwind classes, or design tokens
@@ -11,7 +11,7 @@
 - Any use of color to convey state (error, success, warning)
 - Design system compliance
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 8 contrast issues detected</summary>
@@ -27,11 +27,11 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Non-visual issues (ARIA, keyboard, live regions). It owns the visual/color domain exclusively.
 
-## User Preference Media Query Coverage
+### User Preference Media Query Coverage
 
 <details>
 <summary>Expand media query coverage</summary>
@@ -45,12 +45,12 @@ Non-visual issues (ARIA, keyboard, live regions). It owns the visual/color domai
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /contrast-master check all color combinations in globals.css
@@ -59,7 +59,7 @@ Non-visual issues (ARIA, keyboard, live regions). It owns the visual/color domai
 /contrast-master check focus indicator visibility in this component
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /contrast-master review the color palette in this design system
@@ -69,7 +69,7 @@ Non-visual issues (ARIA, keyboard, live regions). It owns the visual/color domai
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

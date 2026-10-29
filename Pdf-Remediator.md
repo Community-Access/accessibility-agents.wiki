@@ -1,15 +1,15 @@
-# pdf-remediator - PDF Accessibility Remediator
+## pdf-remediator - PDF Accessibility Remediator
 
 > Extends the PDF audit workflow with actual fix capability. Generates scripts for programmatic fixes via pdf-lib, qpdf, and ghostscript, and provides step-by-step Adobe Acrobat Pro instructions for manual fixes that require visual editing.
 
-## When to Use It
+### When to Use It
 
 - After running `pdf-accessibility` and receiving an audit report with findings
 - When you need to batch-fix common PDF accessibility issues (title, language, tags)
 - When you need guided Acrobat Pro instructions for complex fixes (table structure, forms)
 - Before re-publishing PDFs that failed accessibility compliance checks
 
-## Fix Categories
+### Fix Categories
 
 <details>
 <summary>Expand - Auto-fixable issues (8 types)</summary>
@@ -41,7 +41,7 @@
 
 </details>
 
-## Process
+### Process
 
 1. **Read audit report** - looks for existing `DOCUMENT-ACCESSIBILITY-AUDIT.md`
 2. **Classify fixes** - separates findings into auto-fixable vs. manual
@@ -49,7 +49,7 @@
 4. **Guide manual fixes** - provides step-by-step Acrobat Pro instructions
 5. **Verify** - recommends re-running the PDF accessibility audit
 
-## Handoffs
+### Handoffs
 
 Each target, with its when.
 
@@ -58,18 +58,18 @@ Each target, with its when.
 | `pdf-accessibility` | Run a full audit before attempting remediation |
 | `accessibility-lead` | Run veraPDF PDF/UA validation |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /pdf-remediator Fix the accessibility issues in report.pdf - set the title, 
 add language, and guide me through fixing the table structure.
 ```
 
-## Required Tools
+### Required Tools
 
 - `read`, `search`, `edit`, `runInTerminal`, `askQuestions`
 - External: pdf-lib (npm), qpdf (CLI), Adobe Acrobat Pro (for manual fixes)
 
-## API Scopes
+### API Scopes
 
 No GitHub API access required. Operates on local files only.

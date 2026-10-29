@@ -1,15 +1,15 @@
-# pdf-accessibility - PDF Document Accessibility
+## pdf-accessibility - PDF Document Accessibility
 
 > Scans PDF documents for conformance with PDF/UA (ISO 14289) and the Matterhorn Protocol. Uses the `scan_pdf_document` MCP tool to parse PDF files and check tagged structure, metadata (title, language), bookmarks, form field labels, figure alt text, table structure, font embedding, and encryption restrictions.
 
-## When to Use It
+### When to Use It
 
 - Reviewing PDFs before publishing or distributing
 - Checking PDF conformance for procurement (Section 508, EN 301 549)
 - Auditing scanned documents for basic structural accessibility
 - Verifying PDF/UA compliance after conversion from Office documents
 
-## Rule Layers
+### Rule Layers
 
 <details>
 <summary>Expand - 3 rule layers (56 rules total)</summary>
@@ -22,7 +22,7 @@
 
 </details>
 
-## Key Checks
+### Key Checks
 
 <details>
 <summary>Expand - 10 key PDF/UA checks</summary>
@@ -40,7 +40,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -54,7 +54,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code (terminal):**
 
@@ -75,7 +75,7 @@
 
 **Via document-accessibility-wizard:** For bulk PDF audits or mixed-format collections, the wizard handles PDF scanning alongside Office document scanning.
 
-## Requirements
+### Requirements
 
 PDF scanning does not work from the agent file alone. The actual scan is executed by the MCP server in `mcp-server/`.
 
@@ -88,7 +88,7 @@ PDF scanning does not work from the agent file alone. The actual scan is execute
 
 For the shortest working setup, see [../../mcp-server/PDF-QUICKSTART.md](../../../mcp-server/PDF-QUICKSTART.md).
 
-## Step-by-Step: What a Scan Session Looks Like
+### Step-by-Step: What a Scan Session Looks Like
 
 **You say:**
 
@@ -122,9 +122,9 @@ add alt text before PDF export to avoid needing to retrofit.
 
 5. **Delivers the score, grade, rule violation list, and next steps.**
 
-## Understanding Your Results
+### Understanding Your Results
 
-### Score Interpretation
+#### Score Interpretation
 
 The score and grade come from the report renderer (`skills/a11y-core/scripts/merge-findings.mjs`), after document checker levels are mapped to the canonical severities. A score is not a conformance claim.
 
@@ -138,11 +138,11 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-### The Verdict on Scanned PDFs
+#### The Verdict on Scanned PDFs
 
 PDFQ.SCAN.001 triggers when a PDF consists primarily of scanned images with no selectable text. This is the worst possible accessibility outcome for a PDF - a screen reader cannot read a scanned image. The only remediation is OCR (Optical Character Recognition) to convert the scanned pages to selectable text, followed by a full tagging pass. The agent will flag this immediately if detected and recommend stopping the audit until remediation is complete.
 
-### What to Fix First
+#### What to Fix First
 
 1. **PDFQ.SCAN.001** (Scanned image PDF) - If this fires, nothing else matters until OCR is complete.
 2. **PDFQ.ENC.001** (Encryption blocking AT) - If the PDF's security settings block screen readers, fix the permissions before proceeding.
@@ -150,11 +150,11 @@ PDFQ.SCAN.001 triggers when a PDF consists primarily of scanned images with no s
 4. **PDFUA.META.001/002** (Missing title and language) - Both are required for PDF/UA conformance and are trivially fixed.
 5. **PDFUA.FORM.001** (Unlabeled form fields) - If the PDF is a form, every field must have an accessible name.
 
-### PDF Remediation Reality
+#### PDF Remediation Reality
 
 PDF remediation is more involved than Office document remediation because PDFs are a presentation format, not an authoring format. The best practice is to fix accessibility issues in the source document (Word, InDesign, PowerPoint) and re-export. Retrofitting a complex PDF in Acrobat Pro is time-consuming and error-prone. Use pdf-accessibility to identify issues; use the source document agents to fix them at the root.
 
-### veraPDF As A Second Pass
+#### veraPDF As A Second Pass
 
 The built-in `scan_pdf_document` tool is the baseline scanner. If you need deeper PDF/UA validation, add veraPDF and run `run_verapdf_scan` through the MCP server.
 
@@ -163,7 +163,7 @@ The built-in `scan_pdf_document` tool is the baseline scanner. If you need deepe
 
 veraPDF is optional. It should be presented as deeper validation, not as a prerequisite for basic PDF scanning.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

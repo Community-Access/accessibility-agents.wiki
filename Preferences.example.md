@@ -1,4 +1,4 @@
-# Workspace Preferences - Example Configuration
+## Workspace Preferences - Example Configuration
 
 **Copy this file to `.github/accessibility-agents/preferences.md` in your workspace and customize it.** Do not put it in `.github/agents/`: VS Code loads every `.md` file there as a custom agent.
 
@@ -6,7 +6,7 @@ This file shows examples of all available configuration options. You can copy se
 
 ---
 
-## Repository Discovery & Scope
+### Repository Discovery & Scope
 
 Control which repos the agents scan and how broadly they search.
 
@@ -100,7 +100,7 @@ repos:
 
 ---
 
-## Accessibility Tracking
+### Accessibility Tracking
 
 Configure which repos and labels the accessibility tracker monitors.
 `microsoft/vscode` is tracked by default. Add your own repos to extend coverage.
@@ -150,7 +150,7 @@ accessibility_tracking:
 
 ---
 
-## Merge Strategy
+### Merge Strategy
 
 ```yaml
 merge:
@@ -161,7 +161,7 @@ merge:
 
 ---
 
-## Default Reviewers
+### Default Reviewers
 
 ```yaml
 reviewers:
@@ -187,7 +187,7 @@ reviewers:
 
 ---
 
-## Labels & Priority System
+### Labels & Priority System
 
 ```yaml
 labels:
@@ -221,7 +221,7 @@ labels:
 
 ---
 
-## Response Templates
+### Response Templates
 
 ```yaml
 templates:
@@ -268,7 +268,7 @@ templates:
 
 ---
 
-## Saved Searches
+### Saved Searches
 
 ```yaml
 searches:
@@ -307,7 +307,7 @@ searches:
 
 ---
 
-## Team Roster
+### Team Roster
 
 ```yaml
 team:
@@ -354,7 +354,7 @@ team:
 
 ---
 
-## Notification Preferences
+### Notification Preferences
 
 ```yaml
 notifications:
@@ -392,7 +392,7 @@ notifications:
 
 ---
 
-## Briefing Preferences
+### Briefing Preferences
 
 Control what appears in daily briefings and how sections are organized.
 
@@ -435,7 +435,7 @@ briefing:
 
 ---
 
-## Search & Discovery Preferences
+### Search & Discovery Preferences
 
 Control how agents search and discover content across GitHub.
 
@@ -466,7 +466,7 @@ search:
 
 ---
 
-## Working Hours & Timezone
+### Working Hours & Timezone
 
 ```yaml
 schedule:
@@ -485,7 +485,7 @@ schedule:
 
 ---
 
-## CI/CD Preferences
+### CI/CD Preferences
 
 ```yaml
 ci:
@@ -506,7 +506,7 @@ ci:
 
 ---
 
-## Security Preferences
+### Security Preferences
 
 ```yaml
 security:
@@ -525,7 +525,7 @@ security:
 
 ---
 
-## Project Board Preferences  
+### Project Board Preferences  
 
 ```yaml
 projects:
@@ -543,7 +543,7 @@ projects:
 
 ---
 
-## Custom Workflow Settings
+### Custom Workflow Settings
 
 ```yaml
 workflow:

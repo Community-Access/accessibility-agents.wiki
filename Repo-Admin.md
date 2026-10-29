@@ -1,10 +1,10 @@
-# repo-admin - Repository Access and Configuration Manager
+## repo-admin - Repository Access and Configuration Manager
 
 > Add and remove collaborators, configure branch protection, audit who has access to what, sync labels across repos, and manage milestones - all without leaving VS Code. Every action is previewed before execution with an explicit confirmation step.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The repo-admin agent handles the administrative layer of a GitHub repository: who can do what, what rules protect important branches, and what the repository's shared vocabulary (labels, milestones) looks like.
 
@@ -21,9 +21,9 @@ This is the agent for when you need to:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /repo-admin add @alice to community-access/accessibility-agents as maintainer
@@ -32,7 +32,7 @@ This is the agent for when you need to:
 /repo-admin sync labels from my template repo
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /repo-admin audit access
@@ -40,7 +40,7 @@ This is the agent for when you need to:
 /repo-admin branch protection setup
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub manage repo admin
@@ -50,7 +50,7 @@ This is the agent for when you need to:
 
 ---
 
-## Permission Levels Explained
+### Permission Levels Explained
 
 <details>
 <summary>Expand permission level reference</summary>
@@ -71,7 +71,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -96,9 +96,9 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Adding a Collaborator
+#### Adding a Collaborator
 
 1. You say: `/repo-admin add @alice to this repo as maintainer`
 
@@ -128,7 +128,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 5. Sends the invitation. GitHub sends @alice an email.
 
-### Access Audit
+#### Access Audit
 
 1. You say: `/repo-admin audit access on all my repos`
 
@@ -152,7 +152,7 @@ Before using this agent, understand the five GitHub permission levels:
 4. Flags anomalies:
    > @dave has Write access to `a11y-agent-team` but is not in your team roster (preferences.md). Was this intentional?
 
-### Branch Protection Setup
+#### Branch Protection Setup
 
 1. You say: `/repo-admin protect the main branch - require 2 PR reviews and CI to pass`
 
@@ -179,12 +179,12 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Collaborator Management
+#### Collaborator Management
 
 ```text
 /repo-admin add @alice to this repo with write access
@@ -194,7 +194,7 @@ Before using this agent, understand the five GitHub permission levels:
 /repo-admin audit access across all my repos - flag anything unusual
 ```
 
-### Branch Protection
+#### Branch Protection
 
 ```text
 /repo-admin protect main - require at least 1 PR review before merge
@@ -203,7 +203,7 @@ Before using this agent, understand the five GitHub permission levels:
 /repo-admin show me the current branch protection rules
 ```
 
-### Label Management
+#### Label Management
 
 ```text
 /repo-admin sync labels from taylorarndt/label-template to all my repos
@@ -212,7 +212,7 @@ Before using this agent, understand the five GitHub permission levels:
 /repo-admin show me which labels are missing from my-app compared to a11y-agent-team
 ```
 
-### Milestones
+#### Milestones
 
 ```text
 /repo-admin create milestone v2.0 due December 31
@@ -224,7 +224,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -238,7 +238,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -252,7 +252,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -267,7 +267,7 @@ Before using this agent, understand the five GitHub permission levels:
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

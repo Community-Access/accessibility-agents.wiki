@@ -1,8 +1,8 @@
-# desktop-a11y-specialist - Desktop Application Accessibility
+## desktop-a11y-specialist - Desktop Application Accessibility
 
 > Desktop application accessibility expert -- platform APIs (UI Automation, MSAA/IAccessible2, NSAccessibility), accessible control patterns, screen reader Name/Role/Value/State, focus management, high contrast, and custom widget accessibility for Windows and macOS desktop applications.
 
-## When to Use It
+### When to Use It
 
 - Implementing platform accessibility APIs (UIA, MSAA/IAccessible2, NSAccessibility)
 - Making custom widgets accessible to screen readers
@@ -11,13 +11,13 @@
 - Debugging screen reader announcement issues (wrong name, role, or state)
 - Auditing desktop application code for accessibility issues
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not build wxPython GUI layouts (routes to wxpython-specialist)
 - Does not perform screen reader testing (routes to desktop-a11y-testing-coach)
 - Does not handle web or document accessibility
 
-## Accessibility Audit Mode
+### Accessibility Audit Mode
 
 When asked to audit a desktop app for accessibility, the agent uses 12 structured detection rules (DTK-A11Y-001 through DTK-A11Y-012) covering:
 
@@ -32,7 +32,7 @@ When asked to audit a desktop app for accessibility, the agent uses 12 structure
 
 Returns a structured report with platform API context, expected vs actual behavior, and specific code fixes.
 
-## Example Prompts
+### Example Prompts
 
 - "Make this custom panel accessible to NVDA"
 - "Add UIA support to my tree control"
@@ -41,7 +41,7 @@ Returns a structured report with platform API context, expected vs actual behavi
 - "Why isn't Narrator reading my control's name?"
 - "Add high contrast support"
 
-## Skills Used
+### Skills Used
 
 Each skill, with its purpose.
 
@@ -49,7 +49,7 @@ Each skill, with its purpose.
 |-------|---------|
 | [python-development](../knowledge-domains/python-development.md) | Desktop accessibility API reference, wxPython accessibility patterns |
 
-## Related Agents
+### Related Agents
 
 - [wxpython-specialist](./wxpython-specialist.md) -- bidirectional handoffs for GUI accessibility patterns
 - [desktop-a11y-testing-coach](./desktop-a11y-testing-coach.md) -- bidirectional: implement then test

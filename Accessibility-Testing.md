@@ -1,4 +1,4 @@
-# Accessibility Testing of the Core Flows
+## Accessibility Testing of the Core Flows
 
 This page is the short, repeatable accessibility test for Accessibility
 Agents itself: the core flows a new user must be able to complete, the
@@ -10,7 +10,7 @@ It tests this project, not the code the agents review. For testing your own
 project, the agents have their own procedures: `testing-coach`,
 `keyboard-navigator`, `screen-reader-lab` and `web-accessibility-wizard`.
 
-## What the build already checks
+### What the build already checks
 
 Do not spend a manual pass on what CI already checks. `npm run verify` runs on
 every pull request (`.github/workflows/verify.yml`) and fails the build on its
@@ -34,7 +34,7 @@ that change web files, to confirm the scanners still catch its known defects.
 Automated checks find some barriers, never all. The checks below need a
 person, or at least a run of the real flow.
 
-## The interfaces
+### The interfaces
 
 Accessibility Agents has no graphical interface of its own. People meet it
 through these, and each check below says which it applies to:
@@ -56,7 +56,7 @@ through these, and each check below says which it applies to:
 The requirements each interface must meet are under "Interfaces" in
 [ACCESSIBILITY.md](../../ACCESSIBILITY.md#contributor-expectations).
 
-## The core flows
+### The core flows
 
 These are the flows every new user meets. Each check list below covers them.
 A flow can be run with any one supported client.
@@ -86,7 +86,7 @@ A flow can be run with any one supported client.
    accessibility" (`accessibility-lead`) or "audit README.md"
    (`markdown-a11y-assistant`), then read the report it writes.
 
-## Keyboard-only checks
+### Keyboard-only checks
 
 Run each flow with the mouse or trackpad untouched. In a terminal, every step
 is typed; in VS Code, every step starts from the command palette
@@ -112,7 +112,7 @@ For flow 6 in a browser (a report rendered on GitHub), the same checks apply
 to the page: every link in the report is reachable by Tab, has visible focus,
 and comes in reading order.
 
-## Screen reader checks
+### Screen reader checks
 
 Run each flow with a screen reader: NVDA, JAWS or Narrator on Windows, or
 VoiceOver on macOS, in a terminal or in VS Code. For Claude Code, try both
@@ -133,7 +133,7 @@ without and with its screen reader mode (`claude --ax-screen-reader`).
       criterion, location and fix are read in words.
 - [ ] The flow can be completed end to end.
 
-## Manual checks
+### Manual checks
 
 For each flow:
 
@@ -152,7 +152,7 @@ For each flow:
       high contrast theme, all output is readable, and color is never the only
       way something is shown (PASS and FAIL are words).
 
-## Documentation checks
+### Documentation checks
 
 For every documentation change, and for a representative set before each
 release (README.md, CONTRIBUTING.md, ACCESSIBILITY.md, the getting-started
@@ -170,7 +170,7 @@ templates):
 - [ ] **Code blocks:** code and commands are text in fenced blocks with a
       language, never pictures, and long commands are explained in prose.
 
-## Record template
+### Record template
 
 Each run is recorded below: the date, who or what ran it, the version, the
 environment, and the result of each check. A check nobody has run says "not
@@ -191,7 +191,7 @@ Screen reader and version (and braille display, if any):
 Result: pass, or each failure with what happened and its issue number.
 ```
 
-## Runs so far
+### Runs so far
 
 The state of each check, per flow. "Agent run" means an AI agent ran the
 commands itself. In a terminal it can confirm that a flow needs no pointer and
@@ -216,7 +216,7 @@ it for every flow. More runs are always welcome, especially with a client or
 screen reader not listed here: copy the record template into a new issue or a
 pull request to this page.
 
-### Screen reader spot check, recorded 2026-10-29
+#### Screen reader spot check, recorded 2026-10-29
 
 Run by Jeff Bishop, the accessibility owner, who uses a screen reader. He ran
 the screen reader checks above for the core flows named in
@@ -236,7 +236,7 @@ Firefox was not part of this run, so the JAWS and Firefox question in
 [#261](https://github.com/Community-Access/accessibility-agents/issues/261) is
 still open.
 
-### Agent run, 2026-10-29: keyboard-only and manual checks
+#### Agent run, 2026-10-29: keyboard-only and manual checks
 
 Run by an AI agent (Claude Code) and accepted as a result by the accessibility
 owner, Jeff Bishop, on 29 October 2026. The terminal flows ran as typed
@@ -324,7 +324,7 @@ Documentation as rendered on GitHub, manual:
   content's own. Tracked in
   [#274](https://github.com/Community-Access/accessibility-agents/issues/274).
 
-### Agent run, 2026-10-28
+#### Agent run, 2026-10-28
 
 Run by an AI agent (Claude Code) while adopting the Open Source Accessibility
 Framework. This is an automated run, not a person's test, and not a screen
@@ -412,7 +412,7 @@ Generated reports, automated (part of the manual checks for flow 6):
   decide.
 - Not checked: real browser zoom and reflow, and contrast as rendered.
 
-### Documentation review, 2026-10-28
+#### Documentation review, 2026-10-28
 
 The Markdown accessibility linter passed on all 463 Markdown files in the
 repository at `--fail-on error`, with no warnings, and markdownlint passed.

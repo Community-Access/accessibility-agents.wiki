@@ -1,8 +1,8 @@
-# framework-accessibility Skill
+## framework-accessibility Skill
 
 > Framework-specific accessibility patterns, common pitfalls, and code fix templates for React, Next.js, Vue, Angular, Svelte, and Tailwind CSS. Used when generating framework-aware accessibility fixes or checking framework-specific anti-patterns.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -13,9 +13,9 @@ Each agent, with its why.
 | [forms-specialist](../skills/forms-specialist.md) | Framework form label and validation patterns |
 | [keyboard-navigator](../skills/keyboard-navigator.md) | Route-change focus management patterns |
 
-## React / Next.js
+### React / Next.js
 
-### Common Pitfalls
+#### Common Pitfalls
 
 Each pattern, with its issue and fix.
 
@@ -27,7 +27,7 @@ Each pattern, with its issue and fix.
 | Portal without focus trap | Focus escapes to background | Wrap portal in `FocusTrap` component |
 | No `useEffect` focus management on route change | Focus not moved after navigation | Use `useRef` + `useEffect` to move focus to `#main-content` |
 
-### Fix Templates
+#### Fix Templates
 
 ```jsx
 // Route change focus management
@@ -45,9 +45,9 @@ useEffect(() => {
 </a>
 ```
 
-## Vue
+### Vue
 
-### Common Pitfalls
+#### Common Pitfalls
 
 Each pattern, with its issue and fix.
 
@@ -57,16 +57,16 @@ Each pattern, with its issue and fix.
 | `<transition>` without focus | Focus lost on transition | Manage focus in `@after-enter` hook |
 | `<teleport>` to body | Outside app landmark tree | Add landmark roles to teleported content |
 
-### Fix Template
+#### Fix Template
 
 ```vue
 <!-- v-show keeps element in DOM for live region announcements -->
 <div v-show="message" aria-live="polite">{{ message }}</div>
 ```
 
-## Angular
+### Angular
 
-### Common Pitfalls
+#### Common Pitfalls
 
 Each pattern, with its issue and fix.
 
@@ -76,7 +76,7 @@ Each pattern, with its issue and fix.
 | `*ngFor` without `trackBy` | Focus loss on list re-render | Add `trackBy` function |
 | No `LiveAnnouncer` for routes | Navigation not announced | Inject `LiveAnnouncer` and announce route changes |
 
-### Fix Template
+#### Fix Template
 
 ```typescript
 // Announce route changes
@@ -84,9 +84,9 @@ this.router.events.pipe(filter(e => e instanceof NavigationEnd))
   .subscribe(() => this.liveAnnouncer.announce(`Navigated to ${this.getPageTitle()}`));
 ```
 
-## Svelte
+### Svelte
 
-### Common Pitfalls
+#### Common Pitfalls
 
 Each pattern, with its issue and fix.
 
@@ -95,7 +95,7 @@ Each pattern, with its issue and fix.
 | `{#if}` without focus management | Focus lost when content appears | Use `use:action` to focus new content |
 | `transition:` without motion check | Animations play regardless of user preference | Add `prefers-reduced-motion` check |
 
-### Fix Template
+#### Fix Template
 
 ```svelte
 <script>
@@ -106,9 +106,9 @@ Each pattern, with its issue and fix.
 </div>
 ```
 
-## Tailwind CSS
+### Tailwind CSS
 
-### Common Pitfalls
+#### Common Pitfalls
 
 Each pattern, with its issue and fix.
 
@@ -118,7 +118,7 @@ Each pattern, with its issue and fix.
 | `text-gray-400` on `bg-white` | 2.85:1 - fails 4.5:1 | Use `text-gray-700` (6.62:1) |
 | No `motion-reduce:` variant | Animations ignore user preference | Add `motion-reduce:transition-none` |
 
-### Contrast-Safe Tailwind Pairs
+#### Contrast-Safe Tailwind Pairs
 
 Each background, with its minimum text and ratio.
 
@@ -130,7 +130,7 @@ Each background, with its minimum text and ratio.
 | `bg-gray-900` | `text-gray-300` | 5.92:1 |
 | `bg-blue-600` | `text-white` | 5.23:1 |
 
-### Focus Ring Fix
+#### Focus Ring Fix
 
 ```html
 <!-- Bad -->
@@ -142,6 +142,6 @@ Each background, with its minimum text and ratio.
 </button>
 ```
 
-## Skill Location
+### Skill Location
 
 `skills/kb-framework-accessibility/SKILL.md`

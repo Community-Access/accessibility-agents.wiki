@@ -1,8 +1,8 @@
-# Lighthouse CI Scanner Integration
+## Lighthouse CI Scanner Integration
 
 [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) runs Google Lighthouse audits in your CI pipeline and reports accessibility scores per URL. The agent ecosystem integrates with Lighthouse CI to provide score regression tracking, finding correlation with local axe-core scans, and unified accessibility reporting.
 
-## How It Works
+### How It Works
 
 1. Lighthouse CI runs as a GitHub Actions workflow on push, PR, or schedule
 2. It audits configured URLs across multiple categories (performance, accessibility, best practices, SEO)
@@ -10,7 +10,7 @@
 4. The agent ecosystem detects the Lighthouse configuration and parses results
 5. Findings are correlated with local scans for multi-source confidence boosting
 
-## Setup
+### Setup
 
 Use the `setup-lighthouse-scanner` prompt to configure Lighthouse CI in your repository:
 
@@ -18,7 +18,7 @@ Use the `setup-lighthouse-scanner` prompt to configure Lighthouse CI in your rep
 
 Or manually create the configuration:
 
-### 1. Create `lighthouserc.json`
+#### 1. Create `lighthouserc.json`
 
 ```json
 {
@@ -42,7 +42,7 @@ Or manually create the configuration:
 }
 ```
 
-### 2. Create `.github/workflows/lighthouse-ci.yml`
+#### 2. Create `.github/workflows/lighthouse-ci.yml`
 
 ```yaml
 name: Lighthouse CI
@@ -68,7 +68,7 @@ jobs:
           uploadArtifacts: true
 ```
 
-### Lighthouse CI Action Inputs
+#### Lighthouse CI Action Inputs
 
 Each input, with its required and description.
 
@@ -81,9 +81,9 @@ Each input, with its required and description.
 | `temporaryPublicStorage` | No | Upload to temporary public storage for PR comments |
 | `budgetPath` | No | Path to performance budget JSON |
 
-## Agent Integration Points
+### Agent Integration Points
 
-### lighthouse-bridge Agent
+#### lighthouse-bridge Agent
 
 The `lighthouse-bridge` is a hidden helper agent that bridges Lighthouse CI data into the agent ecosystem. It is not user-invokable -- other agents call it automatically.
 
@@ -95,7 +95,7 @@ The `lighthouse-bridge` is a hidden helper agent that bridges Lighthouse CI data
 - Tracks score regressions across runs (delta tracking with severity thresholds)
 - Deduplicates against local axe-core scan results
 
-### web-accessibility-wizard
+#### web-accessibility-wizard
 
 The wizard automatically detects Lighthouse CI during Phase 0 and correlates findings in Phase 9:
 
@@ -103,15 +103,15 @@ The wizard automatically detects Lighthouse CI during Phase 0 and correlates fin
 - **Phase 9:** Merges Lighthouse findings with local axe-core scan results; issues found by both sources get upgraded to high confidence
 - **Phase 10:** Reports Lighthouse metrics, score history, and Lighthouse-only findings
 
-### insiders-a11y-tracker
+#### insiders-a11y-tracker
 
 Discovers Lighthouse-related issues and tracks Lighthouse accessibility score changes across commits.
 
-### daily-briefing
+#### daily-briefing
 
 Reports Lighthouse score regressions in the CI Scanner section and surfaces new Lighthouse-identified issues.
 
-## Confidence Model
+### Confidence Model
 
 Each source, with its confidence.
 
@@ -123,7 +123,7 @@ Each source, with its confidence.
 | Lighthouse only | Medium |
 | Local axe-core only | Medium |
 
-## Score Regression Tracking
+### Score Regression Tracking
 
 The lighthouse-bridge tracks accessibility score changes:
 
@@ -135,7 +135,7 @@ The lighthouse-bridge tracks accessibility score changes:
 | Score unchanged | `stable` | N/A |
 | Score improved | `improved` | N/A |
 
-## Lighthouse Accessibility Audits
+### Lighthouse Accessibility Audits
 
 Lighthouse runs a subset of axe-core rules for its accessibility category. Key audits with their weights:
 
@@ -153,7 +153,7 @@ Lighthouse runs a subset of axe-core rules for its accessibility category. Key a
 | `list` | 1.3.1 A | 3 | Moderate |
 | `tabindex` | 2.4.3 A | 7 | Serious |
 
-## Related
+### Related
 
 - [Lighthouse CI GitHub Action](https://github.com/treosh/lighthouse-ci-action) -- the CI action
 - [lighthouse-scanner Skill](../knowledge-domains/lighthouse-scanner.md) -- knowledge domain reference

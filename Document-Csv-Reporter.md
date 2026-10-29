@@ -1,12 +1,12 @@
-# document-csv-reporter
+## document-csv-reporter
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [document-accessibility-wizard](./document-accessibility-wizard.md) and [cross-document-analyzer](./cross-document-analyzer.md) during CSV export workflows. You do not need to invoke it directly - use the `export-document-csv` prompt instead.
 
-## What It Does
+### What It Does
 
 `document-csv-reporter` converts document accessibility audit findings into structured CSV files with help documentation links for every issue. For Office documents (Word, Excel, PowerPoint), links point to Microsoft support pages. For PDF documents, links point to Adobe accessibility documentation.
 
-## When It Runs
+### When It Runs
 
 This agent is called by:
 
@@ -14,11 +14,11 @@ This agent is called by:
 - `document-accessibility-wizard` - when CSV export is requested after an audit
 - `cross-document-analyzer` - when exporting cross-document comparison data
 
-## CSV Schemas
+### CSV Schemas
 
 The agent produces three CSV file types:
 
-### Findings CSV (`document-findings.csv`)
+#### Findings CSV (`document-findings.csv`)
 
 One row per issue found in the audit:
 
@@ -35,7 +35,7 @@ One row per issue found in the audit:
 | Help URL | Microsoft or Adobe documentation link for the rule |
 | Fix Steps | Application-specific remediation steps |
 
-### Scorecard CSV (`document-scorecard.csv`)
+#### Scorecard CSV (`document-scorecard.csv`)
 
 One row per audited document:
 
@@ -50,7 +50,7 @@ One row per audited document:
 | Tips | Count of tip-severity findings |
 | Top Issue | Most impactful finding in this document |
 
-### Remediation CSV (`document-remediation.csv`)
+#### Remediation CSV (`document-remediation.csv`)
 
 Prioritized action items:
 
@@ -64,9 +64,9 @@ Prioritized action items:
 | Help URL | Documentation link |
 | Fix Steps | Application-specific remediation steps |
 
-## Help URL Sources
+### Help URL Sources
 
-### Microsoft Office Documents
+#### Microsoft Office Documents
 
 Each format, with its help URL base.
 
@@ -76,7 +76,7 @@ Each format, with its help URL base.
 | Excel (.xlsx) | `https://support.microsoft.com/en-us/office/...` (spreadsheet accessibility topics) |
 | PowerPoint (.pptx) | `https://support.microsoft.com/en-us/office/...` (presentation accessibility topics) |
 
-### PDF Documents
+#### PDF Documents
 
 Each source, with its help URL base.
 
@@ -84,7 +84,7 @@ Each source, with its help URL base.
 |--------|--------------|
 | Adobe PDF | `https://helpx.adobe.com/acrobat/using/creating-accessible-pdfs.html` (PDF accessibility topics) |
 
-## Fix Step Examples
+### Fix Step Examples
 
 Fix steps are tailored to the application. For example:
 
@@ -97,14 +97,14 @@ Fix steps are tailored to the application. For example:
 **PDF - Missing document title (PDFUA.Title):**
 > File, Properties, Description tab, set Title field. Check "Display document title" in Initial View.
 
-## CSV Conventions
+### CSV Conventions
 
 - **Encoding:** UTF-8 with BOM (byte order mark) for Excel compatibility
 - **Line endings:** CRLF
 - **Text fields:** Double-quoted
 - **Internal quotes:** Escaped by doubling (`""`)
 
-## Connections
+### Connections
 
 Each component, with its role.
 

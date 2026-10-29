@@ -1,12 +1,12 @@
-# web-csv-reporter
+## web-csv-reporter
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [web-accessibility-wizard](./web-accessibility-wizard.md) and [cross-page-analyzer](./cross-page-analyzer.md) during CSV export workflows. You do not need to invoke it directly - use the `export-web-csv` prompt instead.
 
-## What It Does
+### What It Does
 
 `web-csv-reporter` converts web accessibility audit findings into structured CSV files with Accessibility Insights help documentation links for every issue. It reads a completed `ACCESSIBILITY-AUDIT.md` report and produces up to three CSV files that can be opened in Excel, Google Sheets, or imported into issue trackers.
 
-## When It Runs
+### When It Runs
 
 This agent is called by:
 
@@ -14,11 +14,11 @@ This agent is called by:
 - `web-accessibility-wizard` - when CSV export is requested after an audit
 - `cross-page-analyzer` - when exporting multi-page comparison data
 
-## CSV Schemas
+### CSV Schemas
 
 The agent produces three CSV file types:
 
-### Findings CSV (`web-findings.csv`)
+#### Findings CSV (`web-findings.csv`)
 
 One row per issue found in the audit:
 
@@ -35,7 +35,7 @@ One row per issue found in the audit:
 | Remediation | Suggested fix description |
 | Element HTML | The HTML of the failing element |
 
-### Scorecard CSV (`web-scorecard.csv`)
+#### Scorecard CSV (`web-scorecard.csv`)
 
 One row per audited page:
 
@@ -50,7 +50,7 @@ One row per audited page:
 | Minor | Count of minor issues |
 | Top Issue | Most impactful finding on this page |
 
-### Remediation CSV (`web-remediation.csv`)
+#### Remediation CSV (`web-remediation.csv`)
 
 Prioritized action items:
 
@@ -65,7 +65,7 @@ Prioritized action items:
 | Help URL | Accessibility Insights documentation link |
 | Fix Description | What to do |
 
-## Help URL Pattern
+### Help URL Pattern
 
 All Accessibility Insights help links follow the pattern:
 
@@ -75,7 +75,7 @@ https://accessibilityinsights.io/info-examples/web/{rule-id}
 
 For example, `color-contrast` maps to `https://accessibilityinsights.io/info-examples/web/color-contrast/`.
 
-## CSV Conventions
+### CSV Conventions
 
 - **Encoding:** UTF-8 with BOM (byte order mark) for Excel compatibility
 - **Line endings:** CRLF
@@ -83,7 +83,7 @@ For example, `color-contrast` maps to `https://accessibilityinsights.io/info-exa
 - **Internal quotes:** Escaped by doubling (`""`)
 - **HTML in cells:** Stripped to plain text except in Element HTML column
 
-## Connections
+### Connections
 
 Each component, with its role.
 

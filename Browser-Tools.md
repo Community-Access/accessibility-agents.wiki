@@ -1,8 +1,8 @@
-# Agentic Browser Tools: Design & Implementation Guide
+## Agentic Browser Tools: Design & Implementation Guide
 
 **Version:** 3.0.0 | **Status:** Phase 5.1 Complete | **Last Updated:** March 5, 2026
 
-## 1. Executive Summary
+### 1. Executive Summary
 
 Agentic browser tools enable accessibility agents (web-accessibility-wizard, web-issue-fixer, etc.) to autonomously verify fixes and remediation outcomes in the VS Code integrated browser. Instead of agents applying fixes and hoping they work, agents now:
 
@@ -15,9 +15,9 @@ This closes the feedback loop for automated accessibility remediation.
 
 ---
 
-## 2. Browser Tool Capabilities
+### 2. Browser Tool Capabilities
 
-### Available Tools (VS Code 1.110+)
+#### Available Tools (VS Code 1.110+)
 
 ```typescript
 // Available in agents via integrated browser context
@@ -32,7 +32,7 @@ interface BrowserTools {
 }
 ```
 
-### Trigger: `workbench.browser.enableChatTools`
+#### Trigger: `workbench.browser.enableChatTools`
 
 Browser tools are **opt-in**. Users must enable:
 
@@ -50,9 +50,9 @@ When enabled, agents automatically invoke browser tools to gather visual evidenc
 
 ---
 
-## 3. Usage Patterns: When & Why
+### 3. Usage Patterns: When & Why
 
-### Pattern 1: Fix Verification (Most Common)
+#### Pattern 1: Fix Verification (Most Common)
 
 **When:** After applying an accessibility fix  
 **Why:** Confirm the fix actually resolves the issue  
@@ -79,7 +79,7 @@ Applied alt="Diagram showing A11y testing workflow" to <img id="workflow-diagram
 **Result:** Pass. Alt text is correct and meaningful. Ready to ship.
 ```
 
-### Pattern 2: Visual Verification (Heavy Use)
+#### Pattern 2: Visual Verification (Heavy Use)
 
 **When:** Fixes involve colors, contrast, focus indicators  
 **Why:** Visual accessibility requires visual verification  
@@ -92,7 +92,7 @@ Agent: Apply CSS fix (change button color from #333 to #000)
       then Report: "Contrast improved. Verified in integrated browser."
 ```
 
-### Pattern 3: Interaction Testing (Keyboard, Screen Readers)
+#### Pattern 3: Interaction Testing (Keyboard, Screen Readers)
 
 **When:** Interactive components, focus management, ARIA widgets  
 **Why:** Must verify keyboard operability and focus indicators  
@@ -105,7 +105,7 @@ Agent: Apply fix (add missing tabindex, focus management)
       then Report: "Focus ring visible and correct. Keyboard navigation verified."
 ```
 
-### Pattern 4: Failure Handling & Graceful Degradation
+#### Pattern 4: Failure Handling & Graceful Degradation
 
 **When:** Browser unavailable, page fails to load, timeout  
 **Why:** Agents must handle all failure modes reliably  
@@ -129,9 +129,9 @@ try {
 
 ---
 
-## 4. Implementation Architecture
+### 4. Implementation Architecture
 
-### Layer 1: Agent Invocation Interface
+#### Layer 1: Agent Invocation Interface
 
 Agents invoke browser tools via existing chat infrastructure (no new APIs needed):
 
@@ -146,7 +146,7 @@ const result = await runBrowserTool({
 // Returns: { success: true, image: Buffer, metadata: {...} }
 ```
 
-### Layer 2: Browser Tool Adapter
+#### Layer 2: Browser Tool Adapter
 
 Translates agent requests to VS Code integrated browser commands:
 
@@ -172,7 +172,7 @@ class BrowserToolAdapter:
         # Safe: only readonly operations allowed
 ```
 
-### Layer 3: Evidence Collection & Analysis
+#### Layer 3: Evidence Collection & Analysis
 
 After screenshot, analyze for accessibility:
 
@@ -200,9 +200,9 @@ class AccessibilityAnalyzer:
 
 ---
 
-## 5. Workflow Example: Complete Fix-Verify Loop
+### 5. Workflow Example: Complete Fix-Verify Loop
 
-### Scenario: Missing Alt Text + Low Contrast
+#### Scenario: Missing Alt Text + Low Contrast
 
 **Step 1: Agent detects issues**
 
@@ -279,9 +279,9 @@ Both issues are fixed and verified. Ready to merge.
 
 ---
 
-## 6. Failure Modes & Handling
+### 6. Failure Modes & Handling
 
-### Failure Mode 1: Browser Not Available
+#### Failure Mode 1: Browser Not Available
 
 **Trigger:** `workbench.browser.enableChatTools` is false or no browser context exists
 
@@ -299,7 +299,7 @@ Without browser tools, fixes are applied but not visually verified.
 
 **Agent behavior:** Apply fixes only, skip verification
 
-### Failure Mode 2: Page Navigation Timeout
+#### Failure Mode 2: Page Navigation Timeout
 
 **Trigger:** Page takes >10 seconds to load or doesn't load at all
 
@@ -316,7 +316,7 @@ Please verify fixes manually or start the dev server and try again.
 
 **Agent behavior:** Stop verification, ask user to reload and retry
 
-### Failure Mode 3: Selector Not Found
+#### Failure Mode 3: Selector Not Found
 
 **Trigger:** Element specified in fix doesn't exist on current page
 
@@ -337,7 +337,7 @@ Please navigate to the correct page or verify the selector exists.
 
 **Agent behavior:** Skip verification for missing element, continue with others
 
-### Failure Mode 4: Screenshot Analysis Fails
+#### Failure Mode 4: Screenshot Analysis Fails
 
 **Trigger:** Analyzed cannot extract colors, detect focus rings, etc.
 
@@ -358,9 +358,9 @@ Workaround: Open DevTools and manually inspect the element:
 
 ---
 
-## 7. Implementation Phases
+### 7. Implementation Phases
 
-### Phase 5.1: Design & Documentation (4 hours) COMPLETE
+#### Phase 5.1: Design & Documentation (4 hours) COMPLETE
 
 - [x] Define browser tool capabilities (screenshot, click, inspect, evaluate)
 - [x] Document usage patterns (fix verification, visual verification, interaction testing)
@@ -368,21 +368,21 @@ Workaround: Open DevTools and manually inspect the element:
 - [x] Plan failure handling (4 failure modes, graceful degradation)
 - [x] Create protocol documentation (this file)
 
-### Phase 5.2: Web Accessibility Wizard Enhancement (3 hours)
+#### Phase 5.2: Web Accessibility Wizard Enhancement (3 hours)
 
 - [ ] Add Phase 12 (Browser Verification) to wizard workflow
 - [ ] Update agent prompt to invoke browser tools when appropriate
 - [ ] Collect screenshots and embed in final report
 - [ ] Add "Verified in browser" badge to successful fixes
 
-### Phase 5.3: Web Issue Fixer Enhancement (3 hours)
+#### Phase 5.3: Web Issue Fixer Enhancement (3 hours)
 
 - [ ] After applying each fix, call `runBrowserTool({ action: 'screenshot' })`
 - [ ] Analyze screenshot for visual accessibility metrics
 - [ ] Comment on fix with evidence: "Verified" or "Warning: Manual review needed"
 - [ ] Generate before/after comparison image (if fix is CSS/color related)
 
-### Phase 5.4: Testing & Iteration (3 hours)
+#### Phase 5.4: Testing & Iteration (3 hours)
 
 - [ ] Manual testing on real project (load page, apply fix, verify in browser)
 - [ ] Test all 4 failure modes
@@ -394,9 +394,9 @@ Workaround: Open DevTools and manually inspect the element:
 
 ---
 
-## 8. Success Criteria
+### 8. Success Criteria
 
-### Phase 5 Is Complete When
+#### Phase 5 Is Complete When
 
 **Technical:**
 
@@ -424,9 +424,9 @@ Workaround: Open DevTools and manually inspect the element:
 
 ---
 
-## 9. Integration Points
+### 9. Integration Points
 
-### With web-accessibility-wizard
+#### With web-accessibility-wizard
 
 ```markdown
 # Phase 12: Browser Verification
@@ -443,7 +443,7 @@ If yes:
 - Report results with visual evidence
 ```
 
-### With web-issue-fixer
+#### With web-issue-fixer
 
 ```javascript
 // After applying a fix:
@@ -467,7 +467,7 @@ const result = {
 }
 ```
 
-### With existing agents (aria-specialist, contrast-master, etc.)
+#### With existing agents (aria-specialist, contrast-master, etc.)
 
 Browser tools are **transparent** to existing agents. They:
 
@@ -478,9 +478,9 @@ Browser tools are **transparent** to existing agents. They:
 
 ---
 
-## 10. Security Considerations
+### 10. Security Considerations
 
-### What Scripts Can Access
+#### What Scripts Can Access
 
 ```javascript
 // ALLOWED (readonly):
@@ -497,7 +497,7 @@ localStorage.setItem()           // Modify storage
 window.location.href = '...'     // Navigate (only via browser.navigate())
 ```
 
-### Validation
+#### Validation
 
 - All selector strings are validated against CSS selector spec
 - All scripts are static (no string concatenation for eval)
@@ -506,9 +506,9 @@ window.location.href = '...'     // Navigate (only via browser.navigate())
 
 ---
 
-## 11. Configuration
+### 11. Configuration
 
-### Enable Browser Tools
+#### Enable Browser Tools
 
 The setting is on by default (VS Code's AI settings reference lists its default
 as `true`); set it explicitly only if it was turned off.
@@ -532,7 +532,7 @@ as `true`); set it explicitly only if it was turned off.
 
 ---
 
-## 12. Telemetry
+### 12. Telemetry
 
 None. This package collects no metrics or telemetry, and screenshots stay on
 the machine (see [PRIVACY.md](../../PRIVACY.md)). Anything VS Code itself
@@ -540,7 +540,7 @@ records is governed by VS Code's own telemetry settings.
 
 ---
 
-## 13. References
+### 13. References
 
 - **VS Code 1.110 Release Notes** - <https://code.visualstudio.com/updates/>
 - **VS Code AI settings reference (browser tools setting)** - <https://code.visualstudio.com/docs/agents/reference/ai-settings>
@@ -549,7 +549,7 @@ records is governed by VS Code's own telemetry settings.
 
 ---
 
-## 14. Next Steps
+### 14. Next Steps
 
 The implementation phases this page once linked to are recorded in the
 project history; the browser-assisted verification they describe is part of

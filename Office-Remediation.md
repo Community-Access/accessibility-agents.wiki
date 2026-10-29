@@ -1,8 +1,8 @@
-# office-remediation Skill
+## office-remediation Skill
 
 > Office document OOXML manipulation patterns for accessibility remediation. Covers python-docx, openpyxl, python-pptx API references, PowerShell COM automation snippets, and direct OOXML XML manipulation for fixing accessibility issues in Word, Excel, and PowerPoint files.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -14,7 +14,7 @@ Each agent, with its why.
 | [excel-accessibility](../skills/excel-accessibility.md) | Excel-specific remediation patterns |
 | [powerpoint-accessibility](../skills/powerpoint-accessibility.md) | PowerPoint-specific remediation patterns |
 
-## python-docx Patterns (Word .docx)
+### python-docx Patterns (Word .docx)
 
 Each operation, with its API reference.
 
@@ -27,7 +27,7 @@ Each operation, with its API reference.
 | Fix heading levels | Reassign `paragraph.style` to correct `Heading N` |
 | Set list structure | Apply `List Bullet` / `List Number` paragraph styles |
 
-## openpyxl Patterns (Excel .xlsx)
+### openpyxl Patterns (Excel .xlsx)
 
 Each operation, with its API reference.
 
@@ -38,7 +38,7 @@ Each operation, with its API reference.
 | Rename generic sheets | `ws.title = "Descriptive Sheet Name"` |
 | Detect merged cells | Iterate `ws.merged_cells.ranges` and flag spans > 1 |
 
-## python-pptx Patterns (PowerPoint .pptx)
+### python-pptx Patterns (PowerPoint .pptx)
 
 Each operation, with its API reference.
 
@@ -50,7 +50,7 @@ Each operation, with its API reference.
 | Fix reading order | Reorder `<p:spTree>` children by visual position |
 | Add table headers | Set `firstRow="1"` on `<a:tblPr>` element |
 
-## PowerShell COM Automation
+### PowerShell COM Automation
 
 The skill includes PowerShell COM patterns for automating Office fixes without Python:
 
@@ -58,7 +58,7 @@ The skill includes PowerShell COM patterns for automating Office fixes without P
 - **Excel** - `New-Object -ComObject Excel.Application` for workbook metadata, sheet naming, and cell formatting
 - **PowerPoint** - `New-Object -ComObject PowerPoint.Application` for presentation metadata, slide title insertion, and alt text
 
-## Key OOXML Paths
+### Key OOXML Paths
 
 Each format, with its ZIP path and XML element.
 
@@ -71,7 +71,7 @@ Each format, with its ZIP path and XML element.
 | PPTX | `docProps/core.xml` | `<dc:title>` |
 | PPTX | `ppt/slides/slideN.xml` | `<p:spTree>` ordering |
 
-## Source
+### Source
 
 - **Copilot skill**: `skills/kb-office-remediation/SKILL.md`
 - **Skill**: `skills/kb-office-remediation/SKILL.md`, read by every client

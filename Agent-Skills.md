@@ -1,4 +1,4 @@
-# Agent Skills
+## Agent Skills
 
 The open format every skill in this package is written in.
 
@@ -11,7 +11,7 @@ The open format every skill in this package is written in.
 | Governs here | all 113 directories under `skills/` |
 | Checked by | `npm run verify:spec`, which runs `skills-ref validate` from the npm package `skills-ref` 0.1.5, a third-party port of the reference validator, on every skill |
 
-## What the specification requires
+### What the specification requires
 
 A skill is a directory whose name is a lowercase slug of at most 64 characters,
 containing `SKILL.md` with YAML frontmatter. Six frontmatter fields are
@@ -32,14 +32,14 @@ The body should stay under roughly 5,000 tokens and 500 lines, with detail in
 for every tier but reference, and generates a `references/` index in each
 skill that has one.
 
-## Progressive disclosure, as the specification describes it
+### Progressive disclosure, as the specification describes it
 
 A client loads only a skill's name and description at start, about a hundred
 tokens, and the body when the skill is activated. That is the mechanism this
 package's cost model rests on: a router's description costs a line every turn;
 a specialist's body costs nothing until a router dispatches it.
 
-## Discovery locations
+### Discovery locations
 
 Where each client looks for skills, from the client documentation.
 
@@ -62,7 +62,7 @@ A root `skills/` folder, as this repository has, is not a workspace skills
 location for any of these clients. It is read only when the repository is
 installed as a plugin.
 
-## The one deviation
+### The one deviation
 
 The specification defines six frontmatter fields and says nothing about
 others; its reference validator rejects any field outside the six. This
@@ -93,7 +93,7 @@ difference between the two would not show up here.
 Codex does not read either field. It reads `agents/openai.yaml`, described
 under [Codex](#codex) below.
 
-## Codex
+### Codex
 
 Codex discovers skills the same way but decides catalog membership from an
 optional `agents/openai.yaml` beside `SKILL.md`:
@@ -116,7 +116,7 @@ Codex caps its skill catalog at 2 percent of the model's context window, or
 `skills.max_context_tokens`; it shortens descriptions under pressure. This
 package's catalog is about 870 characters.
 
-## What is checked, and by what
+### What is checked, and by what
 
 Every claim above is checked by a tool, listed here so nothing rests on assertion.
 
@@ -129,7 +129,7 @@ Every claim above is checked by a tool, listed here so nothing rests on assertio
 | Frontmatter values that a real YAML parser would reject | `scripts/validate-skills.mjs` |
 | Exactly six skills reach the model on Claude Code, Codex and Copilot | `scripts/verify-live.mjs` |
 
-## Sources
+### Sources
 
 - Agent Skills specification: <https://agentskills.io/specification>
 - Claude Code skills: <https://code.claude.com/docs/en/skills>

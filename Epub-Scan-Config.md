@@ -1,8 +1,8 @@
-# epub-scan-config - ePub Scan Configuration
+## epub-scan-config - ePub Scan Configuration
 
 > Internal configuration manager for `.a11y-epub-config.json`. Not user-invokable. Invoked by `document-accessibility-wizard` during Phase 0 when `.epub` files are in scope and no config file exists, or when the user wants to customise which EPUB-* rules are enforced.
 
-## When It Is Invoked
+### When It Is Invoked
 
 This agent is called internally - you will not invoke it directly. It is activated by `document-accessibility-wizard` when:
 
@@ -10,7 +10,7 @@ This agent is called internally - you will not invoke it directly. It is activat
 - The user asks to enable, disable, or change the severity of specific EPUB rules
 - The user asks to switch scan profiles (strict / moderate / minimal)
 
-## Configuration File
+### Configuration File
 
 Default location: `.a11y-epub-config.json` in the workspace root.
 
@@ -28,7 +28,7 @@ Default location: `.a11y-epub-config.json` in the workspace root.
 }
 ```
 
-### Fields
+#### Fields
 
 Each field, with its type, default and description.
 
@@ -39,7 +39,7 @@ Each field, with its type, default and description.
 | `epub.severityFilter` | string[] | `["error","warning"]` | Which severity levels to report |
 | `epub.maxFileSize` | number | `104857600` | Max file size in bytes (default: 100 MB) |
 
-## Scan Profiles
+### Scan Profiles
 
 Three pre-built templates are available in the `templates/` directory:
 
@@ -61,7 +61,7 @@ Copy-Item templates\epub-config-moderate.json .a11y-epub-config.json
 cp templates/epub-config-moderate.json .a11y-epub-config.json
 ```
 
-## All Configurable Rules
+### All Configurable Rules
 
 Each rule ID, with its name, default severity and WCAG SC.
 
@@ -84,7 +84,7 @@ Each rule ID, with its name, default severity and WCAG SC.
 | EPUB-T002 | missing-author | tip | - |
 | EPUB-T003 | missing-description | tip | - |
 
-## Example: Disabling a Rule
+### Example: Disabling a Rule
 
 To exclude EPUB-T002 and EPUB-T003 from all scans:
 
@@ -98,7 +98,7 @@ To exclude EPUB-T002 and EPUB-T003 from all scans:
 }
 ```
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 

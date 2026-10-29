@@ -1,8 +1,8 @@
-# link-checker - Ambiguous Link Text Detection
+## link-checker - Ambiguous Link Text Detection
 
 > Scans your code for link text that would confuse a screen reader user. Screen reader users often navigate by pulling up a list of all links on the page - when every link says "click here" or "read more," that list is useless. This agent finds those patterns and rewrites them so every link makes sense out of context.
 
-## When to Use It
+### When to Use It
 
 - You have pages with repeated "Learn more," "Click here," or "Read more" links
 - You want to verify all links pass WCAG 2.4.4 (Link Purpose in Context)
@@ -10,7 +10,7 @@
 - You want to audit existing link text across an entire codebase
 - A screen reader user or QA tester reported that links are confusing
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 7 link text patterns detected</summary>
@@ -27,12 +27,12 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /link-checker scan this page for ambiguous link text
@@ -41,7 +41,7 @@
 /link-checker fix the "read more" links in this blog listing
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /link-checker review the navigation links in this component
@@ -52,7 +52,7 @@
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

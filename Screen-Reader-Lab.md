@@ -1,8 +1,8 @@
-# screen-reader-lab - Interactive Screen Reader Simulation
+## screen-reader-lab - Interactive Screen Reader Simulation
 
 > Simulates screen reader behavior on HTML/JSX content for education and debugging, producing step-by-step narration of what assistive technology would announce.
 
-## Features
+### Features
 
 - Takes HTML or JSX input and produces a narrated walkthrough of screen reader announcements
 - Four navigation modes matching real screen reader behavior:
@@ -14,7 +14,7 @@
 - Highlights ARIA issues that would cause confusing announcements
 - Explains differences between screen reader behavior across NVDA, JAWS, VoiceOver, and Narrator
 
-## When to Use It
+### When to Use It
 
 - Learning how screen readers interpret specific HTML patterns
 - Debugging why a component sounds wrong or is skipped by assistive technology
@@ -23,7 +23,7 @@
 - Training developers who do not have access to a screen reader
 - Verifying reading order matches the visual layout
 
-## How It Works
+### How It Works
 
 1. **Input** - Receives an HTML snippet, JSX component, or file path
 2. **Parse** - Builds an accessibility tree from the markup
@@ -33,7 +33,7 @@
 
 > **Important:** This simulation is an educational approximation. It does not replace testing with real screen readers on real devices. Always validate with actual assistive technology before shipping.
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -44,7 +44,7 @@ Each direction, with its agent and when.
 | Hands off to | testing-coach | When simulation reveals issues that need real screen reader testing guidance |
 | Hands off to | aria-specialist | When simulation uncovers ARIA pattern problems needing correction |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /screen-reader-lab Simulate reading order for the navigation component in src/components/Nav.tsx
@@ -56,7 +56,7 @@ Each direction, with its agent and when.
 /screen-reader-lab Simulate form navigation on the checkout component and check for missing labels
 ```
 
-## Related
+### Related
 
 - [testing-coach](./testing-coach.md) - Guides real screen reader testing after simulation identifies potential issues
 - [aria-specialist](./aria-specialist.md) - Fixes ARIA patterns that cause incorrect announcements

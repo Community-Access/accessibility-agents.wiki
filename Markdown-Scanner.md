@@ -1,16 +1,16 @@
-# markdown-scanner
+## markdown-scanner
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [markdown-a11y-assistant](./markdown-a11y-assistant.md) during parallel scan phases. You do not need to invoke it directly.
 
-## What It Does
+### What It Does
 
 `markdown-scanner` receives a single Markdown file path and scans it across all 9 accessibility domains, returning a structured findings object with per-domain issue lists, severity classifications, and a computed score.
 
-## When It Runs
+### When It Runs
 
 The `markdown-a11y-assistant` dispatches one instance of this agent per discovered file during Phase 2 of the audit. All instances run simultaneously.
 
-## Domains Scanned
+### Domains Scanned
 
 Each domains scanned, with its #, domain, WCAG and finds.
 
@@ -26,7 +26,7 @@ Each domains scanned, with its #, domain, WCAG and finds.
 | 8 | Anchors | 2.4.4 | `[text](#anchor)` links where the target heading does not exist in the file |
 | 9 | Plain Language | Cognitive | Passive voice density, unexpanded acronyms on first use, very long sentences |
 
-## Output Format
+### Output Format
 
 The agent returns a structured findings block the orchestrator aggregates:
 
@@ -42,7 +42,7 @@ The agent returns a structured findings block the orchestrator aggregates:
 | Emoji | Moderate | 5 | an emoji (for example a rocket) in an H1 heading - breaks anchor IDs | Remove emoji or replace with text |
 ```
 
-## Scoring Formula
+### Scoring Formula
 
 ```text
 File Score = 100 - (Critical x 15 + Serious x 7 + Moderate x 3 + Minor x 1)

@@ -1,11 +1,11 @@
-# Hooks
+## Hooks
 
 The enforcement gate: one script, five behaviours, and a thin manifest per
 client.
 This page is the reference; the per-client event coverage and its sources are
 in [Hooks, by client](../standards/hooks-by-client.md).
 
-## Files
+### Files
 
 The gate is the script, its manifests, and its tests.
 
@@ -21,7 +21,7 @@ The gate is the script, its manifests, and its tests.
 | `hooks/antigravity.hooks.json` | Antigravity named hooks (`a11y-detect`, `a11y-gate`, `a11y-mark`), written to `~/.gemini/config/hooks.json` by `npm run setup`; tested against the payloads Antigravity documents, not yet in a live Antigravity session |
 | `hooks/guard.test.mjs` | 56 tests; run with `node --test hooks/guard.test.mjs` |
 
-## Behaviours
+### Behaviours
 
 Each is selected with `--behaviour` and takes the client's hook payload on
 standard input.
@@ -39,7 +39,7 @@ output, the script also emits JSON with `permissionDecision`, `additionalContext
 and the equivalent fields other clients read. A client ignores the keys it does
 not know.
 
-## What counts as user-facing
+### What counts as user-facing
 
 Files matching these extensions are gated: `html`, `htm`, `jsx`, `tsx`, `vue`,
 `svelte`, `astro`, `css`, `scss`, `sass`, `less`, `ejs`, `hbs`, `handlebars`,
@@ -50,7 +50,7 @@ Exempt, because they are not a person's interface: anything under
 `__tests__`, `__mocks__` or `__snapshots__` directory; `.test`, `.spec` and
 `.stories` files; and minified assets.
 
-## Edits made through a shell
+### Edits made through a shell
 
 A shell command can change a file as surely as an edit tool can, and Claude
 Code's auto mode tells the model to prefer the shell for edits. So the gate
@@ -76,7 +76,7 @@ of a file is not seen. This is a guardrail against the ordinary way an edit
 happens, not a sandbox: getting past it now has to be deliberate, and
 `finalize` still refuses to end a turn whose UI edit was refused.
 
-## Sessions and markers
+### Sessions and markers
 
 Markers live under `A11Y_GUARD_DIR` if set, otherwise in the system temporary
 directory, one file per session per marker. Every identifier a payload carries
@@ -87,7 +87,7 @@ edit gate.
 
 One session cannot open another session's gate. That is tested.
 
-## Which skills open the gate
+### Which skills open the gate
 
 `accessibility-lead` and `web-accessibility-wizard`, with or without the
 `accessibility-agents:` plugin prefix, whether they run as a subagent (the
@@ -110,13 +110,13 @@ of its `SKILL.md`, a `subagentStop` naming it, or a prompt that asks for
 `/accessibility-lead` or `/web-accessibility-wizard`. Which of these a live
 session uses is on the live checks list.
 
-## Failure behaviour
+### Failure behaviour
 
 A crash in `gate` or `finalize` refuses the action. A crash elsewhere allows
 it. Malformed input and an unknown behaviour are ignored rather than fatal, so
 a misconfigured manifest cannot break every turn.
 
-## Installing
+### Installing
 
 A plugin install wires the manifest on Claude Code (`hooks/hooks.json`) and on
 the Copilot CLI and VS Code (`com.github.copilot/hooks/hooks.json`).
@@ -129,7 +129,7 @@ from the plugin or `claude --plugin-dir <checkout>`. For
 developing this repository, `.claude/settings.json` already points at
 `hooks/guard.mjs`, so the gate runs on its own source.
 
-## Testing a manifest by hand
+### Testing a manifest by hand
 
 ```bash
 echo '{"session_id":"t","tool_input":{"file_path":"src/App.tsx"}}' \

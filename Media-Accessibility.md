@@ -1,8 +1,8 @@
-# media-accessibility - Media Accessibility Specialist
+## media-accessibility - Media Accessibility Specialist
 
 > Audits video, audio, and streaming media for accessibility. Covers captions (WebVTT, SRT, TTML), audio descriptions, transcripts, accessible media player controls, live captioning, and WCAG 1.2.x time-based media criteria.
 
-## Features
+### Features
 
 - Audits prerecorded video for synchronized captions (WCAG 1.2.2)
 - Checks live media for real-time captions (WCAG 1.2.4)
@@ -12,7 +12,7 @@
 - Validates caption file syntax and quality (WebVTT, SRT, TTML formats)
 - Checks caption timing, accuracy, and speaker identification
 
-## When to Use It
+### When to Use It
 
 - Adding video or audio content to a web page
 - Reviewing captions for accuracy, timing, and formatting
@@ -20,7 +20,7 @@
 - Ensuring audio descriptions are available for visual-only information in videos
 - Auditing live streaming for real-time captioning support
 
-## How It Works
+### How It Works
 
 1. **Media inventory** - Finds all `<video>`, `<audio>`, and embedded media on the page
 2. **Caption audit** - Checks for `<track kind="captions">`, validates caption file syntax, and reviews quality
@@ -29,7 +29,7 @@
 5. **Player controls audit** - Reviews media player for keyboard operation, ARIA labels, and focus management
 6. **Live media check** - Validates real-time captioning integration for live streams
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -39,7 +39,7 @@ Each direction, with its agent and when.
 | Hands off to | accessibility-lead | When media review is complete and a full web audit is needed |
 | Hands off to | aria-specialist | When media player ARIA patterns need deeper review |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /media-accessibility Audit video captions and player controls on our course page
@@ -49,7 +49,7 @@ Each direction, with its agent and when.
 /media-accessibility Review audio description availability for our product demo videos
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
 - [aria-specialist](./aria-specialist.md) - ARIA patterns for custom media player controls

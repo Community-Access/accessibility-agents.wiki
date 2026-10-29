@@ -1,17 +1,17 @@
-# github-workflow-standards Skill
+## github-workflow-standards Skill
 
 > Core standards applied by all GitHub workflow agents. Covers authentication, smart defaults, repository discovery modes, how to handle the preferences file, dual Markdown + HTML output requirements, screen-reader-compliant HTML accessibility standards (with the full embedded CSS), progress announcement patterns, parallel execution principles, safety rules, and output quality standards.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 All 20 GitHub workflow agents: [github-hub](../skills/github-hub.md), [nexus](../skills/nexus.md), [daily-briefing](../skills/daily-briefing.md), [issue-tracker](../skills/issue-tracker.md), [pr-review](../skills/pr-review.md), [analytics](../skills/analytics.md), [repo-admin](../skills/repo-admin.md), [team-manager](../skills/team-manager.md), [contributions-hub](../skills/contributions-hub.md), [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md), [repo-manager](../skills/repo-manager.md), [template-builder](../skills/template-builder.md), [projects-manager](../skills/projects-manager.md), [actions-manager](../skills/actions-manager.md), [security-dashboard](../skills/security-dashboard.md), [release-manager](../skills/release-manager.md), [notifications-manager](../skills/notifications-manager.md), [wiki-manager](../skills/wiki-manager.md).
 
-## Authentication
+### Authentication
 
 1. Call `github_get_me` to identify the authenticated user. Cache for the session.
 2. Detect workspace context from `.git/config` or `package.json` - use as smart default for repo scope.
 
-## Smart Defaults
+### Smart Defaults
 
 - **"My issues"** without a repo -> search all accessible repos
 - **"This repo"** or no repo specified -> infer from workspace context
@@ -21,7 +21,7 @@ All 20 GitHub workflow agents: [github-hub](../skills/github-hub.md), [nexus](..
 - **>50 results** -> narrow by most recent; suggest filters
 - **Never ask what can be inferred** from context, workspace, or conversation history
 
-## Repository Discovery Modes
+### Repository Discovery Modes
 
 Each mode, with its behavior.
 
@@ -33,7 +33,7 @@ Each mode, with its behavior.
 | `configured` | Only repos in `repos.include` |
 | `workspace` | Only the repo detected from the current workspace |
 
-## Progress Announcements
+### Progress Announcements
 
 All long-running operations narrate steps aloud. Format:
 
@@ -55,14 +55,14 @@ Rules:
 - Number steps when there are 3 or more: `(1/7)`, `(2/7)`, etc.
 - Always show a count or summary after each
 
-## Dual Output - Markdown + HTML
+### Dual Output - Markdown + HTML
 
 Every workspace document must be saved in both formats, side by side:
 
 - `briefing-2026-02-23.md` - for VS Code editing and quick scanning
 - `briefing-2026-02-23.html` - for screen reader users, browser viewing, team sharing
 
-## HTML Accessibility Requirements
+### HTML Accessibility Requirements
 
 Every HTML document must include:
 
@@ -77,7 +77,7 @@ Every HTML document must include:
 9. **Dark mode** - `prefers-color-scheme: dark` variant for all color tokens
 10. **Reduced motion** - `prefers-reduced-motion: reduce` resets all animations
 
-## Markdown Output Standards
+### Markdown Output Standards
 
 1. **Heading hierarchy** - `#` -> `##` -> `###`, never skip levels
 2. **Descriptive link text** - `[PR #123: Fix login bug](https://example.com/pr/123)`, not `[#123](https://example.com/pr/123)`
@@ -85,7 +85,7 @@ Every HTML document must include:
 4. **Section counts in headings** - `## Needs Your Action (3 items)` aids screen reader navigation
 5. **Specific action items** - `- [ ] Respond to @alice on repo#42 - she asked about the migration timeline`
 
-## Safety Rules
+### Safety Rules
 
 1. **Never post without confirmation** - always preview, then confirm with structured options
 2. **Never modify state** (close, merge, delete, reassign) unless explicitly asked
@@ -97,7 +97,7 @@ Every HTML document must include:
 8. **Admin grants** get an extra warning
 9. **Every successful GitHub API write** is logged to `.github/audit/YYYY-MM-DD.log`
 
-## Parallel Execution
+### Parallel Execution
 
 Run independent data streams simultaneously:
 
@@ -107,6 +107,6 @@ Run independent data streams simultaneously:
 
 Wait for all streams to complete before computing scores, priorities, or summaries.
 
-## Skill Location
+### Skill Location
 
 `skills/kb-github-workflow-standards/SKILL.md`

@@ -1,8 +1,8 @@
-# accessibility-regression-detector - Accessibility Regression Detector
+## accessibility-regression-detector - Accessibility Regression Detector
 
 > Detects accessibility regressions by comparing audit results across commits, branches, or time periods. Tracks score trends, classifies issues as new/fixed/persistent/regressed, and integrates with CI pipelines for automated regression detection.
 
-## Features
+### Features
 
 - Compares two audit reports and classifies every issue as New, Fixed, Persistent, or Regressed
 - Calculates score delta and trend direction between audits
@@ -11,7 +11,7 @@
 - Tracks remediation progress across multiple audit cycles
 - Supports web, document, and markdown audit report formats
 
-## When to Use It
+### When to Use It
 
 - After a code change to check whether accessibility scores dropped
 - Comparing a feature branch against main before merging
@@ -19,7 +19,7 @@
 - Setting up CI-based regression detection with baseline management
 - Reviewing long-term accessibility score trends across releases
 
-## How It Works
+### How It Works
 
 1. **Report comparison** - Compares two audit reports (baseline vs current) side by side
 2. **Issue classification** - Every finding is categorized:
@@ -31,7 +31,7 @@
 4. **Git analysis** - Optionally traces regressions to specific commits using changed file analysis
 5. **Trend report** - Generates a trend summary with score history and regression count
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -42,7 +42,7 @@ Each direction, with its agent and when.
 | Hands off to | web-accessibility-wizard | When a fresh audit is needed to establish a new baseline |
 | Hands off to | ci-accessibility | When automated regression detection needs CI pipeline setup |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /accessibility-regression-detector Compare the current audit against last month's baseline
@@ -52,7 +52,7 @@ Each direction, with its agent and when.
 /accessibility-regression-detector Track our remediation progress since the Q1 audit
 ```
 
-## Related
+### Related
 
 - [web-accessibility-wizard](./web-accessibility-wizard.md) - Runs full web audits that produce the reports this agent compares
 - [ci-accessibility](./ci-accessibility.md) - Sets up CI pipelines for automated regression detection

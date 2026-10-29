@@ -1,4 +1,4 @@
-# Conformance audit, September 2026
+## Conformance audit, September 2026
 
 > **Historical.** This document describes the repository as it was before
 > version 7.0, when agents lived in six per-client directories. It is kept
@@ -16,7 +16,7 @@ of `mcp-server/`. Every number below is reproducible from that command.
 
 ---
 
-## 1. Summary
+### 1. Summary
 
 152 frontmatter violations, concentrated almost entirely in one tree, plus two
 MCP gaps that cost real usability.
@@ -37,7 +37,7 @@ and the reason is in section 2.
 
 ---
 
-## 2. Root cause: a blind spot, not a missing rule
+### 2. Root cause: a blind spot, not a missing rule
 
 `scripts/validate-agents.js` already has the correct rule. Line 645:
 
@@ -64,9 +64,9 @@ the 152 violations, and the two well-scanned skill trees hold zero.
 
 ---
 
-## 3. The three failure modes
+### 3. The three failure modes
 
-### 3.1 Byte-order marks (70 files, Gemini only)
+#### 3.1 Byte-order marks (70 files, Gemini only)
 
 70 of 101 Gemini `SKILL.md` files begin with a UTF-8 BOM (`U+FEFF`) before the
 `---` delimiter.
@@ -84,7 +84,7 @@ generators.
 Fix: `node scripts/check-skill-conformance.mjs --fix-bom`. It strips the mark
 and leaves everything else untouched.
 
-### 3.2 Non-slug names (79 files)
+#### 3.2 Non-slug names (79 files)
 
 The Agent Skills frontmatter spec requires `name` to be lowercase letters,
 digits and hyphens. 79 files declare Title Case names while sitting in
@@ -112,7 +112,7 @@ and `codex-skills`, so one decision fixes both:
 
 `.claude/agents/developer-hub.md` is the eighth, and the same fix.
 
-### 3.3 No frontmatter at all (3 files)
+#### 3.3 No frontmatter at all (3 files)
 
 Three Gemini skills have no frontmatter block:
 
@@ -126,9 +126,9 @@ trees.
 
 ---
 
-## 4. MCP server
+### 4. MCP server
 
-### 4.1 What is already right
+#### 4.1 What is already right
 
 - **`server.registerTool` throughout** - all 38 tools, the current API rather
   than the deprecated `server.tool()`.
@@ -137,7 +137,7 @@ trees.
   the current remote transport; nothing here is on the retired SSE-only path.
 - **A bundle manifest template** is present (`mcpb-manifest.template.json`).
 
-### 4.2 Gap: no tool annotations (38 of 38)
+#### 4.2 Gap: no tool annotations (38 of 38)
 
 Not one tool declares annotations. No `readOnlyHint`, no `destructiveHint`, no
 `idempotentHint`, anywhere.
@@ -171,7 +171,7 @@ Destructive (1): `prune_audit_history`. This one should carry
 removes data and the only one where an accidental auto-approval would cost
 something.
 
-### 4.3 Gap: no structured output (38 of 38)
+#### 4.3 Gap: no structured output (38 of 38)
 
 No tool declares an `outputSchema`. Every result is returned as text for the
 model to re-parse. For scanners that already produce structured findings -
@@ -180,7 +180,7 @@ out and asks the model to reconstruct it.
 
 Worth doing for the scan and check families first; the rest can follow.
 
-### 4.4 Stale GLOW base URL
+#### 4.4 Stale GLOW base URL
 
 `mcp-server/tools/glow-tools.js` defaults to `https://glow.bits-acb.org/mcp`.
 GLOW now runs at `letitglow.app/mcp`. `mcp-server/README.md` repeats the old
@@ -197,7 +197,7 @@ drive-by edit.*
 
 ---
 
-## 5. SDK: v1.30 now, v2 later
+### 5. SDK: v1.30 now, v2 later
 
 Currently on `@modelcontextprotocol/sdk` `^1.27.1`. The latest v1 is
 **1.30.0** - a minor bump with no migration.
@@ -224,7 +224,7 @@ obvious which change broke it.
 
 ---
 
-## 6. Relationship to the AHG workshop, November 2026
+### 6. Relationship to the AHG workshop, November 2026
 
 An earlier draft of this section said this work does not block the workshop
 and belongs entirely on a separate track. That was too narrow. "Does not
@@ -241,7 +241,7 @@ name and description to any strict frontmatter parser.
 So the split is not by project. It is by one question: **would a conference
 attendee ever encounter this?**
 
-### Before AHG - steps 1 to 5. About two days, all mechanical
+#### Before AHG - steps 1 to 5. About two days, all mechanical
 
 The stale GLOW URL, the BOM strip, the 79 name slugs, the three missing
 frontmatter blocks, and folding both unscanned trees into
@@ -255,14 +255,14 @@ and the existing validator prove them.
 Second benefit: the workshop's prompt-card derivation reads these same agent
 definitions. Cleaning them first means that work starts from a tidy source.
 
-### After AHG - steps 6 to 9
+#### After AHG - steps 6 to 9
 
 Tool annotations, `outputSchema`, SDK 1.30, the v2 migration. All valuable;
 none of it reachable by anyone in the room. Annotations are the highest
 user-value item in this audit and they should still wait, because "highest
 value" and "highest value before November" are not the same question.
 
-### The deadline condition
+#### The deadline condition
 
 **Do steps 1 to 5 by mid-October, or defer the whole thing to December.**
 
@@ -272,7 +272,7 @@ readiness plan's freeze rule says ship nothing new in the final week. If it
 has not happened by mid-October, the answer changes to "after the conference"
 and nothing is lost by saying so.
 
-### What is actually at risk in November
+#### What is actually at risk in November
 
 Neither of these lists. The workshop's Phase 5 - load rehearsal at 30
 participants, NVDA then JAWS then VoiceOver, the degraded-network run, the
@@ -283,9 +283,9 @@ be made in that light rather than against this document's own merits.
 
 ---
 
-## 7. Recommended order
+### 7. Recommended order
 
-### Done, 21 September 2026
+#### Done, 21 September 2026
 
 Each row, with its #, work and result.
 
@@ -300,7 +300,7 @@ Each row, with its #, work and result.
 **Verification:** `check-skill-conformance.mjs` exits 0 across all 336 files;
 `validate-agents.js --strict` still exits 0 on the trees it owns.
 
-### The decision step 5 surfaced
+#### The decision step 5 surfaced
 
 Folding the two trees into `validate-agents.js` was tried and reverted, for a
 specific reason worth recording.
@@ -324,7 +324,7 @@ what produced 149 of the 152 violations.
 validator, or agree the 200-character figure is advisory here and leave the
 split as it is.
 
-### Remaining order
+#### Remaining order
 
 Each remaining order, with #, work, size and why this order.
 
@@ -349,7 +349,7 @@ December.
 
 ---
 
-## 8. Reproducing this audit
+### 8. Reproducing this audit
 
 ```bash
 node scripts/check-skill-conformance.mjs           # the table in section 1

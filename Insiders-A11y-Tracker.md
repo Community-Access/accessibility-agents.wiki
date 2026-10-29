@@ -1,10 +1,10 @@
-# insiders-a11y-tracker - VS Code Accessibility Progress Tracker
+## insiders-a11y-tracker - VS Code Accessibility Progress Tracker
 
 > Track accessibility improvements shipping to VS Code Insiders and Stable by monitoring the microsoft/vscode repo for issues tagged with `accessibility` + `insiders-released`. Cross-references each fix against WCAG 2.2 success criteria and ARIA patterns, then saves a delta report to your workspace.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 VS Code ships accessibility improvements on a two-stage cadence: Insiders first, then Stable. These fixes are tagged with `insiders-released` when they land in the Insiders channel. The insiders-a11y-tracker watches for these tags across any repo you configure, organizes them by WCAG category and ARIA impact area, and produces a structured report.
 
@@ -19,9 +19,9 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /insiders-a11y-tracker latest accessibility updates
@@ -30,7 +30,7 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 /insiders-a11y-tracker compare last month to this month
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /insiders-a11y-tracker latest updates
@@ -38,7 +38,7 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 /insiders-a11y-tracker track microsoft/vscode
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub accessibility tracker
@@ -47,7 +47,7 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -68,9 +68,9 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Standard Scan
+#### Standard Scan
 
 1. **Channel determination.** The agent distinguishes Insiders vs. Stable by checking which `insiders-released` issues have also been labeled `stable-released`.
 
@@ -119,7 +119,7 @@ It does not just list issues. It maps each fix to the WCAG success criterion it 
 
 ---
 
-## Delta Tracking Explained
+### Delta Tracking Explained
 
 Each time the agent runs, it writes a scan result. The next run compares against the previous:
 
@@ -141,7 +141,7 @@ Each time the agent runs, it writes a scan result. The next run compares against
 
 ---
 
-## Tracking Additional Repos
+### Tracking Additional Repos
 
 <details>
 <summary>Expand multi-repo configuration</summary>
@@ -173,12 +173,12 @@ accessibility_tracking:
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Routine Monitoring
+#### Routine Monitoring
 
 ```text
 /insiders-a11y-tracker what accessibility issues shipped to Insiders this week?
@@ -186,7 +186,7 @@ accessibility_tracking:
 /insiders-a11y-tracker give me the delta since my last scan
 ```
 
-### Filtered Views
+#### Filtered Views
 
 ```text
 /insiders-a11y-tracker focus management issues only
@@ -195,7 +195,7 @@ accessibility_tracking:
 /insiders-a11y-tracker issues that regressed this month
 ```
 
-### Multi-Repo
+#### Multi-Repo
 
 ```text
 /insiders-a11y-tracker scan all my tracked repos
@@ -206,7 +206,7 @@ accessibility_tracking:
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -222,7 +222,7 @@ Previous scan results are kept to enable delta comparison on the next run.
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -235,7 +235,7 @@ Previous scan results are kept to enable delta comparison on the next run.
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -250,7 +250,7 @@ Previous scan results are kept to enable delta comparison on the next run.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

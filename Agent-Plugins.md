@@ -1,4 +1,4 @@
-# Agent Plugins 1.0
+## Agent Plugins 1.0
 
 The packaging format that lets one directory install as a plugin on every
 client that supports plugins.
@@ -12,7 +12,7 @@ client that supports plugins.
 | Governs here | `plugin.json`, `mcp.json` and `com.github.copilot/` at the repository root |
 | Checked by | `claude plugin validate .` and `scripts/check-release-consistency.js` |
 
-## What the specification requires
+### What the specification requires
 
 A `plugin.json` at the plugin root. Its schema is closed: it allows only
 `$schema`, `name`, `version`, `description`, `author`, `homepage`,
@@ -64,7 +64,7 @@ has no `node_modules`, starts it with no `npm install`. The optional scanners
 (Playwright, `@axe-core/playwright`, `pdf-lib`, veraPDF) are left out of the
 bundle and installed separately; the tools that need them say how.
 
-## The client manifests beside it
+### The client manifests beside it
 
 Claude Code reads its own manifest format, and Codex keeps a compatibility
 manifest. They carry the same version; `scripts/check-release-consistency.js`
@@ -90,7 +90,7 @@ more than one is present.
 `/plugin install accessibility-agents@community-access` work against it
 directly.
 
-## What was removed
+### What was removed
 
 Before 7.0 there were five packaging surfaces: a Claude plugin directory, a
 Codex plugin directory, a Gemini extension manifest, a Copilot `plugin.yaml`
@@ -98,7 +98,7 @@ and a VS Code extension. Each held its own copy of every agent. They are gone;
 VS Code installs Agent Plugins natively now, so the extension has been removed
 too.
 
-## Installing
+### Installing
 
 ```text
 Claude Code   /plugin marketplace add Community-Access/accessibility-agents
@@ -127,7 +127,7 @@ edit gate. For the gate, use `npm run setup` instead, which writes
 with `codex mcp add accessibility-agents -- node "<checkout>/mcp-server/dist/stdio.mjs"`.
 Use one route, not both.
 
-## The Gemini CLI extension
+### The Gemini CLI extension
 
 The Gemini CLI extension is a separate archive, `accessibility-agents.tar.gz`,
 built by `node scripts/build-gemini-extension.mjs` and attached to each
@@ -144,7 +144,7 @@ Gemini session. Listing in the Gemini extensions gallery needs the
 `gemini-cli-extension` repository topic; Gemini's documentation does not say
 outright whether the gallery lists a manifest found only in a release archive.
 
-## What is checked
+### What is checked
 
 Every claim above is checked by a tool.
 
@@ -155,7 +155,7 @@ Every claim above is checked by a tool.
 | Nothing hard-codes the version | `scripts/check-release-consistency.js` |
 | The plugin loads and exposes exactly the six routers | `scripts/verify-live.mjs` |
 
-## Sources
+### Sources
 
 - Agent Plugins: <https://agent-plugins.org/>
 - Announcement, 2026-08-12: <https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/>

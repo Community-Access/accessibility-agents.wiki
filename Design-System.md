@@ -1,8 +1,8 @@
-# design-system Skill
+## design-system Skill
 
 > Reference data for design token contrast validation, focus ring compliance, touch target audits, and spacing checks. Covers the WCAG contrast ratio computation formula, per-framework token paths (Tailwind, shadcn/ui, MUI, Chakra, Style Dictionary), a known-failing token pair table, and WCAG 2.4.13 Focus Appearance requirements.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -11,7 +11,7 @@ Each agent, with its why.
 | [design-system-auditor](../skills/design-system-auditor.md) | Primary consumer - full token contrast and focus ring audit |
 | [contrast-master](../skills/contrast-master.md) | Contrast computation for web color checks |
 
-## WCAG Contrast Thresholds
+### WCAG Contrast Thresholds
 
 Each WCAG contrast threshold, with use case, AA and AAA.
 
@@ -24,7 +24,7 @@ Each WCAG contrast threshold, with use case, AA and AAA.
 | Placeholder text | 4.5:1 | - |
 | Disabled state | Exempt | Exempt |
 
-## Contrast Ratio Computation
+### Contrast Ratio Computation
 
 **Step 1 - Linearize each sRGB channel C  in  [0,255]:**
 
@@ -38,7 +38,7 @@ $$L = 0.2126 \cdot R_{lin} + 0.7152 \cdot G_{lin} + 0.0722 \cdot B_{lin}$$
 
 $$\text{ratio} = \frac{L_{\text{lighter}} + 0.05}{L_{\text{darker}} + 0.05}$$
 
-## High-Risk Token Pairs (Known Failures)
+### High-Risk Token Pairs (Known Failures)
 
 Each token, with its common value, ratio on white and status.
 
@@ -55,7 +55,7 @@ Each token, with its common value, ratio on white and status.
 | shadcn `--destructive` | `hsl(0 84.2% 60.2%)` | ~3.13:1 |  FAIL |
 | MUI `action.active` | `rgba(0,0,0,0.54)` | ~4.48:1 |  FAIL |
 
-### Safe Replacements
+#### Safe Replacements
 
 Each failing, with its replacement and ratio.
 
@@ -66,7 +66,7 @@ Each failing, with its replacement and ratio.
 | `#ed6c02` (MUI warning) | `#b45309` (amber-700) | 4.57:1 |
 | `hsl(0 84.2% 60.2%)` (shadcn destructive) | `#b91c1c` (red-700) | 5.56:1 |
 
-## Framework Token Paths
+### Framework Token Paths
 
 Each framework, with its key file and color token location.
 
@@ -78,7 +78,7 @@ Each framework, with its key file and color token location.
 | Chakra UI | `extendTheme()` call | `colors.*`, `semanticTokens.colors.*` |
 | Style Dictionary | `tokens.json` | `color.text.*`, `color.background.*`, `color.border.*` |
 
-## WCAG 2.4.13 Focus Appearance (AAA, WCAG 2.2)
+### WCAG 2.4.13 Focus Appearance (AAA, WCAG 2.2)
 
 Requirements:
 
@@ -86,7 +86,7 @@ Requirements:
 2. **Contrast change** - focus area changes by >= 3:1 between focused and unfocused states
 3. **Not obscured** - not entirely hidden by author-created content
 
-### Minimum Compliant Focus Ring
+#### Minimum Compliant Focus Ring
 
 ```css
 :focus-visible {
@@ -95,7 +95,7 @@ Requirements:
 }
 ```
 
-### Violation Patterns to Flag
+#### Violation Patterns to Flag
 
 ```css
 :focus { outline: none; }           /* Hard fail */
@@ -104,7 +104,7 @@ button:focus { outline: none; }     /* Hard fail */
 *:focus { outline-color: transparent; } /* Hard fail */
 ```
 
-## Token Audit Severity
+### Token Audit Severity
 
 Each finding, with its severity.
 
@@ -121,6 +121,6 @@ Each finding, with its severity.
 | No `prefers-reduced-motion` reset | Warning |
 | Placeholder color below 4.5:1 | Error |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-design-system/SKILL.md`

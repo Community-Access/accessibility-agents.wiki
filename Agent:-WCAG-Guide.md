@@ -1,8 +1,8 @@
-# wcag-guide - Understanding the Standard
+## wcag-guide - Understanding the Standard
 
 > Explains WCAG 2.0, 2.1, and 2.2 success criteria in plain language with practical examples. Covers conformance levels, what changed between versions, when criteria apply and do not apply, common misconceptions, and the intent behind the rules.
 
-## When to Use It
+### When to Use It
 
 - Understanding a specific WCAG success criterion
 - Learning what changed between WCAG 2.1 and 2.2
@@ -11,14 +11,14 @@
 - Understanding conformance levels (A, AA, AAA)
 - Getting plain-language explanations of technical spec language
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not write or review code (use the specialist agents for that)
 - Does not run tests (use testing-coach for that)
 - Does not make legal claims about compliance
 - Does not cover WCAG AAA unless specifically asked (the team targets AA)
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -36,7 +36,7 @@
 /wcag-guide when does the orientation criterion (1.3.4) not apply?
 ```
 
-## How to Get the Most Out of wcag-guide
+### How to Get the Most Out of wcag-guide
 
 The agent answers three types of questions: **what it requires**, **when it applies**, and **what it does NOT require** (common misconceptions).
 
@@ -52,7 +52,7 @@ For example:
 - `/wcag-guide 2.4.7 - does :focus-visible with outline: 0 pass?`
 - `/wcag-guide 4.1.2 - does a custom button with only onclick pass?`
 
-## WCAG 2.2 New Criteria (for Quick Reference)
+### WCAG 2.2 New Criteria (for Quick Reference)
 
 WCAG 2.2 added several criteria not present in 2.1. These are the ones teams most frequently ask about:
 
@@ -70,7 +70,7 @@ WCAG 2.2 added several criteria not present in 2.1. These are the ones teams mos
 
 **Removed from WCAG 2.2:** 4.1.1 Parsing is obsolete and removed. Do not cite it as a 2.2 requirement; for WCAG 2.0 and 2.1, W3C notes say it is treated as always satisfied for HTML and XML content.
 
-## The Standard Answer Format
+### The Standard Answer Format
 
 When you ask the agent about a criterion, the response always includes:
 
@@ -81,7 +81,7 @@ When you ask the agent about a criterion, the response always includes:
 5. **What it does NOT require** - clearing up common misconceptions
 6. **Which specialist agent handles code implementation**
 
-## Conformance Level Quick Reference
+### Conformance Level Quick Reference
 
 Each level, with its must meet and notes.
 
@@ -93,7 +93,7 @@ Each level, with its must meet and notes.
 
 Meeting WCAG AA means: zero Level A failures + zero Level AA failures. Level AAA criteria are not required for a conformance claim but are excellent improvements where achievable.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -109,7 +109,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /wcag-guide explain WCAG 1.4.11 non-text contrast
@@ -119,7 +119,7 @@ Each connection, with connect to and when.
 /wcag-guide do disabled controls need to meet contrast requirements?
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /wcag-guide what does WCAG 2.5.8 target size require?
@@ -130,7 +130,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

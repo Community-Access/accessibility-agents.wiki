@@ -1,8 +1,8 @@
-# python-specialist - Python Language Expert
+## python-specialist - Python Language Expert
 
 > Python language expert -- debugging, packaging (PyInstaller/Nuitka/cx_Freeze), testing (pytest/unittest), type checking (mypy/pyright), async/concurrency patterns, performance optimization, dependency management, and cross-platform development. Handles everything from tracebacks to production builds.
 
-## When to Use It
+### When to Use It
 
 - Debugging Python crashes, tracebacks, or unexpected behavior
 - Packaging desktop apps with PyInstaller, Nuitka, or cx_Freeze
@@ -11,13 +11,13 @@
 - Optimizing Python performance or async concurrency
 - Managing dependencies with pyproject.toml, requirements.txt, or Poetry
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not build wxPython GUI layouts (routes to wxpython-specialist)
 - Does not implement platform accessibility APIs (routes to desktop-a11y-specialist)
 - Does not handle web or document accessibility auditing
 
-## What It Covers
+### What It Covers
 
 <details>
 <summary>Expand - full coverage list</summary>
@@ -36,7 +36,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 - "Debug this traceback"
 - "Package my app as a single .exe with PyInstaller"
@@ -45,7 +45,7 @@
 - "Optimize this slow loop"
 - "Fix this circular import"
 
-## Skills Used
+### Skills Used
 
 Each skill, with its purpose.
 
@@ -53,7 +53,7 @@ Each skill, with its purpose.
 |-------|---------|
 | [python-development](../knowledge-domains/python-development.md) | Version reference, pyproject.toml patterns, PyInstaller cheat sheet, common pitfalls |
 
-## Related Agents
+### Related Agents
 
 - [wxpython-specialist](./wxpython-specialist.md) -- bidirectional handoffs for Python-in-GUI and GUI-needing-Python
 - [developer-hub](./developer-hub.md) -- routes here for Python language tasks

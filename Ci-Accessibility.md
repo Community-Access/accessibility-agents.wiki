@@ -1,8 +1,8 @@
-# ci-accessibility - CI/CD Accessibility Pipeline Manager
+## ci-accessibility - CI/CD Accessibility Pipeline Manager
 
 > Sets up, manages, and troubleshoots automated accessibility scanning in CI/CD pipelines across multiple platforms.
 
-## Features
+### Features
 
 - Supports GitHub Actions, Azure DevOps, GitLab CI, CircleCI, and Jenkins
 - Baseline management: fail only on new regressions, not pre-existing issues
@@ -13,7 +13,7 @@
 - Multi-page scan orchestration for comprehensive coverage
 - Pipeline template generation for each supported CI platform
 
-## When to Use It
+### When to Use It
 
 - Setting up accessibility scanning in a new or existing CI pipeline
 - Troubleshooting why accessibility checks are failing or not running
@@ -22,7 +22,7 @@
 - Tuning severity thresholds to balance strictness with developer velocity
 - Generating SARIF reports for GitHub Advanced Security integration
 
-## How It Works
+### How It Works
 
 1. **Detection** - Identifies the CI platform from config files in the repository
 2. **Configuration** - Generates or updates pipeline config with axe-core scanning steps
@@ -31,7 +31,7 @@
 5. **Output formatting** - Sets up SARIF, JUnit, or JSON output based on platform capabilities
 6. **Validation** - Runs a dry-run scan to confirm the pipeline works before committing
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -43,7 +43,7 @@ Each direction, with its agent and when.
 | Hands off to | pr-review | When PR-specific review context is needed beyond automated scanning |
 | Hands off to | testing-coach | When teams need guidance on complementing CI scans with manual testing |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /ci-accessibility Set up GitHub Actions accessibility scanning for this repository with SARIF output
@@ -55,7 +55,7 @@ Each direction, with its agent and when.
 /ci-accessibility Configure PR annotations for accessibility findings in GitLab CI
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full accessibility audits that CI scanning feeds into
 - [pr-review](./pr-review.md) - Reviews PRs with accessibility focus, consumes CI scan results

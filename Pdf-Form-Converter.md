@@ -1,17 +1,17 @@
-# PDF Form to Accessible HTML Converter
+## PDF Form to Accessible HTML Converter
 
-## Overview
+### Overview
 
 The `convert_pdf_form_to_html` MCP tool extracts AcroForm fields from a PDF and generates a fully accessible HTML5 form. It maps each PDF field type to semantically correct HTML elements with proper labels, fieldsets, ARIA attributes, and keyboard-friendly styling.
 
-## How It Works
+### How It Works
 
 1. Reads the PDF file using **pdf-lib** (MIT license, pure JavaScript, no native dependencies)
 2. Extracts all AcroForm fields with their types, names, options, default values, and flags
 3. Derives human-readable labels from field names (splits camelCase, replaces underscores)
 4. Generates an accessible HTML5 form with proper structure
 
-## Field Type Mapping
+### Field Type Mapping
 
 Each PDF field type, with its pdf-lib class and HTML output.
 
@@ -26,7 +26,7 @@ Each PDF field type, with its pdf-lib class and HTML output.
 | Button | `PDFButton` | `<button type="button">` |
 | Signature | `PDFSignature` | Placeholder paragraph with instructions |
 
-## Accessibility Features in Generated HTML
+### Accessibility Features in Generated HTML
 
 - Every input has an associated `<label>` with matching `for`/`id` binding
 - Radio button groups wrapped in `<fieldset>` with `<legend>`
@@ -37,7 +37,7 @@ Each PDF field type, with its pdf-lib class and HTML output.
 - Responsive layout with `max-width: 40rem` and proper font sizing
 - Submit button meets 44x44px minimum touch target area
 
-## Usage
+### Usage
 
 ```text
 # Claude Code
@@ -47,7 +47,7 @@ convert_pdf_form_to_html filePath="forms/application.pdf" title="Job Application
 /document-accessibility-wizard convert the enrollment PDF form to accessible HTML
 ```
 
-## Parameters
+### Parameters
 
 Each parameter, with its type, required and description.
 
@@ -56,7 +56,7 @@ Each parameter, with its type, required and description.
 | `filePath` | string | Yes | Path to the PDF file containing form fields |
 | `title` | string | No | Title for the generated HTML page (default: filename) |
 
-## Example Output
+### Example Output
 
 For a PDF with 3 text fields, 1 checkbox, and 1 dropdown, the tool generates:
 
@@ -94,7 +94,7 @@ Fields extracted: 5 (text: 3, checkbox: 1, select: 1)
 - department (select) [5 options]
 ```
 
-## Limitations
+### Limitations
 
 Each form type, with its support level and notes.
 
@@ -106,7 +106,7 @@ Each form type, with its support level and notes.
 | Flattened forms | Not supported | Fields baked into content stream; no extractable data |
 | Encrypted PDFs | Attempted | `ignoreEncryption: true` flag; may fail if fully locked |
 
-## Security
+### Security
 
 - **Path validation**: Files must be within the user's home directory or current working directory
 - **Symlink resolution**: Symlinks are followed and re-validated to prevent traversal
@@ -114,7 +114,7 @@ Each form type, with its support level and notes.
 - **HTML escaping**: All field names, labels, and values are HTML-escaped to prevent XSS
 - **No code execution**: PDF JavaScript actions are not executed or converted
 
-## Installation
+### Installation
 
 ```bash
 npm install pdf-lib
@@ -122,7 +122,7 @@ npm install pdf-lib
 
 pdf-lib is a pure JavaScript library with zero native dependencies. It works on all platforms.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

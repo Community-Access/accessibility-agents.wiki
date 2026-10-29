@@ -1,4 +1,4 @@
-# Open Source Accessibility Framework
+## Open Source Accessibility Framework
 
 The improvement framework this package helps projects adopt, phase by phase,
 in their own repositories.
@@ -12,7 +12,7 @@ in their own repositories.
 | Governs here | `osaf-foundational`, `osaf-workflow`, `osaf-testing`, `osaf-community` and `kb-open-source-accessibility-framework`, dispatched by `github-hub` |
 | Checked by | `npm run verify:skills` (structure, budgets, every reference cited); the requirements themselves are checked by the bundle digest below, not by a gate |
 
-## What it is
+### What it is
 
 The framework turns accessibility goals into public, trackable progress for an
 open source project. It has four phases: Foundational, Workflow, Testing and
@@ -26,7 +26,7 @@ It is an improvement framework, not a certification, score or ranking. That
 framing is a rule in every skill here: none of them will say a project is
 accessible, compliant or certified because it adopted the framework.
 
-## How this package helps a project adopt it
+### How this package helps a project adopt it
 
 A user asks any client, in plain language: "adopt the Open Source
 Accessibility Framework in this repo", "do Workflow action 3", "add an
@@ -73,7 +73,7 @@ names it as a hand-off and `github-hub` dispatches it. The main ones:
 - Community: `issue-tracker`, `contributions-hub`, `analytics`,
   `release-manager`.
 
-## How currency is checked
+### How currency is checked
 
 Each phase skill records the framework commit and a bundle digest in its
 metadata. The digest is computed the way the framework's own generator,
@@ -95,7 +95,7 @@ diff them against the Definitions of Done in each `SKILL.md` and the action
 references, update the text, the commit and the digests together, and rerun
 `npm run verify`.
 
-## Deviations
+### Deviations
 
 Each place this package departs from the framework's own material, and why.
 
@@ -111,13 +111,13 @@ Upstream issues found while building this, which a maintainer may want to
 report, are listed in `kb-open-source-accessibility-framework` under "Notes on
 the source at the pinned commit".
 
-## License and attribution
+### License and attribution
 
 The adapted framework and toolkit text is MIT. Each of the five skills carries
 both projects' license notices in `references/LICENSE-OSAF.md`, so a skill
 copied on its own keeps its attribution.
 
-## Sources
+### Sources
 
 - [Framework README](https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework/blob/main/README.md)
 - [Canonical phase documents](https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework/tree/main/framework/phases)

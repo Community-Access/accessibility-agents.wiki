@@ -1,8 +1,8 @@
-# epub-accessibility - ePub Document Accessibility
+## epub-accessibility - ePub Document Accessibility
 
 > ePub accessibility specialist covering EPUB Accessibility 1.1 (WCAG 2.x), navigation documents (TOC/NCX/landmarks), accessibility metadata (schema.org), reading order, image alt text, table structure, and heading hierarchy. Supports EPUB 2 and EPUB 3.
 
-## When to Use It
+### When to Use It
 
 - Auditing ePub files before publishing or distributing
 - Verifying EPUB Accessibility 1.1 / Section 508 conformance of digital books
@@ -10,7 +10,7 @@
 - Auditing navigation documents (TOC, page-list, landmarks)
 - Reviewing accessibility metadata (`schema:accessibilityFeature`, `schema:accessibilitySummary`)
 
-## Rule Layers
+### Rule Layers
 
 <details>
 <summary>Expand - 3 rule categories (16 rules total)</summary>
@@ -23,7 +23,7 @@
 
 </details>
 
-## Key Checks
+### Key Checks
 
 <details>
 <summary>Expand - all 16 EPUB rules</summary>
@@ -61,7 +61,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -75,7 +75,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -94,7 +94,7 @@
 
 **Via document-accessibility-wizard:** For bulk audits of mixed-format collections that include `.epub` files, the wizard discovers and routes each file type to its specialist agent. It will delegate `.epub` files to `epub-accessibility` automatically.
 
-## Step-by-Step: What a Scan Session Looks Like
+### Step-by-Step: What a Scan Session Looks Like
 
 **You say:**
 
@@ -122,9 +122,9 @@
 
 5. **Delivers score, grade, full findings list, and remediation guidance.**
 
-## Understanding Your Results
+### Understanding Your Results
 
-### Score Interpretation
+#### Score Interpretation
 
 The score and grade come from the report renderer (`skills/a11y-core/scripts/merge-findings.mjs`), after document checker levels are mapped to the canonical severities. A score is not a conformance claim.
 
@@ -138,7 +138,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-### What to Fix First
+#### What to Fix First
 
 1. **EPUB-E003** (missing language) - Required for screen readers to select correct voice and dictionary.
 2. **EPUB-E004** (missing nav TOC) - Without a TOC, AT users cannot navigate the publication.
@@ -146,7 +146,7 @@ Each score band, with its grade.
 4. **EPUB-E007** (missing accessibility metadata) - Required by EPUB Accessibility 1.1 for discoverable conformance.
 5. **EPUB-W003** (heading hierarchy) - Skipped heading levels disorient screen reader users navigating by heading.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

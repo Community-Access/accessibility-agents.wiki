@@ -1,15 +1,15 @@
-# accessibility-statement - Accessibility Statement Generator
+## accessibility-statement - Accessibility Statement Generator
 
 > Generates W3C-format or EU-model accessibility statements from completed accessibility audit results. Includes conformance claims, known limitations, feedback mechanisms, and enforcement procedure sections.
 
-## When to Use It
+### When to Use It
 
 - Creating a public accessibility statement for a website or application
 - Generating an EU-compliant accessibility statement (required under EAA/Web Accessibility Directive)
 - Updating an existing statement after a re-audit shows improved conformance
 - Documenting known accessibility limitations with remediation timelines
 
-## Statement Formats
+### Statement Formats
 
 <details>
 <summary>Expand - 2 supported formats</summary>
@@ -21,7 +21,7 @@
 
 </details>
 
-## Statement Sections
+### Statement Sections
 
 <details>
 <summary>Expand - 7 required sections</summary>
@@ -38,7 +38,7 @@
 
 </details>
 
-## Process
+### Process
 
 1. **Read audit results** - ingests web, document, or markdown accessibility audit reports
 2. **Determine conformance** - calculates overall conformance level based on findings
@@ -46,7 +46,7 @@
 4. **Generate statement** - produces structured markdown in the selected format
 5. **Add feedback section** - includes customizable contact information and procedures
 
-## Handoffs
+### Handoffs
 
 Each target, with its when.
 
@@ -56,7 +56,7 @@ Each target, with its when.
 | `compliance-mapping` | Generate a VPAT alongside the accessibility statement |
 | `document-accessibility-wizard` | Run a document audit for document-specific statements |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /accessibility-statement Generate a W3C-format accessibility statement 
@@ -68,10 +68,10 @@ from the audit results in WEB-ACCESSIBILITY-AUDIT.md.
 including the feedback mechanism and enforcement procedure for Germany.
 ```
 
-## Required Tools
+### Required Tools
 
 - `read`, `search`, `edit`, `askQuestions`
 
-## API Scopes
+### API Scopes
 
 No GitHub API access required. Operates on local audit report files.

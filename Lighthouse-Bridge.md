@@ -1,8 +1,8 @@
-# lighthouse-bridge - Lighthouse CI Data Bridge
+## lighthouse-bridge - Lighthouse CI Data Bridge
 
 > Hidden helper agent that bridges Lighthouse CI accessibility audit data into the agent ecosystem. Parses Lighthouse reports, normalizes findings, tracks score regressions, and deduplicates against local scans.
 
-## When to Use It
+### When to Use It
 
 You do not invoke this agent directly. It is called automatically by:
 
@@ -10,7 +10,7 @@ You do not invoke this agent directly. It is called automatically by:
 - **insiders-a11y-tracker** -- when discovering Lighthouse-related issues and score regressions
 - **daily-briefing** -- when collecting CI scanner accessibility updates
 
-## What It Does
+### What It Does
 
 1. **Detects Lighthouse CI configuration** -- Reads `.github/workflows/` for `treosh/lighthouse-ci-action` and checks for `lighthouserc.*` config files
 2. **Parses Lighthouse reports** -- Extracts accessibility score (0-100) and individual audit failures from Lighthouse JSON reports
@@ -19,7 +19,7 @@ You do not invoke this agent directly. It is called automatically by:
 5. **Deduplicates** -- Correlates Lighthouse audit IDs with local axe-core rule IDs to avoid double-counting
 6. **Generates structured output** -- Returns JSON with score, delta, findings, and regression status
 
-## Output Contract
+### Output Contract
 
 The lighthouse-bridge returns structured JSON:
 
@@ -57,7 +57,7 @@ The lighthouse-bridge returns structured JSON:
 }
 ```
 
-## Behavioral Rules
+### Behavioral Rules
 
 1. **Read-only** -- Never creates, edits, or closes issues. Only reads reports and returns data.
 2. **Structured output** -- Always returns JSON matching the output contract.
@@ -66,7 +66,7 @@ The lighthouse-bridge returns structured JSON:
 5. **No user interaction** -- Never prompts the user. Works silently as a subagent.
 6. **Score context** -- Always includes score context (previous score, delta, regression status) when available.
 
-## Platform Availability
+### Platform Availability
 
 Each platform, with its file and tools.
 
@@ -75,7 +75,7 @@ Each platform, with its file and tools.
 | GitHub Copilot | `skills/lighthouse-bridge/SKILL.md` | `github/*`, fetch, readFile, textSearch |
 | Claude Code | `skills/lighthouse-bridge/SKILL.md` | Read, Grep, Glob, WebFetch, GitHub |
 
-## Related
+### Related
 
 - [Lighthouse CI Scanner Integration](../tools/lighthouse-scanner-integration.md) -- full setup and configuration guide
 - [lighthouse-scanner Skill](../knowledge-domains/lighthouse-scanner.md) -- knowledge domain reference

@@ -1,4 +1,4 @@
-# Accessibility Agents Modernization Plan
+## Accessibility Agents Modernization Plan
 
 Version target: 7.0.0
 Written: 2026-09-21
@@ -9,7 +9,7 @@ Companion documents: `docs/MODERNIZATION-CONFORMANCE.md` (standards, gates, meas
 
 ---
 
-## 1. Goal
+### 1. Goal
 
 Ship one standards-based package that every harness reads natively:
 
@@ -22,11 +22,11 @@ No per-harness agent bodies, no per-harness instruction files, no per-harness co
 
 ---
 
-## 2. Where the tokens go today (measured 2026-09-21)
+### 2. Where the tokens go today (measured 2026-09-21)
 
 Figures are from the working tree at commit `161c60c` plus today's uncommitted conformance fixes. Token estimates use chars/4.
 
-### 2.1 Always-on cost per turn
+#### 2.1 Always-on cost per turn
 
 Each harness, with its item and approx tokens.
 
@@ -38,18 +38,18 @@ Each harness, with its item and approx tokens.
 | Copilot | `copilot-instructions.md` + 85 agent descriptions | 11,800 |
 | Gemini | `GEMINI.md` + 101 skill descriptions | 2,300 + catalog |
 
-### 2.2 Per-dispatch cost
+#### 2.2 Per-dispatch cost
 
 - Orchestrators read a specialist body into their own context, then paste it into the subagent prompt. A 19 KB specialist costs about 5k tokens to read and 5k to send before any work starts.
 - Every spawned Claude subagent loads the project `CLAUDE.md` (5.4k tokens). A ten-specialist audit spends about 54k tokens loading the same file.
 - `web-accessibility-wizard.md` is 78 KB (about 20k tokens) and loads whole on every run. `document-accessibility-wizard.md` is 46 KB, `pr-review.md` 54 KB, `daily-briefing.md` 37 KB, `issue-tracker.md` 35 KB.
 - Reports are typed by the model from a 400-line template. A 60-finding report costs about 15k output tokens that a script can render from JSON for free.
 
-### 2.3 Duplication
+#### 2.3 Duplication
 
 The same specialist body exists in five or six hand-maintained copies that have already drifted (six distinct content hashes for aria-specialist across `.claude/specialists`, `claude-code-plugin/agents`, `codex-skills`, `codex-plugin/references/specialists`, `.gemini/.../skills`, `.github/agents`). About 6.6 MB of agent text is in git for about 1.1 MB of unique content. `scripts/check-platform-parity.js` checks that files exist per platform, not that they match.
 
-### 2.4 Defects found during this survey
+#### 2.4 Defects found during this survey
 
 - `.claude/agents/accessibility-lead.md` contains its opening paragraph twice.
 - `.claude/hooks/hooks-consolidated.json` uses Copilot matcher keys and is not a Claude Code hooks file. `.claude/settings.json` is `{}`, so the repo itself has no active Claude Code hooks.
@@ -58,7 +58,7 @@ The same specialist body exists in five or six hand-maintained copies that have 
 
 ---
 
-## 3. Standards adopted and what each client reads
+### 3. Standards adopted and what each client reads
 
 Each standard, with its spec, claude code, codex, copilot (vs code, CLI, cloud) and gemini CLI or antigravity.
 
@@ -81,7 +81,7 @@ Facts that shape the design:
 
 ---
 
-## 4. Principles
+### 4. Principles
 
 1. One package, zero copies. Everything lives once at the repo root in standard locations. Anything a client needs in a different path is created by the installer at install time, never committed.
 2. Skills are the unit of everything. Orchestrators are router skills; specialists are skills with `references/`; helpers are hidden skills. No harness-native subagent definitions.
@@ -93,7 +93,7 @@ Facts that shape the design:
 
 ---
 
-## 5. Target layout
+### 5. Target layout
 
 ```text
 AGENTS.md                       always-on contract, <= 1,200 tokens
@@ -147,7 +147,7 @@ budgets.json
 
 Removed after cutover: `.claude/agents`, `.claude/specialists`, `.claude/hooks`, `.claude/AGENTS.md`, `claude-code-plugin/`, `codex-plugin/`, `codex-skills/`, `.codex/`, `.gemini/`, `gemini-extension.json`, `GEMINI.md`, `.github/agents`, `.github/skills`, `.github/prompts`, `.github/instructions`, `.github/copilot-instructions.md`, `plugin.yaml`, `vscode-extension/`, `.a11y-agent-manifest`.
 
-### 5.1 Skill frontmatter
+#### 5.1 Skill frontmatter
 
 Only spec fields plus the two extension fields that Claude Code and VS Code both honour. Everything else goes in `metadata`, which the spec allows and clients ignore.
 
@@ -166,7 +166,7 @@ metadata:
 
 Router skills omit `disable-model-invocation` and keep descriptions under 160 chars with the trigger first: "Web UI accessibility lead. Use before editing HTML, JSX, TSX, Vue, Svelte, CSS or templates; picks specialists and merges findings."
 
-### 5.2 Dispatch contract
+#### 5.2 Dispatch contract
 
 A router dispatches with the client's generic subagent primitive (Claude Code: Agent tool; Codex: spawn a worker; Copilot: subagent; Gemini: generalist). The prompt is fixed at under 300 tokens:
 
@@ -180,7 +180,7 @@ Return ONLY JSON matching skills/a11y-core/schemas/findings.schema.json.
 
 The specialist reads its own instructions in its own context. The router receives JSON, not prose. The dispatch matrix (`accessibility-lead/references/dispatch-matrix.md`) is the only place the model learns which specialists exist, since their descriptions are out of its catalog.
 
-### 5.3 Findings schema
+#### 5.3 Findings schema
 
 `skills/a11y-core/schemas/findings.schema.json` (JSON Schema 2020-12):
 
@@ -215,7 +215,7 @@ The specialist reads its own instructions in its own context. The router receive
 
 `node skills/a11y-core/scripts/render-report.mjs .a11y-history/<run>/*.json --template web --out WEB-ACCESSIBILITY-AUDIT.md` renders every section required by `references/report-requirements.md` and embeds the merged JSON in a fenced block at the end so delta tracking never re-parses prose. CSV, VPAT and statement generators consume the same JSON. The MCP server exposes the same renderer as `render_accessibility_report` so clients without a shell reach it.
 
-### 5.4 AGENTS.md contents (<= 1,200 tokens)
+#### 5.4 AGENTS.md contents (<= 1,200 tokens)
 
 1. What the pack enforces, in one paragraph.
 2. The rule: before editing UI files, dispatch `accessibility-lead`; before touching Office or PDF, dispatch `document-accessibility-wizard`; markdown, `markdown-a11y-assistant`.
@@ -225,7 +225,7 @@ The specialist reads its own instructions in its own context. The router receive
 
 Everything else in today's `CLAUDE.md` (agent tables, knowledge domains, VS Code feature notes, scan configuration, report requirements) moves to `docs/` or to `a11y-core/references/`.
 
-### 5.5 Hooks
+#### 5.5 Hooks
 
 `hooks/guard.mjs` handles every event by reading the event name from stdin JSON and dispatching to one of four behaviours: detect (inject the delegation reminder once per session, capped at 60 words), gate (deny UI edits until a marker exists, reason capped at 40 words), mark (write the marker when the lead subagent stops), persist (write phase and findings path before compaction, re-inject a 100-word state line after). Four manifests map client event names to the same script:
 
@@ -241,7 +241,7 @@ Copilot has no `Stop` event, so the edit gate is the enforcement point there.
 
 ---
 
-## 6. Token budgets (enforced from Phase 0)
+### 6. Token budgets (enforced from Phase 0)
 
 Each budget, with its now, target and check.
 
@@ -258,9 +258,9 @@ Each budget, with its now, target and check.
 
 ---
 
-## 7. Phases
+### 7. Phases
 
-### Phase 0: Measure - DONE 2026-09-21
+#### Phase 0: Measure - DONE 2026-09-21
 
 Files: create `skills/a11y-core/scripts/measure-context.mjs`, `budgets.json`; modify `.github/workflows/validate-agents.yml`.
 
@@ -277,7 +277,7 @@ router-side dispatch by naming the specialist that costs the most. Baseline in
 `docs/context-baseline-2026-09.json`, ceilings in `budgets.json`, CI step added
 to `.github/workflows/validate-agents.yml`.
 
-### Phase 1: Build the standard package - DONE 2026-09-21
+#### Phase 1: Build the standard package - DONE 2026-09-21
 
 Files: create `skills/` (all 80 agents as skills), `AGENTS.md` (new), `plugin.json`, `mcp.json`, thin `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`; create `scripts/migrate-agents-to-skills.mjs` (one-shot), `scripts/validate-skills.mjs`; modify `CLAUDE.md` to `@AGENTS.md`.
 
@@ -382,7 +382,7 @@ backlog rather than hidden: `accessibility-lead` and `developer-hub` still
 mention the legacy `.claude/specialists/` path in prose, and the routers' phase
 structure is still the mechanical split rather than a semantic one.
 
-### Phase 2: Progressive disclosure and pointer dispatch - DONE 2026-09-21
+#### Phase 2: Progressive disclosure and pointer dispatch - DONE 2026-09-21
 
 Files: modify the six router `SKILL.md` files and the five largest specialist skills; modify `accessibility-lead/references/dispatch-matrix.md`; rewrite `scripts/validate-orchestrator-dispatch.js` as part of `validate-skills.mjs`.
 
@@ -394,7 +394,7 @@ Files: modify the six router `SKILL.md` files and the five largest specialist sk
 
 Verify: no `SKILL.md` over 6 KB; `measure-context --dispatch` reports 300 tokens or less; a wizard run on `example/` shows specialists starting without the router's history.
 
-### Phase 3: Structured findings and scripted reports - DONE 2026-09-21
+#### Phase 3: Structured findings and scripted reports - DONE 2026-09-21
 
 Files: create `skills/a11y-core/schemas/findings.schema.json`, `scripts/render-report.mjs`, `scripts/merge-findings.mjs`, `scripts/test-findings-contract.mjs`, example findings under `skills/<name>/examples/`; modify every specialist `SKILL.md` ending; modify csv, statement and compliance skills to consume JSON; add MCP tool `render_accessibility_report`.
 
@@ -404,7 +404,7 @@ Files: create `skills/a11y-core/schemas/findings.schema.json`, `scripts/render-r
 
 Verify: contract test passes; `render-report.mjs --self-test` passes; a wizard run on `example/` finishes with the wizard's own context under 40k tokens.
 
-### Phase 4: Hooks - DONE 2026-09-21
+#### Phase 4: Hooks - DONE 2026-09-21
 
 Files: create `hooks/guard.mjs` and the four manifests; delete `.claude/hooks/`, `claude-code-plugin/hooks`, `claude-code-plugin/scripts/a11y-*.sh`, `codex-plugin/hooks`, `.gemini/.../hooks`, `.github/hooks/scripts`; create `.claude/settings.json` for repo development that references `hooks/claude.hooks.json`.
 
@@ -415,7 +415,7 @@ Files: create `hooks/guard.mjs` and the four manifests; delete `.claude/hooks/`,
 
 Verify: the test matrix in `docs/hooks-guide.md` executed on Claude Code and Codex with `example/`: edit blocked before lead, allowed after, reminder appears once, compaction resumes with state.
 
-### Phase 5: MCP server - DONE 2026-09-21
+#### Phase 5: MCP server - DONE 2026-09-21
 
 Files: modify `mcp-server/server-core.js`, `mcp-server/tools/*.js`, `mcp-server/package.json`; create root `mcp.json`.
 
@@ -427,7 +427,7 @@ Files: modify `mcp-server/server-core.js`, `mcp-server/tools/*.js`, `mcp-server/
 
 Verify: conformance audit section 4 reads zero gaps; `mcp-server/server-core.test.js` passes; Claude Code, Codex and Copilot auto-approve a scanner call without a prompt.
 
-### Phase 6: Cut over and remove legacy surfaces - DONE 2026-09-21
+#### Phase 6: Cut over and remove legacy surfaces - DONE 2026-09-21
 
 Files: delete every tree listed under "Removed after cutover" in section 5; rewrite `install.sh`, `install.ps1`, `scripts/installer-common.sh`, `scripts/Installer.Common.ps1`; modify `go-cli/` (health, repair, hooks commands) to know only the new layout; update `docs/`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `UNINSTALL.md`.
 
@@ -441,7 +441,7 @@ Verify: `scripts/release-readiness-check.mjs` passes; fresh installs on Windows 
 
 ---
 
-## 8. Decisions needed before Phase 1
+### 8. Decisions needed before Phase 1
 
 1. Router set. Recommendation: six (accessibility-lead, web-accessibility-wizard, document-accessibility-wizard, markdown-a11y-assistant, developer-hub, github-hub). `nexus` becomes an alias line in `AGENTS.md`, not a skill.
 2. Canonical copy when the six drifted copies disagree. Recommendation: `.claude/` copies, with the drift report reviewed by hand for the twelve web-team skills and the three wizards.
@@ -451,7 +451,7 @@ Verify: `scripts/release-readiness-check.mjs` passes; fresh installs on Windows 
 
 ---
 
-## 9. Risks
+### 9. Risks
 
 - Mechanical splitting will misplace some sections. Mitigation: the drift report plus hand review of the fifteen high-traffic skills before cutover.
 - Specialists are invisible to the model on Claude Code and VS Code by design. Mitigation: the validator requires every specialist to be named in a router's dispatch matrix.
@@ -462,7 +462,7 @@ Verify: `scripts/release-readiness-check.mjs` passes; fresh installs on Windows 
 
 ---
 
-## 10. Verification summary
+### 10. Verification summary
 
 Each check, with its command.
 
@@ -479,13 +479,13 @@ Each check, with its command.
 
 ---
 
-## 11. Impact after the work
+### 11. Impact after the work
 
 Written 2026-09-21, after phases 1 through 6 completed. Every number here is
 reproducible with `npm run verify` and `npm run measure`; the evidence is in
 `docs/MODERNIZATION-CONFORMANCE.md`.
 
-### 11.1 What changed structurally
+#### 11.1 What changed structurally
 
 Each before, with its after.
 
@@ -499,7 +499,7 @@ Each before, with its after.
 | Validation | 29 scripts and workflows, several scanning nothing | 11 gates, one workflow, one command |
 | Reports | typed by the model from a 400-line template | rendered from findings JSON by a script |
 
-### 11.2 Token and context impact
+#### 11.2 Token and context impact
 
 The thing this was for. Always-on cost is what the package charges before the
 user has said anything.
@@ -524,7 +524,7 @@ Three other costs fell with it:
 A ten-specialist audit that previously spent around 320,000 tokens on
 coordination before any analysis now spends under 5,000.
 
-### 11.3 Per-client impact
+#### 11.3 Per-client impact
 
 **Claude Code.** Six skills in the picker instead of eighty agents. The other
 102 are reachable by name and cost nothing until one is dispatched. `CLAUDE.md`
@@ -553,7 +553,7 @@ marks and 64 non-slug names it had accumulated unchecked. Both read
 Agent Plugins natively, so the chat participant is replaced by the skills
 themselves appearing in the slash menu with nothing in between.
 
-### 11.4 New capabilities
+#### 11.4 New capabilities
 
 Things the package could not do before.
 
@@ -578,7 +578,7 @@ Things the package could not do before.
 - **Cost is measured and budgeted.** `npm run measure` reports what the package
   costs per client, and continuous integration fails when it regresses.
 
-### 11.5 User experience impact
+#### 11.5 User experience impact
 
 What a person actually notices.
 
@@ -599,7 +599,7 @@ What a person actually notices.
   client, detects which are present, and refuses to overwrite a hooks file or a
   skill the user has edited.
 
-### 11.6 Risks accepted, stated plainly
+#### 11.6 Risks accepted, stated plainly
 
 - **Specialists are invisible to the model by design.** If a router's dispatch
   matrix omits one, nothing can reach it. The validator fails when a specialist
@@ -618,7 +618,7 @@ What a person actually notices.
   removed is in git history, and `build/drift-report.md` lists what differed
   between the six copies.
 
-### 11.7 Open items, closed
+#### 11.7 Open items, closed
 
 Both items listed here when section 11 was written have been resolved.
 

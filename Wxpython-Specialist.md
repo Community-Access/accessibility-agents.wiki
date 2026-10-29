@@ -1,8 +1,8 @@
-# wxpython-specialist - wxPython GUI Expert
+## wxpython-specialist - wxPython GUI Expert
 
 > wxPython GUI expert -- sizer layouts, event handling, AUI framework, custom controls, threading (wx.CallAfter/wx.PostEvent), dialog design, menu/toolbar construction, and desktop accessibility (screen readers, keyboard navigation). Covers cross-platform gotchas for Windows and macOS.
 
-## When to Use It
+### When to Use It
 
 - Building or fixing wxPython GUI layouts with sizers
 - Handling events, custom events, or UI update events
@@ -13,17 +13,17 @@
 - Fixing keyboard event handling that fails with screen readers (NVDA, JAWS)
 - Auditing wxPython code for accessibility issues
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not handle pure Python language issues unrelated to wxPython (routes to python-specialist)
 - Does not implement platform accessibility APIs directly (routes to desktop-a11y-specialist)
 - Does not perform screen reader testing (routes to desktop-a11y-testing-coach)
 
-## Screen Reader Key Event Pitfalls
+### Screen Reader Key Event Pitfalls
 
 The agent includes dedicated guidance on why `EVT_KEY_DOWN` and `EVT_CHAR` silently fail when screen readers like NVDA or JAWS are active on list, tree, and data view controls. It recommends `EVT_CHAR_HOOK` (which fires at the top-level window before the native control handler) and semantic activation events (`EVT_LIST_ITEM_ACTIVATED`, `EVT_TREE_ITEM_ACTIVATED`) as reliable alternatives.
 
-## Accessibility Audit Mode
+### Accessibility Audit Mode
 
 When asked to audit a wxPython project for accessibility, the agent uses 14 structured detection rules (WX-A11Y-001 through WX-A11Y-014) covering:
 
@@ -37,7 +37,7 @@ When asked to audit a wxPython project for accessibility, the agent uses 14 stru
 
 Returns a structured report with file, line number, and concrete code fix for each finding.
 
-## Example Prompts
+### Example Prompts
 
 - "Fix my sizer layout -- controls aren't expanding"
 - "Add keyboard shortcuts to my app"
@@ -47,7 +47,7 @@ Returns a structured report with file, line number, and concrete code fix for ea
 - "Help me with AUI pane management"
 - "My app crashes when I update the GUI from a thread"
 
-## Skills Used
+### Skills Used
 
 Each skill, with its purpose.
 
@@ -55,7 +55,7 @@ Each skill, with its purpose.
 |-------|---------|
 | [python-development](../knowledge-domains/python-development.md) | wxPython sizer/event/threading cheat sheets, accessibility reference |
 
-## Related Agents
+### Related Agents
 
 - [python-specialist](./python-specialist.md) -- bidirectional handoffs for Python language work
 - [desktop-a11y-specialist](./desktop-a11y-specialist.md) -- bidirectional handoffs for platform API accessibility

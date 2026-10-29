@@ -1,8 +1,8 @@
-# report-generation Skill
+## report-generation Skill
 
 > Audit report formatting, severity scoring, scorecard computation, and compliance export for document accessibility audits. Covers the required sections for `DOCUMENT-ACCESSIBILITY-AUDIT.md`, the severity scoring formula (0-100 with A-F grades), confidence-weighted penalty calculations, VPAT/ACR conformance levels and edition support, remediation tracking, and cross-run progress metrics.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -11,7 +11,7 @@ Each agent, with its why.
 | [document-accessibility-wizard](../skills/document-accessibility-wizard.md) | Generates all document audit reports |
 | [cross-document-analyzer](../skills/cross-document-analyzer.md) | Produces cross-document pattern sections and scorecards |
 
-## Required Report Sections
+### Required Report Sections
 
 Every `DOCUMENT-ACCESSIBILITY-AUDIT.md` must include these sections in order:
 
@@ -28,7 +28,7 @@ Every `DOCUMENT-ACCESSIBILITY-AUDIT.md` must include these sections in order:
 | 9 | **Metadata Dashboard** | Document property health (title, language, author) |
 | 10 | **Confidence Summary** | Breakdown of findings by High / Medium / Low confidence |
 
-### Optional Sections
+#### Optional Sections
 
 Include when applicable:
 
@@ -36,7 +36,7 @@ Include when applicable:
 - **Comparison Report** - when re-scanning against a baseline
 - **CI/CD Recommendations** - when no scan config files exist
 
-## Severity Scoring Formula
+### Severity Scoring Formula
 
 The score and grade in a rendered report come from
 `skills/a11y-core/scripts/merge-findings.mjs`, which `render-report.mjs` runs;
@@ -54,7 +54,7 @@ A document checker's levels (error, warning, tip) are mapped onto these
 canonical severities first, through `kb-severity-mapping`; errors and warnings
 are not scored directly. The full formula is in `kb-web-severity-scoring`.
 
-## Score Grades
+### Score Grades
 
 Each score band, with its grade.
 
@@ -66,7 +66,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-## Scorecard Format
+### Scorecard Format
 
 ```markdown
 ## Accessibility Scorecard
@@ -79,9 +79,9 @@ Each score band, with its grade.
 | **Average** | **79** | **C** | **4** | **9** | **6** |
 ```
 
-## VPAT/ACR Compliance Export
+### VPAT/ACR Compliance Export
 
-### Conformance Levels
+#### Conformance Levels
 
 Each level, with when to use.
 
@@ -92,7 +92,7 @@ Each level, with when to use.
 | Does Not Support | All or most documents fail |
 | Not Applicable | Criterion does not apply to scanned document types |
 
-### Supported VPAT Editions
+#### Supported VPAT Editions
 
 Each edition, with its standard.
 
@@ -103,7 +103,7 @@ Each edition, with its standard.
 | VPAT 2.5Rev (EU) | EN 301 549 (the template still points at V3.2.1) |
 | VPAT 2.5Rev (INT) | All three combined |
 
-## Remediation Tracking
+### Remediation Tracking
 
 When re-scanning against a baseline:
 
@@ -114,13 +114,13 @@ When re-scanning against a baseline:
 |  Persistent | Remains from previous report |
 |  Regressed | Previously fixed, has returned |
 
-### Progress Metrics
+#### Progress Metrics
 
 - **Issue reduction:** `(fixed / previous_total) x 100`
 - **Score change:** `current_score - previous_score`
 - **Documents improved:** count with higher scores than previous scan
 
-## Organization Modes
+### Organization Modes
 
 Each mode, with best for.
 
@@ -130,6 +130,6 @@ Each mode, with best for.
 | By issue type | Spotting systemic patterns |
 | By severity | Prioritizing the fix order |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-report-generation/SKILL.md`

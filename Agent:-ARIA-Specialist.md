@@ -1,15 +1,15 @@
-# aria-specialist - ARIA Roles, States, and Properties
+## aria-specialist - ARIA Roles, States, and Properties
 
 > Reviews and writes correct ARIA markup. Enforces the First Rule of ARIA: do not use ARIA if native HTML works. Knows every WAI-ARIA role, state, and property. Implements complex widget patterns (combobox, tabs, treegrid, menu).
 
-## When to Use It
+### When to Use It
 
 - Custom interactive components (dropdowns, tabs, accordions, carousels, comboboxes)
 - Any time you see `role=`, `aria-`, or plan to add them
 - When native HTML is insufficient and ARIA is genuinely needed
 - Reviewing existing ARIA for correctness
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 6 ARIA issues detected</summary>
@@ -23,11 +23,11 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Visual issues (contrast), focus management (that is keyboard-navigator), or form labeling specifics (that is forms-specialist). It focuses purely on ARIA correctness.
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -45,7 +45,7 @@ Visual issues (contrast), focus management (that is keyboard-navigator), or form
 /aria-specialist audit all ARIA usage in this file
 ```
 
-## Step-by-Step: Reviewing ARIA on a Component
+### Step-by-Step: Reviewing ARIA on a Component
 
 **You say:**
 
@@ -95,7 +95,7 @@ Visual issues (contrast), focus management (that is keyboard-navigator), or form
 
 4. **References the authoritative pattern:** [ARIA 1.2 Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
-## The First Rule of ARIA
+### The First Rule of ARIA
 
 The agent enforces this before anything else: **Do not use ARIA if native HTML works.**
 
@@ -110,7 +110,7 @@ The agent enforces this before anything else: **Do not use ARIA if native HTML w
 
 When native HTML is available, ARIA is not only unnecessary - it is often harmful because it does not automatically inherit the keyboard behavior that native elements have. You must implement all interaction patterns manually.
 
-## Common ARIA Mistakes the Agent Catches
+### Common ARIA Mistakes the Agent Catches
 
 - **Redundant roles:** `<button role="button">` - the role is already implicit
 - **Broken references:** `aria-labelledby="header-title"` where `id="header-title"` does not exist in the DOM
@@ -119,7 +119,7 @@ When native HTML is available, ARIA is not only unnecessary - it is often harmfu
 - **Missing required owned elements:** `role="list"` without any `role="listitem"` children
 - **Missing required parent:** `role="option"` without a `role="listbox"` ancestor
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -134,7 +134,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /aria-specialist review the ARIA on this combobox component
@@ -143,7 +143,7 @@ Each connection, with connect to and when.
 /aria-specialist check all ARIA attributes in src/components/
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /aria-specialist review the ARIA in this dropdown component
@@ -153,7 +153,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

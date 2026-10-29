@@ -1,8 +1,8 @@
-# Browser-Assisted Accessibility Verification
+## Browser-Assisted Accessibility Verification
 
 Web accessibility agents can autonomously navigate, test, and verify fixes in VS Code's integrated browser, creating a closed-loop "fix, verify, confirm" workflow.
 
-## Overview
+### Overview
 
 **Traditional workflow:**
 
@@ -20,9 +20,9 @@ Web accessibility agents can autonomously navigate, test, and verify fixes in VS
 5. **Agent verifies fix worked (or detects failure)**
 6. Agent reports: "Fix applied and **verified in browser**"
 
-## Requirements
+### Requirements
 
-### Setting Required
+#### Setting Required
 
 Browser tools must be enabled in VS Code settings. The setting is on by default; check it only if browser tools are missing:
 
@@ -46,13 +46,13 @@ Or add to `.vscode/settings.json`:
 }
 ```
 
-### Prerequisites
+#### Prerequisites
 
 - **Dev server running** - Application must be served locally (localhost:3000, :5173, :8080, etc.)
 - **VS Code 1.110+** - Browser tools are a v1.110+ feature
 - **Network access** - Agent must be able to reach the dev server URL
 
-## Available Browser Tools
+### Available Browser Tools
 
 Each tool, with its purpose and example.
 
@@ -63,9 +63,9 @@ Each tool, with its purpose and example.
 | `click_element(selector)` | Click button/link for testing | `click_element('#menu-toggle')` |
 | `fill_form(data)` | Fill form fields | `fill_form({name: 'Test', email: 'test@example.com'})` |
 
-## When Agents Use Browser Tools
+### When Agents Use Browser Tools
 
-### Web Accessibility Wizard (Phase 12)
+#### Web Accessibility Wizard (Phase 12)
 
 After completing the audit and reporting findings, the wizard offers:
 
@@ -80,7 +80,7 @@ If yes:
 5. Collects visual evidence
 6. Reports: "Fix applied and verified in browser"
 
-### Web Issue Fixer (Auto-Verification)
+#### Web Issue Fixer (Auto-Verification)
 
 After applying each fix:
 
@@ -93,9 +93,9 @@ After applying each fix:
 4. If browser tools unavailable:
    - Reports: "Fix applied, manual verification recommended"
 
-## Verification Workflow Example
+### Verification Workflow Example
 
-### Scenario: Missing Alt Text
+#### Scenario: Missing Alt Text
 
 **Without browser verification:**
 
@@ -115,7 +115,7 @@ web-issue-fixer:
   Evidence: http://localhost:3000/#header-logo
 ```
 
-### Scenario: Focus Management Fix
+#### Scenario: Focus Management Fix
 
 **Without browser verification:**
 
@@ -136,9 +136,9 @@ web-issue-fixer:
   Focus order: Close button, Input, Submit, Cancel, then back to Close button
 ```
 
-## Failure Handling
+### Failure Handling
 
-### Dev Server Not Running
+#### Dev Server Not Running
 
 ```yaml
 web-accessibility-wizard: 
@@ -153,7 +153,7 @@ web-accessibility-wizard:
   - Skip browser verification (I'll still apply fixes)
 ```
 
-### Page Load Error
+#### Page Load Error
 
 ```yaml
 web-issue-fixer:
@@ -169,7 +169,7 @@ web-issue-fixer:
   Verification: Skipped (manual verification recommended)
 ```
 
-### Element Not Found
+#### Element Not Found
 
 ```yaml
 web-issue-fixer:
@@ -182,7 +182,7 @@ web-issue-fixer:
   Manual verification recommended.
 ```
 
-### Browser Tools Disabled
+#### Browser Tools Disabled
 
 ```json
 web-accessibility-wizard (Phase 0):
@@ -199,9 +199,9 @@ web-accessibility-wizard (Phase 0):
   - Skip this audit and guide you through setup first
 ```
 
-## Best Practices
+### Best Practices
 
-### When to Use Browser Verification
+#### When to Use Browser Verification
 
 **Use browser verification for:**
 
@@ -217,7 +217,7 @@ web-accessibility-wizard (Phase 0):
 - Server-side rendered content with no client interactivity
 - API/backend accessibility issues
 
-### Performance Considerations
+#### Performance Considerations
 
 Browser verification adds time to the fix process:
 
@@ -231,7 +231,7 @@ Browser verification adds time to the fix process:
 - Selective verification: Verify only high-priority or visual fixes
 - Skip on re-runs: After initial verification, trust subsequent runs
 
-### Screenshot Evidence
+#### Screenshot Evidence
 
 Screenshots serve as:
 
@@ -248,9 +248,9 @@ Store screenshots in workspace:
 
 Example screenshot path: `.a11y-screenshots/2026-03-01-fix3-submit-button.png`
 
-## Troubleshooting
+### Troubleshooting
 
-### "Browser tools not detected"
+#### "Browser tools not detected"
 
 **Cause:** Setting not enabled or VS Code version < 1.110
 
@@ -265,7 +265,7 @@ Example screenshot path: `.a11y-screenshots/2026-03-01-fix3-submit-button.png`
 
 Then restart VS Code or reload window (Ctrl+Shift+P > "Reload Window")
 
-### "Cannot connect to localhost"
+#### "Cannot connect to localhost"
 
 **Cause:** Dev server not running or wrong port
 
@@ -275,7 +275,7 @@ Then restart VS Code or reload window (Ctrl+Shift+P > "Reload Window")
 2. Check console output for actual port (e.g., "Local: <http://localhost:5173>")
 3. Tell agent the correct port if non-standard
 
-### "Screenshot shows blank page"
+#### "Screenshot shows blank page"
 
 **Cause:** Page loaded before React/Vue hydrated
 
@@ -289,7 +289,7 @@ await page.waitForSelector('body.loaded', { timeout: 5000 })
 await page.screenshot({ selector: targetElement })
 ```
 
-### "Fix applied but verification says FAIL"
+#### "Fix applied but verification says FAIL"
 
 **Possible causes:**
 
@@ -305,7 +305,7 @@ await page.screenshot({ selector: targetElement })
 3. Suggest manual verification
 4. Offer to re-run after user confirms change saved
 
-## Integration with Audit Reports
+### Integration with Audit Reports
 
 Browser verification results are included in audit reports:
 
@@ -330,7 +330,7 @@ Browser verification results are included in audit reports:
 
 ```markdown
 
-## Playwright Integration
+### Playwright Integration
 
 In addition to VS Code's built-in browser tools, the agent ecosystem includes **Playwright-based behavioral testing** via dedicated MCP tools. Playwright provides deeper automated verification than screenshot-based checking:
 
@@ -342,13 +342,13 @@ In addition to VS Code's built-in browser tools, the agent ecosystem includes **
 | `run_playwright_contrast_scan` | Computes actual rendered contrast ratios after CSS cascade |
 | `run_playwright_a11y_tree` | Captures the browser accessibility tree snapshot |
 
-### When Playwright Runs
+#### When Playwright Runs
 
 - **Phase 10** of the web-accessibility-wizard (behavioral testing)
 - **Fix verification** by the playwright-verifier agent after each applied fix
 - **Cross-page analysis** when comparing accessibility tree structure across pages
 
-### Playwright vs Browser Tools
+#### Playwright vs Browser Tools
 
 Each capability, with its VS code browser tools and playwright.
 
@@ -366,7 +366,7 @@ Each capability, with its VS code browser tools and playwright.
 
 Both approaches complement each other. Browser tools provide visual evidence; Playwright provides structured programmatic assertions.
 
-### Install Playwright
+#### Install Playwright
 
 ```bash
 npm install -D playwright @axe-core/playwright
@@ -375,7 +375,7 @@ npx playwright install chromium
 
 See [Playwright Integration](../reference/tools/playwright-integration.md) for full documentation.
 
-## Future Enhancements
+### Future Enhancements
 
 Planned improvements to browser-assisted verification:
 
@@ -386,7 +386,7 @@ Planned improvements to browser-assisted verification:
 - **Animation detection** - Check for motion compliance (prefers-reduced-motion)
 - **Touch target measurement** - Verify 24x24px minimum (WCAG 2.5.8)
 
-## See Also
+### See Also
 
 - [Web Accessibility Wizard](../reference/skills/web-accessibility-wizard.md) - Full audit workflow
 - [Web Issue Fixer](../reference/skills/web-issue-fixer.md) - Fix application with verification

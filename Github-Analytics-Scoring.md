@@ -1,8 +1,8 @@
-# github-analytics-scoring Skill
+## github-analytics-scoring Skill
 
 > Scoring formulas and analytical frameworks for GitHub workflow agents. Covers repository health scoring (0-100, A-F grades), priority scoring for issues/PRs/discussions, confidence levels for analytics findings, delta tracking (Fixed/New/Persistent/Regressed), velocity metrics, contributor metrics, bottleneck detection, and trend classification.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -15,7 +15,7 @@ Each agent, with its why.
 | [repo-admin](../skills/repo-admin.md) | Repo health assessments |
 | [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md) | Change impact scoring |
 
-## Repository Health Score
+### Repository Health Score
 
 ```text
 Health Score = 100 - (sum of weighted penalties)
@@ -42,7 +42,7 @@ Community Health:
 Floor: 0
 ```
 
-## Score Grades
+### Score Grades
 
 Each score, with its grade and meaning.
 
@@ -54,9 +54,9 @@ Each score, with its grade and meaning.
 | 25-49 | D | Poor - impacting velocity |
 | 0-24 | F | Critical - blocking team progress |
 
-## Priority Scoring
+### Priority Scoring
 
-### Issues
+#### Issues
 
 Each signal, with its points.
 
@@ -72,7 +72,7 @@ Each signal, with its points.
 | `wontfix`/`duplicate` label | -1 |
 | No activity >14 days | -2 |
 
-### Pull Requests
+#### Pull Requests
 
 Each signal, with its points.
 
@@ -87,7 +87,7 @@ Each signal, with its points.
 | Draft PR | -1 |
 | No activity >7 days | -2 |
 
-## Confidence Levels
+### Confidence Levels
 
 Each level, with when to use.
 
@@ -97,7 +97,7 @@ Each level, with when to use.
 | **Medium** | Found by one source, likely issue |
 | **Low** | Possible pattern - flag for human review, no score deduction |
 
-## Delta Tracking
+### Delta Tracking
 
 Each status, with its definition.
 
@@ -110,7 +110,7 @@ Each status, with its definition.
 
 **Escalation rule:** If a finding is Persistent for 3+ consecutive reports, escalate with explicit ownership recommendation.
 
-## Velocity Metrics
+### Velocity Metrics
 
 Each metric, with its healthy, warning and critical.
 
@@ -122,7 +122,7 @@ Each metric, with its healthy, warning and critical.
 | Stale PR ratio | <10% | 10-30% | >30% |
 | CI reliability (7-day) | >95% | 80-95% | <80% |
 
-## Bottleneck Categories
+### Bottleneck Categories
 
 Each category, with its signals.
 
@@ -135,7 +135,7 @@ Each category, with its signals.
 | Response lag | >24h average first response to new issues |
 | Security debt | Dependabot alerts unresolved >7 days |
 
-## Trend Classification
+### Trend Classification
 
 Each trend, with its definition.
 
@@ -146,6 +146,6 @@ Each trend, with its definition.
 | Declining | Score down 5+ points vs previous |
 | Recovering | Score up after 2+ consecutive Declining reports |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-github-analytics-scoring/SKILL.md`

@@ -1,8 +1,8 @@
-# forms-specialist - Forms, Labels, Validation, and Errors
+## forms-specialist - Forms, Labels, Validation, and Errors
 
 > Owns every aspect of form accessibility. Labels, error messages, validation, required fields, fieldsets, autocomplete, multi-step wizards, search forms, file uploads, custom controls, and date pickers.
 
-## When to Use It
+### When to Use It
 
 - Any form, input, select, textarea, checkbox, radio button
 - Login/signup forms
@@ -13,7 +13,7 @@
 - Custom form controls
 - Form validation and error handling
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 10 form accessibility issues detected</summary>
@@ -31,11 +31,11 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Visual styling of errors (contrast-master), ARIA on custom form widgets like comboboxes (aria-specialist), or focus management between form steps (keyboard-navigator).
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -53,7 +53,7 @@ Visual styling of errors (contrast-master), ARIA on custom form widgets like com
 /forms-specialist check the password reset form
 ```
 
-## Step-by-Step: What a Form Review Covers
+### Step-by-Step: What a Form Review Covers
 
 **You say:**
 
@@ -131,7 +131,7 @@ Visual styling of errors (contrast-master), ARIA on custom form widgets like com
 - `role="alert"` on error messages - Announces immediately when `hidden` is removed
 - SVG icon is `aria-hidden` - The text does the communicating; the icon is decorative
 
-## The Autocomplete Reference
+### The Autocomplete Reference
 
 WCAG 1.3.5 requires `autocomplete` on all personal data fields. The most common ones:
 
@@ -154,7 +154,7 @@ WCAG 1.3.5 requires `autocomplete` on all personal data fields. The most common 
 | New password | `new-password` |
 | Username | `username` |
 
-## Multi-Step Wizard Checklist
+### Multi-Step Wizard Checklist
 
 For checkout flows, onboarding wizards, and multi-step forms:
 
@@ -166,7 +166,7 @@ For checkout flows, onboarding wizards, and multi-step forms:
 - On "Back," data is preserved
 - Final submission has a summary the user can review
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -182,7 +182,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /forms-specialist review the registration form
@@ -191,7 +191,7 @@ Each connection, with connect to and when.
 /forms-specialist audit all form inputs in this file for autocomplete
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /forms-specialist review this form for label and error handling
@@ -201,7 +201,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

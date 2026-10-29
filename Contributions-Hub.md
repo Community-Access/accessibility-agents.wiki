@@ -1,10 +1,10 @@
-# contributions-hub - Community and Contributions Command Center
+## contributions-hub - Community and Contributions Command Center
 
 > Manage GitHub Discussions, monitor community health, track contributor activity, support first-time contributors, and generate community reports - all from VS Code. Every write action (posting, converting, closing) requires a preview and explicit confirmation.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The contributions-hub agent is your open source community operations center. It does the work that normally falls through the cracks: answering discussions before they go stale, welcoming first-time contributors warmly, spotting when your `good first issue` queue has run dry, and generating a monthly community health score you can actually act on.
 
@@ -27,9 +27,9 @@ The contributions-hub handles everything community-facing:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /contributions-hub show active discussions
@@ -38,7 +38,7 @@ The contributions-hub handles everything community-facing:
 /contributions-hub welcome first-time contributors
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /contributions-hub show discussions
@@ -46,7 +46,7 @@ The contributions-hub handles everything community-facing:
 /contributions-hub contributor insights
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub community
@@ -56,7 +56,7 @@ The contributions-hub handles everything community-facing:
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -78,9 +78,9 @@ The contributions-hub handles everything community-facing:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Monitoring Discussions
+#### Monitoring Discussions
 
 1. **Scope.** Reads `preferences.md` for `community.discussion_categories` and the repos to scan. Defaults to workspace repo.
 
@@ -101,7 +101,7 @@ The contributions-hub handles everything community-facing:
 
 4. **Action prompts:** "Respond to the unanswered Q&A? Summarize the thread? Convert to issue?"
 
-### Creating a Discussion
+#### Creating a Discussion
 
 1. The agent asks guided questions: category, title, body description.
 2. For Announcements, it warns that write access is required.
@@ -119,7 +119,7 @@ The contributions-hub handles everything community-facing:
 
 4. Only posts after explicit confirmation.
 
-### Summarizing a Long Thread
+#### Summarizing a Long Thread
 
 For discussions with 20+ replies, the agent generates:
 
@@ -129,7 +129,7 @@ For discussions with 20+ replies, the agent generates:
 - Open questions that remain unresolved
 - Suggested next step (close, convert to issue, post summary reply)
 
-### Converting a Discussion to an Issue
+#### Converting a Discussion to an Issue
 
 1. Fetches the discussion thread
 2. Drafts an issue title and body preserving the key context
@@ -137,7 +137,7 @@ For discussions with 20+ replies, the agent generates:
 4. Previews the issue before creating
 5. After creating, posts a comment on the original discussion linking to the new issue - so the thread is not a dead end
 
-### Community Health Check
+#### Community Health Check
 
 The agent scans for the presence and recency of health files, label hygiene, and contributor accessibility signals:
 
@@ -148,7 +148,7 @@ The agent scans for the presence and recency of health files, label hygiene, and
 
 The report shows each file (present/missing/outdated), `good first issue` label status, average time to first response, and prioritized recommendations.
 
-### Contributor Insights and First-Time Welcomes
+#### Contributor Insights and First-Time Welcomes
 
 1. Builds a leaderboard: PRs merged, issues filed, reviews given, comment count - per contributor
 2. Identifies first-time contributors (no prior merged PR in the repo)
@@ -172,7 +172,7 @@ The report shows each file (present/missing/outdated), `good first issue` label 
 
 ---
 
-## Community Health Score
+### Community Health Score
 
 <details>
 <summary>Expand community health scoring reference</summary>
@@ -191,12 +191,12 @@ The community health check scores your repo out of 10 across the following categ
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Discussion Management
+#### Discussion Management
 
 ```text
 /contributions-hub show all open discussions
@@ -206,7 +206,7 @@ The community health check scores your repo out of 10 across the following categ
 /contributions-hub create a discussion announcing our v2.0 release
 ```
 
-### Community Health
+#### Community Health
 
 ```text
 /contributions-hub community health report for this repo
@@ -215,7 +215,7 @@ The community health check scores your repo out of 10 across the following categ
 /contributions-hub check my label hygiene across all repos
 ```
 
-### Contributor Insights and Welcome
+#### Contributor Insights and Welcome
 
 ```text
 /contributions-hub who are my top contributors this month?
@@ -224,7 +224,7 @@ The community health check scores your repo out of 10 across the following categ
 /contributions-hub who has been inactive for more than 60 days?
 ```
 
-### Stale Cleanup
+#### Stale Cleanup
 
 ```text
 /contributions-hub find stale discussions
@@ -236,7 +236,7 @@ The community health check scores your repo out of 10 across the following categ
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -252,7 +252,7 @@ The community health check scores your repo out of 10 across the following categ
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -267,7 +267,7 @@ The community health check scores your repo out of 10 across the following categ
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -283,7 +283,7 @@ The community health check scores your repo out of 10 across the following categ
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

@@ -1,8 +1,8 @@
-# accessibility-rules Skill
+## accessibility-rules Skill
 
 > Cross-format document accessibility rule reference with WCAG 2.2 mapping. Covers rule IDs for Word (DOCX-\*), Excel (XLSX-\*), PowerPoint (PPTX-\*), and PDF (PDFUA.\*, PDFBP.\*, PDFQ.\*) documents, and maps each finding to relevant WCAG success criteria for compliance reporting.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -15,7 +15,7 @@ Each agent, with its why.
 | [pdf-accessibility](../skills/pdf-accessibility.md) | PDFUA.\*, PDFBP.\*, PDFQ.\* lookup |
 | [cross-document-analyzer](../skills/cross-document-analyzer.md) | Pattern aggregation across all rule namespaces |
 
-## Rule Namespaces
+### Rule Namespaces
 
 Each prefix, with its format, sub-agent and count.
 
@@ -37,13 +37,13 @@ Each prefix, with its format, sub-agent and count.
 | EPUB-W\* | ePub warnings | epub-accessibility | 6 rules |
 | EPUB-T\* | ePub tips | epub-accessibility | 3 rules |
 
-## WCAG 2.2 Criterion Mapping
+### WCAG 2.2 Criterion Mapping
 
 Complete tracking of all WCAG 2.2 Level A and AA success criteria. Criteria with document-specific rules list the rule IDs. Criteria requiring human judgment show "Manual review". Criteria that apply only to web/app contexts show a dash. See the **wcag-guide** agent for full explanations of each criterion.
 
 > **Note:** 4.1.1 Parsing is obsolete and removed in WCAG 2.2, so it is not listed. For WCAG 2.0 and 2.1, W3C notes say it is treated as always satisfied for HTML and XML content.
 
-### Level A
+#### Level A
 
 Each WCAG, with its criterion and related rules.
 
@@ -81,7 +81,7 @@ Each WCAG, with its criterion and related rules.
 | 3.3.7 | Redundant Entry | --- (web/app-specific) |
 | 4.1.2 | Name, Role, Value | PDFUA.FORMS, PDFUA.TAGS |
 
-### Level AA
+#### Level AA
 
 Each WCAG, with its criterion and related rules.
 
@@ -112,7 +112,7 @@ Each WCAG, with its criterion and related rules.
 | 3.3.8 | Accessible Authentication (Minimum) | --- (web/app-specific) |
 | 4.1.3 | Status Messages | --- (web/app-specific) |
 
-## Severity Definitions
+### Severity Definitions
 
 Each severity, with its impact on AT users.
 
@@ -122,7 +122,7 @@ Each severity, with its impact on AT users.
 | **Warning** | Content is accessible but the experience is poor or confusing |
 | **Tip** | Content works but could be improved for better AT experience |
 
-## Compliance Standards
+### Compliance Standards
 
 Each standard, with its scope and key rules.
 
@@ -134,6 +134,6 @@ Each standard, with its scope and key rules.
 | EN 301 549 | European Union | Mapped to WCAG 2.1 Level AA |
 | PDF/UA (ISO 14289) | PDF-specific | All PDFUA.\* rules |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-accessibility-rules/SKILL.md`

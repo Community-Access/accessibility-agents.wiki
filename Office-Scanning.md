@@ -1,8 +1,8 @@
-# Office Document Scanning
+## Office Document Scanning
 
 The `scan_office_document` MCP tool scans DOCX, XLSX, and PPTX files by parsing their ZIP/XML structure. No external dependencies required.
 
-## Rules by Format
+### Rules by Format
 
 Each format, with its rules and key checks.
 
@@ -12,7 +12,7 @@ Each format, with its rules and key checks.
 | **XLSX** | 14 rules (XLSX-E*, XLSX-W*, XLSX-T*) | Sheet names, merged cells, header rows, chart alt text, defined names, hidden sheets, input messages |
 | **PPTX** | 16 rules (PPTX-E*, PPTX-W*, PPTX-T*) | Slide titles, reading order, alt text, table headers, audio/video, language, font sizes, speaker notes |
 
-## Usage
+### Usage
 
 ```text
 # Claude Code
@@ -26,12 +26,12 @@ Each format, with its rules and key checks.
 /powerpoint-accessibility review the training presentation
 ```
 
-## Output Formats
+### Output Formats
 
 - **SARIF** (default) - Machine-readable, compatible with GitHub Code Scanning
 - **Markdown** - Human-readable report with severity, rule explanations, and remediation guidance
 
-## CI/CD Script
+### CI/CD Script
 
 The CI scanner at `.github/scripts/office-a11y-scan.mjs`:
 

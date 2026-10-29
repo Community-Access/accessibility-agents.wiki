@@ -1,10 +1,10 @@
-# nexus - Auto-Routing GitHub Orchestrator
+## nexus - Auto-Routing GitHub Orchestrator
 
 > Auto-routing GitHub orchestrator - describe what you need and Nexus silently routes to the right specialist agent. Unlike GitHub Hub (which presents a menu), Nexus infers your intent from plain English and hands off immediately. Best for experienced users who know what they want.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 Nexus serves the same purpose as GitHub Hub - routing you to the right GitHub specialist - but with a different interaction style. Where GitHub Hub presents menus and guides you step-by-step, Nexus infers your intent from natural language and hands off immediately without asking clarifying questions unless strictly necessary.
 
@@ -23,9 +23,9 @@ Use **GitHub Hub** instead when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 @nexus what should I work on?
@@ -34,7 +34,7 @@ Use **GitHub Hub** instead when:
 @nexus help me manage team access
 ```
 
-### Claude Code
+#### Claude Code
 
 ```text
 /nexus show me my open PRs
@@ -42,7 +42,7 @@ Use **GitHub Hub** instead when:
 
 ---
 
-## How It Works
+### How It Works
 
 1. Nexus receives your plain English request
 2. It silently analyzes intent - no confirmation menu
@@ -51,7 +51,7 @@ Use **GitHub Hub** instead when:
 
 ---
 
-## Available Specialists
+### Available Specialists
 
 Nexus can route to any GitHub Workflow team agent:
 
@@ -74,7 +74,7 @@ Nexus can route to any GitHub Workflow team agent:
 | [notifications-manager](./notifications-manager.md) | Notification inbox |
 | [wiki-manager](./wiki-manager.md) | Wiki pages |
 
-## Nexus vs GitHub Hub
+### Nexus vs GitHub Hub
 
 Each feature, with its nexus and GitHub hub.
 
@@ -85,7 +85,7 @@ Each feature, with its nexus and GitHub hub.
 | Best for | Experienced users | New users |
 | Speed | Fastest | Thorough |
 
-## Related
+### Related
 
 - [github-hub](./github-hub.md) - The guided, menu-driven GitHub orchestrator
 - [daily-briefing](./daily-briefing.md) - Morning overview of issues, PRs, CI status

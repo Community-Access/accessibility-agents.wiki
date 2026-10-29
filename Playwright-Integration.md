@@ -1,8 +1,8 @@
-# Playwright Integration
+## Playwright Integration
 
 Playwright provides the third assessment layer in the accessibility agent ecosystem - behavioral testing of rendered, interactive web pages.
 
-## Architecture
+### Architecture
 
 ```text
 Layer 1: Static Analysis     - 13 specialist agents review source code
@@ -10,9 +10,9 @@ Layer 2: Runtime Rule Scan   - run_axe_scan (axe-core CLI against live URL)
 Layer 3: Behavioral Testing  - Playwright MCP tools (browser interaction)
 ```
 
-## MCP Tools
+### MCP Tools
 
-### run_playwright_keyboard_scan
+#### run_playwright_keyboard_scan
 
 Presses Tab repeatedly, recording which element receives focus after each press. Detects keyboard traps (same element receives focus on consecutive tabs) and unreachable interactive elements.
 
@@ -24,7 +24,7 @@ Presses Tab repeatedly, recording which element receives focus after each press.
 
 **WCAG:** 2.1.1, 2.1.2, 2.4.3
 
-### run_playwright_state_scan
+#### run_playwright_state_scan
 
 Clicks interactive triggers (buttons, disclosure widgets, menu toggles), waits for DOM changes, runs axe-core against revealed content. Catches violations that only exist in expanded/active states.
 
@@ -36,7 +36,7 @@ Clicks interactive triggers (buttons, disclosure widgets, menu toggles), waits f
 
 **Requires:** `@axe-core/playwright`
 
-### run_playwright_viewport_scan
+#### run_playwright_viewport_scan
 
 Runs axe-core at multiple viewport widths. Measures rendered touch target sizes. Detects horizontal scroll overflow.
 
@@ -49,7 +49,7 @@ Runs axe-core at multiple viewport widths. Measures rendered touch target sizes.
 **Requires:** `@axe-core/playwright`  
 **WCAG:** 1.4.10, 2.5.5, 2.5.8
 
-### run_playwright_contrast_scan
+#### run_playwright_contrast_scan
 
 Extracts computed foreground and background colors for text elements after full CSS cascade resolution. Computes actual contrast ratios using WCAG relative luminance formula.
 
@@ -60,7 +60,7 @@ Extracts computed foreground and background colors for text elements after full 
 
 **WCAG:** 1.4.3, 1.4.6
 
-### run_playwright_a11y_tree
+#### run_playwright_a11y_tree
 
 Captures the full accessibility tree as seen by the browser's accessibility API via `page.accessibility.snapshot()`.
 
@@ -71,7 +71,7 @@ Captures the full accessibility tree as seen by the browser's accessibility API 
 
 **WCAG:** Structural foundation for all SC
 
-## Installation
+### Installation
 
 ```bash
 npm install -D playwright @axe-core/playwright
@@ -80,7 +80,7 @@ npx playwright install chromium
 
 Both packages are optional peer dependencies. All existing workflows continue to function without them.
 
-## Graceful Degradation
+### Graceful Degradation
 
 Each playwright, with its @axe-core or playwright and available.
 
@@ -90,14 +90,14 @@ Each playwright, with its @axe-core or playwright and available.
 | Installed | Not installed | keyboard, contrast, tree (3 tools) |
 | Not installed | - | None - existing static + axe-core workflow unchanged |
 
-## Agent Integration
+### Agent Integration
 
 - **playwright-scanner** - Orchestrates all 5 tools for comprehensive behavioral testing
 - **playwright-verifier** - Runs targeted checks after fixes for PASS/FAIL/REGRESSION verdicts
 - **web-accessibility-wizard** - Dispatches playwright-scanner in Phase 10
 - **web-issue-fixer** - Dispatches playwright-verifier after each fix
 
-## CI Workflow: High-Impact Mode
+### CI Workflow: High-Impact Mode
 
 A dedicated workflow now supports high-impact behavioral checks:
 
@@ -118,7 +118,7 @@ issues. Run it by hand (workflow_dispatch) with a URL to gate a real page.
 
 For full usage details, see [Playwright High-Impact Checks](../../guides/playwright-high-impact-checks.md).
 
-## Security
+### Security
 
 - URLs validated to http/https protocols only (no file://, javascript:, data:)
 - CSS selectors validated against shell metacharacters

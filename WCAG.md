@@ -1,4 +1,4 @@
-# WCAG 2.2
+## WCAG 2.2
 
 The standard every finding is measured against, and the one this package
 exists to enforce.
@@ -12,7 +12,7 @@ exists to enforce.
 | Governs here | the `wcag` field of every finding, and the checklists in every specialist |
 | Checked by | `skills/a11y-core/scripts/test-findings-contract.mjs` against `skills/a11y-core/schemas/wcag22-criteria.json` |
 
-## How a criterion is cited
+### How a criterion is cited
 
 A finding's `wcag` field is the criterion number and level, `1.3.1 A`, or
 `n/a` for a defect outside WCAG. The contract test rejects three things:
@@ -27,7 +27,7 @@ The criterion list is a committed file, `wcag22-criteria.json`, with every
 success criterion's number, name and level, and the obsoleted one recorded
 separately. It is the one place the numbers live.
 
-## The eight standards that are not traded away
+### The eight standards that are not traded away
 
 `AGENTS.md` names eight rules every web skill holds without being told. Each
 maps to a criterion.
@@ -43,7 +43,7 @@ maps to a criterion.
 | Dialogs trap focus and return it on close | 2.1.2, 2.4.3 |
 | Dynamic updates are announced | 4.1.3 Status Messages |
 
-## Severity, and why it is not the same as level
+### Severity, and why it is not the same as level
 
 WCAG levels say what conformance requires. Severity says what a person
 experiences. A finding carries both: the criterion and its level in `wcag`,
@@ -51,7 +51,7 @@ and one of `critical`, `serious`, `moderate`, `minor` in `severity`, with
 weights of 10, 5, 2 and 1 in the score. One critical finding outweighs eight
 minor ones on purpose, because one critical finding locks a person out.
 
-## What automated checks cannot do
+### What automated checks cannot do
 
 Every report says so in its next-steps section: automated checks find a
 minority of accessibility barriers. A passing score is a floor.
@@ -64,7 +64,7 @@ list includes `wcag22aa`. The full AA tag set is
 `testing-coach` and `desktop-a11y-testing-coach` skills exist to plan the
 manual screen reader and keyboard passes that the score cannot replace.
 
-## Beyond 2.2
+### Beyond 2.2
 
 `wcag3-preview` explains the draft W3C Accessibility Guidelines 3.0, whose
 latest Working Draft is dated 10 September 2026. W3C does not expect it to be
@@ -77,7 +77,7 @@ The `check_apca_contrast` tool computes APCA, a contrast algorithm that has
 been proposed for WCAG 3 but is not part of the current draft or of any W3C
 standard. Nothing in this package treats 3.0 or APCA as normative.
 
-## Sources
+### Sources
 
 - WCAG 2.2: <https://www.w3.org/TR/WCAG22/>
 - Understanding documents: <https://www.w3.org/WAI/WCAG22/Understanding/>

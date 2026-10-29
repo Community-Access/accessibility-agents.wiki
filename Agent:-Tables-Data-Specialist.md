@@ -1,8 +1,8 @@
-# tables-data-specialist - Data Tables, Grids, and Sortable Columns
+## tables-data-specialist - Data Tables, Grids, and Sortable Columns
 
 > Ensures data tables are properly structured for screen reader navigation. Covers table markup, header scope, captions, complex multi-level headers, sortable columns, interactive data grids, responsive table patterns, select-all checkboxes, pagination, and empty states.
 
-## When to Use It
+### When to Use It
 
 - Any data table or grid
 - Sortable/filterable tables
@@ -12,7 +12,7 @@
 - Tables with interactive elements (checkboxes, edit buttons, dropdowns)
 - Responsive tables on mobile
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 11 table and grid issues detected</summary>
@@ -31,16 +31,16 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Content within table cells (form inputs are forms-specialist, links are aria-specialist), visual contrast of table borders (contrast-master), or focus management between pages (keyboard-navigator).
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /tables-data-specialist review the pricing comparison table
@@ -49,7 +49,7 @@ Content within table cells (form inputs are forms-specialist, links are aria-spe
 /tables-data-specialist audit all tables in the dashboard
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /tables-data-specialist review the data table in this component
@@ -59,7 +59,7 @@ Content within table cells (form inputs are forms-specialist, links are aria-spe
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

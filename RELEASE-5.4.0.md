@@ -1,12 +1,12 @@
-# Accessibility Agents 5.4: Playwright Runtime Checks and CI Guard Rails
+## Accessibility Agents 5.4: Playwright Runtime Checks and CI Guard Rails
 
-## Overview
+### Overview
 
 Version 5.4 shifts the reliability model from static analysis toward live runtime verification and tightens the CI safety net across the entire release lifecycle. Three independent guard rails now validate your workflows, config schemas, and documentation version pins on every push, and a new Playwright-powered runner catches high-severity accessibility failures at runtime before they reach users.
 
-## Highlights
+### Highlights
 
-### Playwright High-Impact Checks
+#### Playwright High-Impact Checks
 
 A new `playwright-high-impact-check.mjs` runner in `mcp-server/scripts/` scans live pages at four viewport widths (320, 768, 1024, and 1440 px), applying full wcag2a/wcag2aa/wcag21aa/wcag22aa rule sets. Beyond axe-core, it adds:
 
@@ -17,7 +17,7 @@ A new `playwright-high-impact-check.mjs` runner in `mcp-server/scripts/` scans l
 
 Triggered via `.github/workflows/playwright-high-impact-check.yml` on pushes to `main` and any `feature/` branch, with manual dispatch for on-demand scans.
 
-### CI Integrity Guard Rails
+#### CI Integrity Guard Rails
 
 Three validator scripts now run in CI on every push and PR via `.github/workflows/ci-integrity-guards.yml`:
 
@@ -29,22 +29,22 @@ Three validator scripts now run in CI on every push and PR via `.github/workflow
 
 All three are also bundled into `scripts/release-readiness-check.mjs` for a single-command pre-release sweep.
 
-### Office/PDF/EPUB JSON Schemas
+#### Office/PDF/EPUB JSON Schemas
 
 Canonical JSON schemas are now checked into `.github/schemas/` for all three scan config families. VS Code `settings.json` maps each schema to the corresponding config file type, providing red-squiggle validation and autocomplete in-editor without any extension install.
 
-### Branch Hygiene Reporting
+#### Branch Hygiene Reporting
 
 `.github/workflows/branch-hygiene-report.yml` runs weekly and on manual dispatch to surface stale long-lived release branches, giving maintainers an at-a-glance view of what can be pruned.
 
-### New Documentation
+#### New Documentation
 
 - `docs/guides/playwright-high-impact-checks.md` - setup, configuration, and interpreting results.
 - `docs/guides/ci-integrity-guards.md` - guard rail architecture, local commands, and failure remediation.
 - `docs/guides/release-communications-checklist.md` - updated with CI integrity and branch hygiene verification steps.
 - `docs/tools/playwright-integration.md` - full Playwright + axe-core integration reference.
 
-## Full Changelog
+### Full Changelog
 
 - CI integrity guard workflow (`ci-integrity-guards.yml`) with three independent validators.
 - `scripts/validate-workflow-invariants.mjs` asserts CI job ordering and required steps.

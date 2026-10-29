@@ -1,8 +1,8 @@
-# testing-coach - How to Test Accessibility
+## testing-coach - How to Test Accessibility
 
 > Teaches you how to test what the other agents built. Provides screen reader commands (NVDA, VoiceOver, JAWS, Narrator, TalkBack), keyboard testing workflows, automated testing setup (axe-core, Playwright, Pa11y, Lighthouse), browser DevTools accessibility features, and test plan templates.
 
-## When to Use It
+### When to Use It
 
 - You have built a component and need to verify it actually works in a screen reader
 - Setting up automated accessibility tests in CI
@@ -11,13 +11,13 @@
 - Choosing the right testing tool combination
 - Understanding what automated testing catches vs what requires manual testing
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not write product code - it teaches testing practices
 - Does not replace manual testing (automated tools catch ~30% of issues)
 - Does not guarantee compliance (testing reveals issues, not their absence)
 
-## What It Covers
+### What It Covers
 
 <details>
 <summary>Expand - full testing coverage list</summary>
@@ -37,12 +37,12 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /testing-coach how do I test this modal with NVDA?
@@ -52,7 +52,7 @@
 /testing-coach what is the minimum screen reader testing I should do?
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /testing-coach how should I test this component with VoiceOver?
@@ -63,7 +63,7 @@
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

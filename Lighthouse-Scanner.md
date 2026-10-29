@@ -1,8 +1,8 @@
-# lighthouse-scanner Skill
+## lighthouse-scanner Skill
 
 > Integration patterns for Lighthouse CI accessibility auditing (`treosh/lighthouse-ci-action`). Teaches agents how to detect Lighthouse CI configuration, parse accessibility reports, map Lighthouse weight-based severity to the standard model, correlate with local axe-core scans, track score regressions, and produce structured JSON output.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -14,9 +14,9 @@ Each agent, with its why.
 | [daily-briefing](../skills/daily-briefing.md) | Surfaces Lighthouse score regressions in daily CI Scanner report section |
 | [issue-tracker](../skills/issue-tracker.md) | Recognizes Lighthouse CI issues in Scanner Triage mode |
 
-## What the Skill Covers
+### What the Skill Covers
 
-### Lighthouse CI Detection
+#### Lighthouse CI Detection
 
 How to check if a repository uses Lighthouse CI:
 
@@ -24,7 +24,7 @@ How to check if a repository uses Lighthouse CI:
 - Check for config files: `lighthouserc.js`, `lighthouserc.json`, `.lighthouserc.js`, `.lighthouserc.json`, `.lighthouserc.yml`
 - Parse config for URLs, numberOfRuns, score thresholds, and upload targets
 
-### Accessibility Score Interpretation
+#### Accessibility Score Interpretation
 
 Lighthouse produces a 0-100 accessibility score per URL and rates it in three
 bands. These are Lighthouse's own ratings, not this package's report grade,
@@ -37,7 +37,7 @@ C 70, D 60, F below).
 | 50-89 | average |
 | 0-49 | fail |
 
-### Severity Mapping
+#### Severity Mapping
 
 Maps Lighthouse audit weights to the standard agent severity model:
 
@@ -48,14 +48,14 @@ Maps Lighthouse audit weights to the standard agent severity model:
 | 3 | Moderate | 2 |
 | 1 | Minor | 1 |
 
-### axe-core Rule Correlation
+#### axe-core Rule Correlation
 
 Lighthouse accessibility audits are powered by a subset of axe-core. The skill maps Lighthouse audit IDs directly to axe-core rule IDs for deduplication with local scans. Key mappings include:
 
 - `image-alt`, `color-contrast`, `label`, `button-name`, `link-name`
 - `html-has-lang`, `document-title`, `meta-viewport`, `heading-order`, `tabindex`
 
-### Score Regression Detection
+#### Score Regression Detection
 
 Tracks accessibility scores across CI runs and classifies changes:
 
@@ -64,7 +64,7 @@ Tracks accessibility scores across CI runs and classifies changes:
 - Score drops of 1-4 points: Moderate regression
 - Score improvements are also tracked for positive trend reporting
 
-### Confidence Boosting
+#### Confidence Boosting
 
 Findings confirmed by multiple sources get confidence upgrades:
 
@@ -73,6 +73,6 @@ Findings confirmed by multiple sources get confidence upgrades:
 - Lighthouse + axe-core + agent review = high confidence (there is no higher level)
 - Lighthouse only = medium confidence
 
-## Full Skill Reference
+### Full Skill Reference
 
 See the complete skill file: [`skills/kb-lighthouse-scanner/SKILL.md`](../../../skills/kb-lighthouse-scanner/SKILL.md)

@@ -1,8 +1,8 @@
-# Configuration
+## Configuration
 
 Everything a user or contributor can set, where it lives, and what reads it.
 
-## Scan configuration
+### Scan configuration
 
 Drop one of these in a workspace root and every skill that scans that kind of
 content honours it instead of its defaults. Profiles for strict, moderate and
@@ -23,7 +23,7 @@ so an editor validates a copied config as you type; the web config has no
 schema yet. The routers say so in their Phase 0: if a config file exists,
 defaults are not used.
 
-## Package budgets
+### Package budgets
 
 `budgets.json` holds the context ceilings that CI enforces, per client, plus
 the package limits: largest dispatchable body, Codex catalog cap, dispatch cost.
@@ -31,7 +31,7 @@ Measured by `skills/a11y-core/scripts/measure-context.mjs`; lower a ceiling when
 you make something cheaper, never raise one without saying why in the file's
 comment.
 
-## Workspace preferences
+### Workspace preferences
 
 The GitHub workflow skills (daily briefing, issue tracker, PR review,
 analytics, team and repository administration, and the others under
@@ -46,7 +46,7 @@ Older versions read `.github/agents/preferences.md`. Move the file: VS Code
 treats every `.md` file in `.github/agents/` as a custom agent, so a
 preferences file there shows up in the agent picker.
 
-## Client settings
+### Client settings
 
 **Claude Code.** Install as a plugin: it loads the skills, the hooks (from
 `hooks/hooks.json`) and the MCP server, which ships as a bundle
@@ -96,7 +96,7 @@ that file exists, beside it as `~/.gemini/config/hooks.a11y.json` for you to
 merge its `a11y-*` entries. The gate opens when Antigravity reads the lead's
 `SKILL.md` with `view_file`; it is tested against the payloads Antigravity documents, not yet in a live Antigravity session.
 
-## Environment variables
+### Environment variables
 
 Five variables, all optional, and what reads each.
 
@@ -108,7 +108,7 @@ Five variables, all optional, and what reads each.
 | `A11Y_MCP_STATELESS` | `mcp-server/server.js` | Set to `1` for stateless mode (no sessions, POST only); default is stateful |
 | `GLOW_API_BASE_URL` | `mcp-server/tools/glow-tools.js` | Base URL the GLOW tools call; default `https://letitglow.app/mcp` |
 
-## Repository settings for contributors
+### Repository settings for contributors
 
 `.claude/settings.json` points the enforcement hooks at this checkout, so the
 gate runs on its own source. `.gitignore` excludes `.agents/`, which

@@ -1,4 +1,4 @@
-# Standards
+## Standards
 
 One page per standard this package conforms to. Each page states the version
 relied on, the clauses that matter to this package, how conformance is checked
@@ -22,7 +22,7 @@ Two policy pages sit beside the standards: the [citation policy](citation-policy
 every skill follows when it names a criterion, and the
 [research sources](research-sources.md) the skills were built from.
 
-## How a standard earns a page here
+### How a standard earns a page here
 
 It has to govern something in the repository, and something in the repository
 has to check it. A standard we merely admire does not get a page.

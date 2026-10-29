@@ -1,6 +1,6 @@
-# Accessibility Agents 5.0: Making AI Work for Everyone
+## Accessibility Agents 5.0: Making AI Work for Everyone
 
-## The Magic Moment
+### The Magic Moment
 
 Imagine if every time you built something with AI—a website, a document, an app—your AI assistant automatically made sure no one was left behind. Not because you had to remember to ask. Not because you had to know all the rules. But because **accessibility is how the AI thinks by default.**
 
@@ -8,9 +8,9 @@ That's Accessibility Agents 5.0.
 
 ---
 
-## What Changed
+### What Changed
 
-### Before (The Old Way)
+#### Before (The Old Way)
 
 - You write code
 - AI suggests features
@@ -18,7 +18,7 @@ That's Accessibility Agents 5.0.
 - You scramble to fix it
 - Tension. Costs. Regret.
 
-### Now (The Magic Way)
+#### Now (The Magic Way)
 
 - You write code
 - AI automatically checks: Is this keyboard-accessible? Is the contrast good? Did you forget alt text?
@@ -28,9 +28,9 @@ That's Accessibility Agents 5.0.
 
 ---
 
-## What You Get: 80 Accessibility Experts in Your Editor
+### What You Get: 80 Accessibility Experts in Your Editor
 
-### Web Accessibility (13 Specialists)
+#### Web Accessibility (13 Specialists)
 
 Your AI now understands **ARIA patterns, keyboard navigation, color contrast, form validation, modals, dynamic content, tables, links, and more.** Each specialist owns one domain completely. They can't forget accessibility—it's who they are.
 
@@ -40,7 +40,7 @@ Your AI now understands **ARIA patterns, keyboard navigation, color contrast, fo
 - Fixing a modal? The Modal Specialist ensures focus is managed correctly and escape works.
 - Choosing colors? The Contrast Master ensures readability for everyone, including people with color blindness.
 
-### Document Accessibility (7 Specialists)
+#### Document Accessibility (7 Specialists)
 
 Stop worrying about Word docs, Excel spreadsheets, and PDFs that don't work. Your AI scans them, finds issues, and **suggests exactly how to fix them.**
 
@@ -50,11 +50,11 @@ Stop worrying about Word docs, Excel spreadsheets, and PDFs that don't work. You
 - Excel sheet with confusing headers? The Excel Specialist suggests proper structure.
 - PowerPoint with reading order issues? Fixed automatically or guided through repair.
 
-### Markdown & Documentation (1 Specialist)
+#### Markdown & Documentation (1 Specialist)
 
 Even your README files, guides, and tutorials are now accessible by default.
 
-### Specialized Domains (5 More)
+#### Specialized Domains (5 More)
 
 - **Design Systems:** Validate color tokens before they ship to thousands of pages
 - **Mobile Apps:** React Native, iOS, Android—all covered
@@ -64,7 +64,7 @@ Even your README files, guides, and tutorials are now accessible by default.
 
 ---
 
-## How It Feels
+### How It Feels
 
 You're building a website. You start writing a form. Before you finish the first input, your AI suggests:
 
@@ -82,23 +82,23 @@ You're not stressed. You're not hunting documentation. **You just ship something
 
 ---
 
-## The Real Impact
+### The Real Impact
 
-### For Developers
+#### For Developers
 
 - Ship faster—catch issues before PR review
 - Less technical debt—accessibility isn't bolted on at the end
 - Learn as you go—each suggestion teaches you something
 - Sleep better—you're not worried about accessibility lawsuits
 
-### For Organizations
+#### For Organizations
 
 - Reach more users—accessible products work for everyone
 - Reduce legal risk—proactive compliance beats reactive lawsuits
 - Save money—fixing accessibility early costs far less than retrofitting
 - Build trust—show users you care about inclusion
 
-### For People Using Your Products
+#### For People Using Your Products
 
 - Your product works with screen readers, keyboard only, zoom, high contrast
 - Your documents are actually readable
@@ -107,11 +107,11 @@ You're not stressed. You're not hunting documentation. **You just ship something
 
 ---
 
-## The Technology Behind the Magic
+### The Technology Behind the Magic
 
-### 80 AI Agents
+#### 80 AI Agents
 
-### Multi-Platform
+#### Multi-Platform
 
 - **GitHub Copilot** (VS Code)—inline suggestions as you code
 - **Claude Code**—powerful standalone accessibility audits
@@ -120,7 +120,7 @@ You're not stressed. You're not hunting documentation. **You just ship something
 - **GitHub Actions**—automated CI/CD checks
 - **MCP Server**—programmatic access for any AI platform
 
-### Powered by Standards, Not Opinions
+#### Powered by Standards, Not Opinions
 
 - WCAG 2.2 (Web Content Accessibility Guidelines)
 - PDF/UA (PDF Universal Accessibility)
@@ -131,37 +131,37 @@ Every suggestion traces back to an official standard. We're not making this up.
 
 ---
 
-## Who This Is For
+### Who This Is For
 
-### Individual Developers
+#### Individual Developers
 
 Working alone? Use Accessibility Agents locally in Claude Code or Codex CLI. Your personal accessibility consultant.
 
-### Web Development Teams
+#### Web Development Teams
 
 Using GitHub Copilot? You get automatic accessibility checking in every PR. Consistency across the team.
 
-### Content & Documentation Teams
+#### Content & Documentation Teams
 
 Creating manuals, guides, training materials? Accessibility Agents checks markdown, PDFs, and Office docs automatically.
 
-### Accessibility Specialists
+#### Accessibility Specialists
 
 Auditing a codebase? Running our guided audit tool gives you severity-scored findings, VPAT reports, and remediation scripts.
 
-### QA Engineers
+#### QA Engineers
 
 Integrate accessibility scanning into CI/CD. Fail builds on accessibility regressions, not just syntax errors.
 
-### Government & Enterprise
+#### Government & Enterprise
 
 Compliance auditors? We track VPAT 2.5, ADA Title II/III, Section 508, EU EN 301 549, AODA. Your documentation is ready.
 
 ---
 
-## Getting Started: 2 Minutes to Your First Scan
+### Getting Started: 2 Minutes to Your First Scan
 
-### Option 1: Claude Desktop (Easiest)
+#### Option 1: Claude Desktop (Easiest)
 
 ```text
 1. Download Claude Desktop
@@ -171,7 +171,7 @@ Compliance auditors? We track VPAT 2.5, ADA Title II/III, Section 508, EU EN 301
 5. Ask: "Audit my home page for accessibility"
 ```
 
-### Option 2: GitHub Copilot (Most Integrated)
+#### Option 2: GitHub Copilot (Most Integrated)
 
 ```text
 1. Install VS Code extension
@@ -180,7 +180,7 @@ Compliance auditors? We track VPAT 2.5, ADA Title II/III, Section 508, EU EN 301
 4. Ask: "Review this component"
 ```
 
-### Option 3: Codex CLI (Scriptable)
+#### Option 3: Codex CLI (Scriptable)
 
 ```text
 bash <(curl -fsSL https://install.accessibility-agents.dev)
@@ -189,7 +189,7 @@ codex /agent accessibility-lead
 
 ---
 
-## What's New in 5.0
+### What's New in 5.0
 
 ✨ **80 agents** (up from 40)—complete coverage across web, documents, and design systems
 
@@ -209,7 +209,7 @@ codex /agent accessibility-lead
 
 ---
 
-## The Philosophy Behind 5.0
+### The Philosophy Behind 5.0
 
 We believe:
 
@@ -225,23 +225,23 @@ We believe:
 
 ---
 
-## Real World Stories
+### Real World Stories
 
-### Sarah, a Startup Founder
+#### Sarah, a Startup Founder
 
 > "Before Accessibility Agents, I didn't even know where to start. Now my AI checks every line of code. We launched with zero accessibility issues. Our customers with disabilities are actually using our product. That changes everything."
 
-### Marcus, an Enterprise Developer
+#### Marcus, an Enterprise Developer
 
 > "Our compliance team used to audit for Section 508 issues at the end of the quarter. Now we catch them in code review. Cost went down, quality went up. Everyone wins."
 
-### Priya, an Accessibility Specialist
+#### Priya, an Accessibility Specialist
 
 > "I spent 20 hours manually auditing a website. Now I ask the AI to do it in 2 minutes. It's 95% accurate. I review the findings, generate a VPAT report in 10 minutes, and move on. My job is faster, not gone—I'm just focused on the hard parts."
 
 ---
 
-## What Doesn't Change
+### What Doesn't Change
 
 You still:
 
@@ -259,67 +259,67 @@ What **does** change:
 
 ---
 
-## Technical Features in 5.0
+### Technical Features in 5.0
 
-### EPUB Accessibility Scanning
+#### EPUB Accessibility Scanning
 
 Three new MCP tools bring EPUB Accessibility 1.1 auditing to any MCP client: `scan_epub`, `scan_epub_reading_order`, and `check_epub_metadata`. Includes configurable `.a11y-epub-config.json` with three profiles (strict, moderate, minimal).
 
-### Markdown Accessibility Scanning
+#### Markdown Accessibility Scanning
 
 Two new MCP tools audit markdown documentation: `scan_markdown` (nine-domain audit) and `scan_markdown_links` (dedicated link checker with anchor validation).
 
-### veraPDF SARIF Output
+#### veraPDF SARIF Output
 
 `run_verapdf_sarif` produces SARIF 2.1.0 output for GitHub code scanning, VS Code SARIF Viewer, and CI/CD pipelines. Each PDF/UA clause maps to a SARIF rule with help URIs.
 
-### VS Code Extension
+#### VS Code Extension
 
 Full accessibility toolkit with 7 commands, diagnostics, code actions, a chat participant with 64 slash commands, and auto-scanning on save. Supported file types: HTML, JSX, TSX, Vue, Svelte, Astro, CSS.
 
-### Audit Cache Enhancement
+#### Audit Cache Enhancement
 
 Content-based cache invalidation using SHA-256 hashing. Configurable expiry (`maxAgeDays`, default 30). Stores per-file severity counts for trend analysis.
 
-### Sub-Agent Delegation
+#### Sub-Agent Delegation
 
 Claude Code orchestrators now spawn specialist sub-agents via the Task tool. All six orchestrators include platform-aware delegation with graceful fallback for unsupported environments.
 
-### Audit Persistence
+#### Audit Persistence
 
 Four new MCP tools store scan results in `.a11y-history/` with SARIF-compatible JSON format, timestamps, scores, grades, and individual findings. Tools: `save_audit_result`, `list_audit_history`, `get_audit_result`, `prune_audit_history`.
 
-### Trend Dashboard
+#### Trend Dashboard
 
 `get_audit_trend` computes score progression with direction (improving/stable/declining), score delta, issue velocity, and statistics. Read-only MCP resource `a11y://dashboard/summary` aggregates trends across all targets.
 
-### APCA Contrast (WCAG 3.0 Draft)
+#### APCA Contrast (WCAG 3.0 Draft)
 
 Experimental APCA (Accessible Perceptual Contrast Algorithm) support via `check_apca_contrast`. Polarity-aware calculation with font-size recommendations and WCAG 2.x comparison output. Based on APCA-W3 0.0.98G-4g specification.
 
-### veraPDF Installer Helper
+#### veraPDF Installer Helper
 
 `check_verapdf_installation` auto-detects veraPDF CLI availability and reports version. Platform-specific guidance for Windows (winget/Chocolatey), macOS (Homebrew), and Linux (apt/dnf/snap).
 
-### npm Publish Ready
+#### npm Publish Ready
 
 MCP server package (`@a11y-agent-team/mcp-server`) ready for npm. Zero-install: `npx @a11y-agent-team/mcp-server`. Global install: `npm install -g @a11y-agent-team/mcp-server`.
 
-### GitHub Action for CI/CD
+#### GitHub Action for CI/CD
 
 Reusable GitHub Action for accessibility scanning. Inputs: `scan-type`, `profile`, `fail-on`. Integrates with GitHub Code Scanning and PR annotations.
 
-### Security Hardening
+#### Security Hardening
 
 Six security improvements: XSS escaping, 500 MB ZIP bomb limit, CORS deny-all policy, session cap with TTL, non-loopback bind warning, corrected SSRF documentation.
 
-### Anthropic Directory Update
+#### Anthropic Directory Update
 
 `anthropic-directory.json` synced with 37+ MCP tools and 4 resources covering all new audit, persistence, trend, and platform tooling.
 
 ---
 
-## The Bigger Picture
+### The Bigger Picture
 
 Accessibility Agents is part of a movement: **making AI care about inclusion by default.**
 
@@ -331,7 +331,7 @@ That's the magic.
 
 ---
 
-## Get Started Today
+### Get Started Today
 
 - **Download:** [accessibility-agents.dev](https://accessibility-agents.dev)
 - **Docs:** [GitHub Wiki](https://github.com/Community-Access/accessibility-agents/wiki)
@@ -340,7 +340,7 @@ That's the magic.
 
 ---
 
-## Thank You
+### Thank You
 
 To the community members who've tested this. To the accessibility experts who've shaped our standards. To the developers who've taken a chance on building more inclusive products.
 

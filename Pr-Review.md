@@ -1,10 +1,10 @@
-# pr-review - Code Review Command Center
+## pr-review - Code Review Command Center
 
 > Pulls the complete picture of any pull request - full diff with dual line numbers, before/after file snapshots, developer comments, CI status, linked issues, reactions - and generates comprehensive review documents saved to your workspace. Fully operates from inside the editor: comment, suggest, approve, merge.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The pr-review agent replaces the browser-based PR review workflow entirely. Instead of navigating GitHub.com, switching between the diff view and the files view, copying line numbers into comments, and tracking review threads in your head, this agent pulls everything into your editor, lets you interact with it conversationally, and saves a structured review document you can annotate and reference later.
 
@@ -26,9 +26,9 @@ Use pr-review when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /pr-review owner/repo#42
@@ -36,7 +36,7 @@ Use pr-review when:
 /pr-review review the PR I need to merge today
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /pr-review owner/repo#42
@@ -44,7 +44,7 @@ Use pr-review when:
 /pr-review what PRs do I have open?
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub review PRs
@@ -53,7 +53,7 @@ Use pr-review when:
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -78,9 +78,9 @@ Use pr-review when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Full Review Mode
+#### Full Review Mode
 
 1. **Asset collection.** The agent pulls: PR metadata, complete diff, file list, commit history, all existing review comments and threads, linked issues, CI check runs, milestone/release context, and reactions. This is announced as it progresses.
 
@@ -94,7 +94,7 @@ Use pr-review when:
 
 6. **Interactive options.** The agent offers next steps: leave comments, submit the review formally, view linked issues, check CI details.
 
-### Queue Mode
+#### Queue Mode
 
 For "show my PR queue," you get:
 
@@ -105,7 +105,7 @@ For "show my PR queue," you get:
 
 ---
 
-## Viewing and Navigating Diffs
+### Viewing and Navigating Diffs
 
 Every diff the agent displays shows dual line numbers:
 
@@ -125,7 +125,7 @@ You can reference any line by number in follow-up messages:
 
 ---
 
-## Confidence Levels
+### Confidence Levels
 
 Every finding in a review document is tagged with a confidence level:
 
@@ -144,7 +144,7 @@ Confidence drops when: the issue depends on runtime behavior the agent cannot se
 
 ---
 
-## Delta Tracking
+### Delta Tracking
 
 Run the same review command after the developer pushes updates to see:
 
@@ -165,12 +165,12 @@ Delta tracking compares the current scan against the previous review document sa
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Review Flows
+#### Review Flows
 
 ```text
 /pr-review review community-access/accessibility-agents#143
@@ -179,7 +179,7 @@ Delta tracking compares the current scan against the previous review document sa
 /pr-review what has changed since my last review of PR #143
 ```
 
-### Comment and Suggest
+#### Comment and Suggest
 
 ```text
 /pr-review comment on line 42 in auth.ts - add input validation here
@@ -188,7 +188,7 @@ Delta tracking compares the current scan against the previous review document sa
 /pr-review reply to the comment about the missing error handling
 ```
 
-### Review Submission
+#### Review Submission
 
 ```text
 /pr-review approve PR #143
@@ -197,7 +197,7 @@ Delta tracking compares the current scan against the previous review document sa
 /pr-review merge PR #143 with squash
 ```
 
-### Queue and Discovery
+#### Queue and Discovery
 
 ```text
 /pr-review show PRs waiting for my review
@@ -210,7 +210,7 @@ Delta tracking compares the current scan against the previous review document sa
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -224,7 +224,7 @@ Delta tracking compares the current scan against the previous review document sa
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -238,7 +238,7 @@ Delta tracking compares the current scan against the previous review document sa
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -254,7 +254,7 @@ Delta tracking compares the current scan against the previous review document sa
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

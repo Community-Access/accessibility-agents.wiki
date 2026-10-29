@@ -1,11 +1,11 @@
-## Start
+### Start
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Documentation](Documentation)
 - [Troubleshooting](Troubleshooting)
 
-## Skills
+### Skills
 
 - [Agents Overview](Agents-Overview)
 - [Accessibility Lead](Agent:-Accessibility-Lead)
@@ -15,7 +15,7 @@
 - [Developer Hub](Developer-Hub)
 - [GitHub Hub](Github-Hub)
 
-## How it works
+### How it works
 
 - [Architecture](Architecture)
 - [Configuration](Configuration)
@@ -23,20 +23,20 @@
 - [Hooks by client](Hooks-By-Client)
 - [MCP Tools](MCP-Tools)
 
-## Scanning
+### Scanning
 
 - [Office Scanning](Office-Scanning)
 - [PDF Scanning](PDF-Scanning)
 - [Scan Configuration](Scan-Configuration)
 
-## Standards
+### Standards
 
 - [Standards](Standards)
 - [WCAG](WCAG)
 - [Conformance](Conformance)
 - [Open Source Accessibility Framework](Open-Source-Accessibility-Framework)
 
-## Releases
+### Releases
 
 - [7.1](RELEASE-7.1.0)
 - [7.0](RELEASE-7.0.0)

@@ -1,10 +1,10 @@
-# wiki-manager - GitHub Wiki Page Management
+## wiki-manager - GitHub Wiki Page Management
 
 > GitHub Wiki command center -- create, edit, organize, and search wiki pages entirely from the editor. Bypasses the drag-to-reorder, inconsistent navigation, and poorly-announced editor mode switches that make the wiki UI difficult for screen reader users.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The GitHub Wiki web editor has several accessibility barriers: the mode switch between Edit and Preview is announced inconsistently (or not at all) by screen readers, the page sidebar is a drag-to-reorder list with no keyboard API, and saving a page requires finding a submit button whose label changes based on context. Navigation between pages uses a sidebar that collapses unpredictably.
 
@@ -21,9 +21,9 @@ Use wiki-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /wiki-manager list all wiki pages
@@ -33,7 +33,7 @@ Use wiki-manager when:
 /wiki-manager reorganize the sidebar
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /wiki-manager list pages
@@ -42,7 +42,7 @@ Use wiki-manager when:
 /wiki-manager search wiki for "authentication"
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub create a wiki page
@@ -51,7 +51,7 @@ Use wiki-manager when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -75,9 +75,9 @@ Use wiki-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Creating a Wiki Page
+#### Creating a Wiki Page
 
 1. **Wiki clone:**
 
@@ -94,21 +94,21 @@ Use wiki-manager when:
 
 5. **Sidebar update.** The agent asks whether to add the new page to `_Sidebar.md` for navigation. If yes, it inserts the link in the appropriate position.
 
-### Reorganizing the Sidebar
+#### Reorganizing the Sidebar
 
 1. The agent reads the current `_Sidebar.md` content
 2. You describe the desired order or hierarchy
 3. The agent generates the updated sidebar with proper Markdown link formatting
 4. On confirmation, the sidebar is committed and pushed
 
-### Searching Wiki Content
+#### Searching Wiki Content
 
 1. You provide a search term or pattern
 2. The agent searches across all wiki pages using text matching
 3. Results are shown with page title, matching line, and line number
 4. You can jump to any result to read or edit the page
 
-### Bulk Page Creation
+#### Bulk Page Creation
 
 1. You provide an outline (list of page titles, optionally with descriptions)
 2. The agent creates each page with a standard template: title heading, description, and placeholder sections
@@ -117,7 +117,7 @@ Use wiki-manager when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -131,7 +131,7 @@ Use wiki-manager when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -145,7 +145,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

@@ -1,8 +1,8 @@
-# email-accessibility - Email Accessibility Specialist
+## email-accessibility - Email Accessibility Specialist
 
 > Audits HTML email templates for accessibility under email client rendering constraints. Covers table-based layout, inline styling, image blocking fallbacks, semantic structure, dark mode adaptation, and screen reader compatibility across Outlook, Gmail, and Apple Mail.
 
-## Features
+### Features
 
 - Audits email HTML for semantic heading structure and reading order
 - Validates layout tables have `role="presentation"` to suppress table semantics
@@ -12,7 +12,7 @@
 - Tests against email client constraints (no CSS grid/flex, inline styles required)
 - Supports MJML, Foundation for Emails, and raw HTML email templates
 
-## When to Use It
+### When to Use It
 
 - Building or reviewing HTML email templates for accessibility
 - Checking screen reader compatibility across major email clients
@@ -20,7 +20,7 @@
 - Auditing dark mode rendering for contrast and readability
 - Reviewing table-based layouts for correct linearized reading order
 
-## How It Works
+### How It Works
 
 1. **Template detection** - Identifies the email framework (MJML, Foundation, raw HTML)
 2. **Semantic audit** - Checks heading hierarchy, paragraph structure, and language attribute
@@ -30,7 +30,7 @@
 6. **Color and contrast audit** - Tests text contrast, verifies dark mode overrides do not break readability
 7. **Client compatibility notes** - Flags patterns known to fail in specific email clients
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -40,7 +40,7 @@ Each direction, with its agent and when.
 | Hands off to | accessibility-lead | When web-based email issues require general web audit |
 | Hands off to | alt-text-headings | When email images need detailed alt text review |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /email-accessibility Audit this MJML email template for screen reader accessibility
@@ -50,7 +50,7 @@ Each direction, with its agent and when.
 /email-accessibility Review this transactional email template for Outlook compatibility
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
 - [alt-text-headings](./alt-text-headings.md) - Image alt text and heading structure review

@@ -1,4 +1,4 @@
-# Skills catalog
+## Skills catalog
 
 Every skill in the package, by tier and domain. Generated from frontmatter by
 `scripts/build-docs.mjs`; do not edit by hand. A skill with a page of its own
@@ -16,7 +16,7 @@ dispatched. Only routers are visible to the model.
 
 113 skills in total.
 
-## Routers
+### Routers
 
 The six entry points. Describe the task and one of these picks it up.
 
@@ -29,7 +29,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`markdown-a11y-assistant`](markdown-a11y-assistant.md) | Guided WCAG audit of markdown docs: link text, alt text, heading order, tables, emoji, diagrams and anchors. |
 | [`web-accessibility-wizard`](web-accessibility-wizard.md) | Guided WCAG 2.2 audit of a web app or site, phase by phase, with severity scores, a written report and optional fixes. |
 
-## Web
+### Web
 
 21 specialists, each reviewing one domain and returning findings.
 
@@ -69,7 +69,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`web-csv-reporter`](web-csv-reporter.md) | export web findings to CSV with Deque University links. |
 | [`web-issue-fixer`](web-issue-fixer.md) | apply approved web accessibility fixes to source. |
 
-## Documents
+### Documents
 
 7 specialists, each reviewing one domain and returning findings.
 
@@ -94,7 +94,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`office-scan-config`](office-scan-config.md) | manage .a11y-office-config.json scan settings. |
 | [`pdf-scan-config`](pdf-scan-config.md) | manage .a11y-pdf-config.json scan settings. |
 
-## Markdown
+### Markdown
 
 3 helpers, dispatched by a router for mechanical work.
 
@@ -104,7 +104,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`markdown-fixer`](markdown-fixer.md) | apply approved markdown fixes, surface judgment calls. |
 | [`markdown-scanner`](markdown-scanner.md) | scan one markdown file across all nine domains. |
 
-## Github
+### Github
 
 20 specialists, each reviewing one domain and returning findings.
 
@@ -131,7 +131,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`template-builder`](template-builder.md) | Build GitHub issue, PR and discussion templates from a guided wizard. |
 | [`wiki-manager`](wiki-manager.md) | GitHub wikis: create, edit, organize and search pages from the editor. |
 
-## Developer
+### Developer
 
 3 specialists, each reviewing one domain and returning findings.
 
@@ -141,7 +141,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`python-specialist`](python-specialist.md) | Python debugging, packaging, testing, typing, async and performance. |
 | [`wxpython-specialist`](wxpython-specialist.md) | wxPython GUI: sizers, events, AUI, custom controls and threading. |
 
-## Desktop
+### Desktop
 
 3 specialists, each reviewing one domain and returning findings.
 
@@ -151,7 +151,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`desktop-a11y-testing-coach`](desktop-a11y-testing-coach.md) | Test desktop apps with NVDA, JAWS, Narrator, VoiceOver and UIA tooling. |
 | [`nvda-addon-specialist`](nvda-addon-specialist.md) | NVDA add-ons: plugin types, manifest, events, scripts and packaging. |
 
-## Cross cutting
+### Cross cutting
 
 7 specialists, each reviewing one domain and returning findings.
 
@@ -165,7 +165,7 @@ The six entry points. Describe the task and one of these picks it up.
 | [`wcag-guide`](wcag-guide.md) | Explain WCAG 2.2 criteria, conformance levels and what changed. |
 | [`wcag3-preview`](wcag3-preview.md) | WCAG 3.0 draft preview: core requirements, tiers, contrast and scope. |
 
-## Reference skills
+### Reference skills
 
 Lookup data cited by the skills above: rule tables, URL registries, formulas. Never dispatched.
 

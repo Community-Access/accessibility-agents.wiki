@@ -1,8 +1,8 @@
-# i18n-accessibility - Internationalization Accessibility Specialist
+## i18n-accessibility - Internationalization Accessibility Specialist
 
 > Audits internationalization and RTL accessibility: dir attributes, BCP 47 lang tags, bidirectional text handling, mixed-direction forms, icon mirroring, and inline language switches. Ensures multilingual and RTL content is accessible to assistive technologies.
 
-## Features
+### Features
 
 - Validates `lang` attribute on `<html>` and inline language switches (WCAG 3.1.1, 3.1.2)
 - Checks `dir` attribute correctness for RTL and mixed-direction content
@@ -11,7 +11,7 @@
 - Verifies icon and image mirroring in RTL contexts
 - Validates BCP 47 language tags against the IANA subtag registry
 
-## When to Use It
+### When to Use It
 
 - Adding or auditing multilingual support in a web application
 - Reviewing RTL layout for Arabic, Hebrew, Persian, or Urdu content
@@ -19,7 +19,7 @@
 - Auditing forms that mix LTR and RTL input fields
 - Verifying icons and directional UI elements flip correctly in RTL mode
 
-## How It Works
+### How It Works
 
 1. **Scope identification** - Asks which languages and directions the application supports
 2. **Document language audit** - Checks `<html lang>` is present and valid
@@ -28,7 +28,7 @@
 5. **Form audit** - Reviews mixed-direction forms for correct tab order and label association
 6. **Visual audit** - Checks icon mirroring, directional arrows, and progress indicators in RTL
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -38,7 +38,7 @@ Each direction, with its agent and when.
 | Hands off to | accessibility-lead | When i18n review is complete and a full web audit is needed |
 | Hands off to | alt-text-headings | When images or headings need lang attribute review in multilingual pages |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /i18n-accessibility Audit lang attributes and dir handling across this multilingual site
@@ -48,7 +48,7 @@ Each direction, with its agent and when.
 /i18n-accessibility Review bidi content handling in the user profile page
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
 - [alt-text-headings](./alt-text-headings.md) - Reviews images and headings, including lang attributes on multilingual content

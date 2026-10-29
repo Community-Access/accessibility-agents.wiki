@@ -1,10 +1,10 @@
-# projects-manager - GitHub Projects v2 Boards
+## projects-manager - GitHub Projects v2 Boards
 
 > GitHub Projects v2 command center -- create, configure, and manage project boards, views, custom fields, iterations, and item workflows entirely from the editor. Bypasses the drag-and-drop UI that is inaccessible to screen reader users.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 GitHub Projects v2 is a powerful planning tool, but its web UI is built around drag-and-drop cards, visual Kanban swimlanes, and mouse-driven column configuration. For screen reader users, rearranging items, creating custom fields, managing iterations, and switching between board and table views are either impossible or require laborious workarounds.
 
@@ -21,9 +21,9 @@ Use projects-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /projects-manager create a new project board
@@ -33,7 +33,7 @@ Use projects-manager when:
 /projects-manager show me all items in the current iteration
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /projects-manager create project board
@@ -42,7 +42,7 @@ Use projects-manager when:
 /projects-manager list project items
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub create a project board for this repo
@@ -51,7 +51,7 @@ Use projects-manager when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -72,9 +72,9 @@ Use projects-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Creating a Sprint Board
+#### Creating a Sprint Board
 
 1. **Project creation:**
 
@@ -91,14 +91,14 @@ Use projects-manager when:
 
 5. **Summary.** The agent reports what was created: project URL, field count, item count, and view links.
 
-### Adding Items to a Project
+#### Adding Items to a Project
 
 1. The agent queries your repository for matching issues or PRs
 2. Each item is added to the project via GraphQL
 3. You can set field values (status, priority, iteration) during or after adding
 4. The agent confirms each addition with the item title and number
 
-### Managing Iterations
+#### Managing Iterations
 
 1. The agent creates an iteration field if one does not exist
 2. You define cycle length (one week, two weeks, custom) and start date
@@ -107,7 +107,7 @@ Use projects-manager when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -122,7 +122,7 @@ Use projects-manager when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -136,7 +136,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

@@ -1,10 +1,10 @@
-# actions-manager - GitHub Actions Workflow Management
+## actions-manager - GitHub Actions Workflow Management
 
 > GitHub Actions command center -- view workflow runs, read logs, re-run failed jobs, manage workflows, and debug CI failures entirely from the editor. Bypasses the deeply nested, visually-dependent Actions UI that is largely inaccessible to screen readers.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The GitHub Actions web UI is one of the most difficult parts of GitHub to navigate with a screen reader. Workflow runs are nested inside expandable sections, log output is rendered in a virtual-scroll container that announces nothing useful, and re-running a failed job requires finding small icon buttons with no accessible labels.
 
@@ -21,9 +21,9 @@ Use actions-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /actions-manager show recent workflow runs
@@ -33,7 +33,7 @@ Use actions-manager when:
 /actions-manager list artifacts from the latest build
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /actions-manager show failed runs
@@ -42,7 +42,7 @@ Use actions-manager when:
 /actions-manager list workflow files
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub why did CI fail?
@@ -51,7 +51,7 @@ Use actions-manager when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -73,9 +73,9 @@ Use actions-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Diagnosing a CI Failure
+#### Diagnosing a CI Failure
 
 1. **Run identification:**
 
@@ -92,14 +92,14 @@ Use actions-manager when:
 
 5. **Re-run option.** If the failure looks transient (network timeout, flaky test), the agent offers to re-run only the failed jobs.
 
-### Re-Running Failed Jobs
+#### Re-Running Failed Jobs
 
 1. The agent identifies the most recent failed run (or you specify one)
 2. It confirms which jobs failed and which passed
 3. Only failed jobs are re-run, saving time and compute
 4. The agent reports the new run URL so you can track progress
 
-### Listing Artifacts
+#### Listing Artifacts
 
 1. The agent queries the specified run for artifacts
 2. Each artifact is listed with its name, size, and expiration date
@@ -108,7 +108,7 @@ Use actions-manager when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -123,7 +123,7 @@ Use actions-manager when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -137,7 +137,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

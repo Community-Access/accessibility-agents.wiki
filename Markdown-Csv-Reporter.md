@@ -1,8 +1,8 @@
-# markdown-csv-reporter
+## markdown-csv-reporter
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [markdown-a11y-assistant](./markdown-a11y-assistant.md) during CSV export workflows. You do not need to invoke it directly - use the `export-markdown-csv` prompt instead.
 
-## What It Does
+### What It Does
 
 `markdown-csv-reporter` reads a completed `MARKDOWN-ACCESSIBILITY-AUDIT.md` report and generates structured CSV files optimized for reporting, tracking, and remediation workflows. Every finding includes WCAG understanding document links and markdownlint rule references.
 
@@ -12,14 +12,14 @@ It generates three CSV files:
 2. **MARKDOWN-ACCESSIBILITY-SCORECARD.csv** - one row per audited markdown file with score (0-100) and grade (A-F)
 3. **MARKDOWN-ACCESSIBILITY-REMEDIATION.csv** - prioritized remediation plan sorted by ROI score (highest impact first)
 
-## When It Runs
+### When It Runs
 
 This agent is called by:
 
 - `export-markdown-csv` prompt - the primary user-facing CSV export workflow
 - The markdown-a11y-assistant during Phase 6 when the user selects "Export findings as CSV"
 
-## Rule ID Mapping
+### Rule ID Mapping
 
 The agent maps markdown audit findings to rule IDs using markdownlint rules where available, with custom domain-based identifiers for issues without a standard rule:
 
@@ -41,7 +41,7 @@ The agent maps markdown audit findings to rule IDs using markdownlint rules wher
 | Headings | Bold used as heading | `HDG-BOLD` |
 | Emoji | Emoji for meaning | `EMO-MEANING` |
 
-## CSV Formatting
+### CSV Formatting
 
 All CSV files follow these conventions:
 
@@ -52,7 +52,7 @@ All CSV files follow these conventions:
 - ISO 8601 dates
 - Header row always included
 
-## Platforms
+### Platforms
 
 Each platform, with its file.
 
@@ -61,7 +61,7 @@ Each platform, with its file.
 | VS Code / GitHub Copilot | `skills/markdown-csv-reporter/SKILL.md` |
 | Claude Code | `skills/markdown-csv-reporter/SKILL.md` |
 
-## Related
+### Related
 
 - [markdown-a11y-assistant](./markdown-a11y-assistant.md) - the orchestrating wizard that invokes this agent
 - [markdown-scanner](./markdown-scanner.md) - per-file scanning sub-agent

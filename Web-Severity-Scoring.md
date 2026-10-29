@@ -1,8 +1,8 @@
-# web-severity-scoring Skill
+## web-severity-scoring Skill
 
 > Severity scoring, scorecard computation, confidence levels, and remediation tracking for web accessibility audits. Covers the page scoring formula (0-100 with A-F grades), confidence-weighted penalty calculations, source correlation rules, scorecard formats (single-page and multi-page), cross-page pattern classification, and change tracking (Fixed / New / Persistent / Regressed).
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -12,7 +12,7 @@ Each agent, with its why.
 | [cross-page-analyzer](../skills/cross-page-analyzer.md) | Cross-page scorecard and pattern scoring |
 | [accessibility-lead](../skills/accessibility-lead.md) | Final score in orchestrated audits |
 
-## Severity Scoring Formula
+### Severity Scoring Formula
 
 The score in every rendered report is computed by
 `skills/a11y-core/scripts/merge-findings.mjs`; where this page and the script
@@ -36,7 +36,7 @@ Each severity, with its weight.
 Example: one critical finding at high confidence and 9 passed checks gives
 penalty 10, checks 10, score 100 - (10 / 10) x 20 = 80, grade B.
 
-## Score Grades
+### Score Grades
 
 Each score band, with its grade.
 
@@ -48,7 +48,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-## Confidence Levels
+### Confidence Levels
 
 Each level, with its factor and when to use it.
 
@@ -62,9 +62,9 @@ A finding confirmed by a third source, such as a Playwright run, stays
 `high`; the findings schema has no higher level. Merging keeps the highest
 confidence any source reported for the same rule at the same location.
 
-## Scorecard Formats
+### Scorecard Formats
 
-### Single Page
+#### Single Page
 
 ```markdown
 ## Accessibility Score
@@ -80,7 +80,7 @@ confidence any source reported for the same rule at the same location.
 | Minor | [count] |
 ```
 
-### Multi-Page
+#### Multi-Page
 
 ```markdown
 ## Accessibility Scorecard
@@ -93,9 +93,9 @@ confidence any source reported for the same rule at the same location.
 | **Average** | **72.7** | **C** | **2** | **6** | **8** | **4** |
 ```
 
-## Issue Severity Categories
+### Issue Severity Categories
 
-### Critical
+#### Critical
 
 - No keyboard access to essential functionality
 - Missing form labels on required fields
@@ -103,7 +103,7 @@ confidence any source reported for the same rule at the same location.
 - Color as the sole means of conveying information
 - Keyboard traps with no escape
 
-### Serious
+#### Serious
 
 - Missing skip navigation
 - Poor heading hierarchy (skipped levels)
@@ -111,7 +111,7 @@ confidence any source reported for the same rule at the same location.
 - Form errors not programmatically associated
 - Missing ARIA on custom widgets
 
-### Moderate
+#### Moderate
 
 - Redundant ARIA on semantic elements
 - Multiple H1s on one page
@@ -119,14 +119,14 @@ confidence any source reported for the same rule at the same location.
 - Links to new tabs without warning
 - Missing table captions
 
-### Minor
+#### Minor
 
 - Redundant `title` attributes
 - Suboptimal button text
 - Missing landmark roles where semantic elements exist
 - Decorative images with non-empty `alt`
 
-## Cross-Page Pattern Classification
+### Cross-Page Pattern Classification
 
 Each pattern, with its definition and remediation ROI.
 
@@ -136,7 +136,7 @@ Each pattern, with its definition and remediation ROI.
 | **Template** | Same issue on pages sharing a component | High - fix the shared component |
 | **Page-specific** | Unique to one page | Normal - fix individually |
 
-## Remediation Tracking
+### Remediation Tracking
 
 Each status, with its definition.
 
@@ -147,13 +147,13 @@ Each status, with its definition.
 | Persistent | Remains from previous report |
 | Regressed | Remains, at a higher severity than in the previous report |
 
-### Progress Metrics
+#### Progress Metrics
 
 - **Issue reduction:** `(fixed / previous_total) x 100`
 - **Score change:** `current_score - previous_score`
 - **Pages improved:** count of pages with higher scores than previous audit
 - **Trend:** Improving (+5), Stable (within 5), Declining (-5)
 
-## Skill Location
+### Skill Location
 
 `skills/kb-web-severity-scoring/SKILL.md`

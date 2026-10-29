@@ -1,8 +1,8 @@
-# PDF Document Scanning
+## PDF Document Scanning
 
 The `scan_pdf_document` MCP tool scans PDF files by parsing their binary structure. It checks against three rule layers aligned with the PDF/UA standard (ISO 14289) and the Matterhorn Protocol.
 
-## Rule Layers
+### Rule Layers
 
 Each layer, with its rules and purpose.
 
@@ -12,7 +12,7 @@ Each layer, with its rules and purpose.
 | **PDFBP.*** | 22 rules | Best practices beyond PDF/UA requirements |
 | **PDFQ.*** | 4 rules | Pipeline quality - file size limits, scan detection, encryption checks |
 
-## Key Detections
+### Key Detections
 
 - Missing tagged structure (no structure tree)
 - Suspect flags indicating scanned-image PDFs
@@ -24,7 +24,7 @@ Each layer, with its rules and purpose.
 - Non-embedded fonts
 - Encryption that restricts assistive technology access
 
-## Usage
+### Usage
 
 ```text
 # Claude Code
@@ -36,7 +36,7 @@ Each layer, with its rules and purpose.
 /pdf-accessibility scan contract.pdf for PDF/UA conformance
 ```
 
-## CI/CD Script
+### CI/CD Script
 
 The CI scanner at `.github/scripts/pdf-a11y-scan.mjs`:
 

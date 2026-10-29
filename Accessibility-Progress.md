@@ -1,4 +1,4 @@
-# Accessibility Progress Updates
+## Accessibility Progress Updates
 
 What has changed in Accessibility Agents' own accessibility, what is still
 open, and what we know is not yet good enough. The newest update is first. Our
@@ -10,9 +10,9 @@ the first of the month, and each release's notes link to the latest one.
 Counts are counts of work, not a score: no number here says how accessible the
 project is.
 
-## October 2026
+### October 2026
 
-### Completed
+#### Completed
 
 - **We completed all 24 actions of the Open Source Accessibility
   Framework,** up from 11 at the start of the month, as recorded action by
@@ -54,7 +54,7 @@ project is.
 - **A monthly feedback and progress issue,** open to anyone, and a named
   address for reporting Code of Conduct concerns.
 
-### In progress and open
+#### In progress and open
 
 Closed this month: #255, #256, #257 and #263 (fixed on `main`, in the next
 release), #259 (the testing coach's two new checks), and #258 and #260 (the
@@ -74,12 +74,12 @@ which had waited a month without a reply on the issue, was answered and closed
 with an outcome on 28 October 2026; its remaining work continued in #259,
 now closed, and #261. Past reports are not reopened.
 
-### Known limitations
+#### Known limitations
 
 See [Known limitations](../../ACCESSIBILITY.md#known-limitations) in
 ACCESSIBILITY.md.
 
-### Lessons learned
+#### Lessons learned
 
 - Until this month no issue in the repository carried the `accessibility`
   label, although much of the work was accessibility work. From now on,
@@ -92,7 +92,7 @@ ACCESSIBILITY.md.
   but cannot see focus or hear a screen reader. Recording which checks a
   person still has to make kept those apart.
 
-### How to help
+#### How to help
 
 Pick up an issue labelled
 [accessibility](https://github.com/Community-Access/accessibility-agents/issues?q=is%3Aissue+is%3Aopen+label%3Aaccessibility),

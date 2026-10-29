@@ -1,11 +1,11 @@
-# Troubleshooting Guide
+## Troubleshooting Guide
 
 Problems people hit with Accessibility Agents 7.x, grouped by symptom. For the
 Copilot CLI specifically, see [Copilot CLI troubleshooting](copilot-cli-troubleshooting.md).
 
-## Skills
+### Skills
 
-### Symptom: the skills do not appear
+#### Symptom: the skills do not appear
 
 Check the install path against what your client reads.
 
@@ -21,14 +21,14 @@ these clients on its own. A GitHub Codespace on this repository is the
 exception in practice: its dev container runs `npm run setup` on first start,
 which copies the skills to `~/.agents/skills`.
 
-### Symptom: only six skills are listed
+#### Symptom: only six skills are listed
 
 That is intended. Six routers are model-invocable. 57 specialists are in the
 `/` menu by name (for example `/aria-specialist`), and the 45 reference and
 helper skills set `user-invocable: false`, so they appear in no menu; a router
 dispatches them.
 
-### Symptom: a skill fails to load or validate
+#### Symptom: a skill fails to load or validate
 
 ```bash
 npm run verify:spec          # Agent Skills frontmatter, every skill
@@ -36,15 +36,15 @@ npm run verify:conformance   # name matches folder, no byte-order mark
 npm run verify:skills        # package rules: tiers, body size, links
 ```
 
-## The edit gate
+### The edit gate
 
-### Symptom: "Accessibility review required before editing this file"
+#### Symptom: "Accessibility review required before editing this file"
 
 The gate is working. Dispatch `accessibility-lead` (describe the change, or
 type `/accessibility-lead`), let it finish, then retry the edit. Build output,
 tests, stories and dependencies are exempt. See [Hooks](../reference/hooks.md).
 
-### Symptom: the gate never opens
+#### Symptom: the gate never opens
 
 - Claude Code: the plugin's `hooks/hooks.json` opens the gate on `PostToolUse`
   for the Skill tool and on `SubagentStop`, when the skill named is
@@ -72,9 +72,9 @@ tests, stories and dependencies are exempt. See [Hooks](../reference/hooks.md).
 To test the guard by hand, see "Testing a manifest by hand" in
 [Hooks](../reference/hooks.md).
 
-## MCP server
+### MCP server
 
-### Symptom: the server does not start
+#### Symptom: the server does not start
 
 The plugins and `.vscode/mcp.json` launch the bundle, `mcp-server/dist/stdio.mjs`,
 which needs no `npm install`. Run it directly to see any error:
@@ -91,7 +91,7 @@ Common errors:
 - `EADDRINUSE`: port 3100 is in use; set `PORT` to a free port
 - a Node.js version error: use an LTS release (26, 24 or 22)
 
-### Symptom: Playwright tools fail even though npm install succeeded
+#### Symptom: Playwright tools fail even though npm install succeeded
 
 You may see errors similar to these:
 
@@ -116,7 +116,7 @@ node -e "import('playwright').then(async ({ chromium }) => { const fs = await im
 
 Expected output ends with `true` on the second line.
 
-### Symptom: VS Code does not list the server
+#### Symptom: VS Code does not list the server
 
 VS Code reads MCP servers from `.vscode/mcp.json` in the workspace (key
 `servers`) or from the user configuration (**MCP: Open User Configuration**).
@@ -140,21 +140,21 @@ add:
 Then run **MCP: List Servers** to see its status. If VS Code asked whether to
 trust the server and you declined, start it again from that list.
 
-### Symptom: an MCP tool is missing
+#### Symptom: an MCP tool is missing
 
 Run `npm run probe:mcp` from the repository root. It connects a real client
 and lists the 39 tools. If a Playwright or veraPDF tool reports that its
 dependency is missing, install the optional dependency named in
 [the MCP server README](../../mcp-server/README.md).
 
-## Verifying the whole installation
+### Verifying the whole installation
 
 ```bash
 npm run verify        # every gate
 npm run verify:live   # what an installed client actually loads
 ```
 
-## Resources
+### Resources
 
 - [Getting Started](../getting-started/README.md): first-time setup
 - [Configuration](../reference/configuration.md): scan configs, preferences, client settings

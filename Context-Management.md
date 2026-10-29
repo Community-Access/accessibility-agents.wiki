@@ -1,6 +1,6 @@
-# Context Management for Long Accessibility Audits
+## Context Management for Long Accessibility Audits
 
-## Authoritative References
+### Authoritative References
 
 This guide reflects VS Code/Copilot chat session behavior documented in official sources.
 
@@ -11,18 +11,18 @@ References:
 
 When running comprehensive accessibility audits, conversations can accumulate context quickly. VS Code's `/compact` command helps manage this.
 
-## When to Use `/compact`
+### When to Use `/compact`
 
 - **Web audits:** After Phase 6, if still analyzing issues
 - **Document audits:** After processing 3+ documents
 - **Markdown audits:** After reviewing 20+ files
 - **General rule:** When conversation has 7+ turns and analysis is ongoing
 
-## What to Include in Compact Summary
+### What to Include in Compact Summary
 
 Keep your summary focused on three elements:
 
-### 1. Issues Found (by Severity)
+#### 1. Issues Found (by Severity)
 
 Brief count organized by severity level:
 
@@ -43,7 +43,7 @@ LOW: 2 issues
 - Minor label improvements
 ```
 
-### 2. Key Patterns (Recurring Issues)
+#### 2. Key Patterns (Recurring Issues)
 
 Identify issues that repeat across pages or documents:
 
@@ -54,7 +54,7 @@ PATTERNS DETECTED:
 - Focus management broken in navigation menu (template issue)
 ```
 
-### 3. Next Steps (Remediation Priorities)
+#### 3. Next Steps (Remediation Priorities)
 
 Top 3 things to tackle, and any blockers:
 
@@ -69,18 +69,18 @@ BLOCKERS:
 - Custom widget library documentation incomplete
 ```
 
-## How to Resume After Compaction
+### How to Resume After Compaction
 
 1. After `/compact` completes, the conversation resets with your summary at the top
 2. Continue from "Next Steps" - agent will remember context
 3. If needed, reference specific findings: "Remember the 2 Critical ARIA issues from the summary?"
 4. Agent can continue analyzing, fixing, generating reports, or comparing audits
 
-## Forking Sessions (VS Code 1.110+)
+### Forking Sessions (VS Code 1.110+)
 
 **When to fork:** Explore alternative approaches without losing your current work.
 
-### Use the `/fork` Command
+#### Use the `/fork` Command
 
 Type `/fork` in the chat to create an independent branch of the conversation that inherits all context but diverges from that point forward.
 
@@ -91,20 +91,20 @@ Type `/fork` in the chat to create an independent branch of the conversation tha
 - **A/B testing fixes:** Fork to test two different ARIA patterns, compare results
 - **Parallel work:** Fork to have one session fixing Critical issues while another addresses High issues
 
-### Per-Checkpoint Forking
+#### Per-Checkpoint Forking
 
 Hover over any message in the chat history, then click "Fork Conversation" to branch from that specific point.
 
 **Example:** Audit completed in main session. Fork from the "Findings Summary" message to explore Modal fixes in one fork and Form fixes in another.
 
-### Forking Best Practices
+#### Forking Best Practices
 
 - **Name your forks** - Rename sessions to track which is which ("Web Audit - Modal Fixes", "Web Audit - Form Fixes")
 - **Consolidate later** - After exploring, return to main session with insights from forks
 - **Use for risk reduction** - Try a complex ARIA pattern in a fork before applying to production code
 - **Document branches** - Note what you tried in each fork for future reference
 
-## Inline Chat Session Continuity (VS Code 1.110+)
+### Inline Chat Session Continuity (VS Code 1.110+)
 
 **What Changed:** Inline chat now always queues into the existing session instead of making isolated changes.
 
@@ -154,9 +154,9 @@ When agents run terminal commands (document scanning, axe-core scans, GitHub CLI
 - `repo-manager` - Repository setup commands
 - `developer-hub` - Python packaging, wxPython builds, desktop testing
 
-## Examples by Audit Type
+### Examples by Audit Type
 
-### Web Audit Compaction
+#### Web Audit Compaction
 
 **When:** After phase 6 (Remediation Prioritization), with 8+ conversation turns
 
@@ -196,7 +196,7 @@ NEXT STEPS:
 3. Navigation keyboard access (affects all users)
 ```
 
-### Document Audit Compaction
+#### Document Audit Compaction
 
 **When:** After processing 3+ documents, with 6+ turns
 
@@ -240,7 +240,7 @@ NEXT STEPS:
 3. Bold PowerPoint compliance (0% current)
 ```
 
-### Markdown Compaction
+#### Markdown Compaction
 
 **When:** After scanning 25+ files, with 6+ turns
 
@@ -287,29 +287,29 @@ NEXT STEPS:
 3. Improve ambiguous link text (user experience)
 ```
 
-## When NOT to Compact
+### When NOT to Compact
 
 - Audit is in Phase 1-2 (still discovering issues) - premature
 - Conversation is under 5 turns - not needed yet
 - About to generate detailed report - better to keep full context for thoroughness
 - Pre-compaction: ask agent if now is a good time
 
-## Best Practices
+### Best Practices
 
-### Timing
+#### Timing
 
 - **Good time:** After each major phase completes (Phase 2, Phase 4, Phase 6)
 - **Bad time:** In the middle of Phase 1 (discovery is ongoing)
 - **Indicator:** When agent mentions "context is accumulating" or similar warning
 
-### Format
+#### Format
 
 - **Be specific:** "2 Critical ARIA issues" not "some accessibility problems"
 - **Include counts:** Helps agent prioritize accurately
 - **Flag patterns:** Agent can plan bulk fixes better
 - **Call out blockers:** Prevents wasted effort on things that are blocked
 
-### Follow-up
+#### Follow-up
 
 After compaction, agent has the summary. You can:
 

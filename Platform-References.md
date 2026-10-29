@@ -1,10 +1,10 @@
-# Platform Documentation References
+## Platform Documentation References
 
 > **Purpose**: This file documents all external platform documentation sources used during the design and implementation of the document-accessibility-wizard agent system. Other agents and contributors can use these references to understand the platform capabilities leveraged by this project, verify implementation patterns, and stay current with upstream changes.
 
 ---
 
-## Table of Contents
+### Table of Contents
 
 - [Claude Code (Anthropic)](#claude-code-anthropic)
 - [VS Code / GitHub Copilot](#vs-code--github-copilot)
@@ -19,7 +19,7 @@
 
 ---
 
-## Claude Code (Anthropic)
+### Claude Code (Anthropic)
 
 Base URL: `https://code.claude.com/docs/en/`
 
@@ -44,9 +44,9 @@ Base URL: `https://code.claude.com/docs/en/`
 
 ---
 
-## VS Code / GitHub Copilot
+### VS Code / GitHub Copilot
 
-### VS Code Custom Agents
+#### VS Code Custom Agents
 
 Each topic, with URL and what we learned.
 
@@ -62,7 +62,7 @@ Each topic, with URL and what we learned.
 | **MCP servers in VS Code** | <https://code.visualstudio.com/docs/agents/reference/mcp-configuration> | Workspace configuration in `.vscode/mcp.json` under `servers`; a portable `.mcp.json` at the workspace root uses `mcpServers`. A root `mcp.json` (no dot) is not a workspace configuration. |
 | **Prompt files** | <https://code.visualstudio.com/docs/agent-customization/prompt-files> | `.prompt.md` files for reusable workflows. They run only in Local harness sessions in the Chat view. This package no longer ships prompt files. |
 
-### GitHub Copilot Documentation
+#### GitHub Copilot Documentation
 
 Each topic, with URL and what we learned.
 
@@ -75,7 +75,7 @@ Each topic, with URL and what we learned.
 
 ---
 
-## Model Context Protocol (MCP)
+### Model Context Protocol (MCP)
 
 Each topic, with URL and what we learned.
 
@@ -88,9 +88,9 @@ Each topic, with URL and what we learned.
 
 ---
 
-## Accessibility Standards
+### Accessibility Standards
 
-### WCAG and W3C
+#### WCAG and W3C
 
 Each topic, with URL and what we learned.
 
@@ -101,7 +101,7 @@ Each topic, with URL and what we learned.
 | **WCAG 2.2 Quick Reference** | <https://www.w3.org/WAI/WCAG22/quickref/> | Customizable quick reference to all WCAG success criteria and techniques. Allows filtering by level (A, AA, AAA), technology, and topic. Used for cross-checking criterion levels and applicability. |
 | **WCAG 2.2 Techniques** | <https://www.w3.org/WAI/WCAG22/Techniques/> | Sufficient, advisory, and failure techniques for meeting each WCAG criterion. Techniques are informative (not normative). Used to inform fix steps and remediation guidance in agent rules. |
 
-### Compliance Frameworks
+#### Compliance Frameworks
 
 Each topic, with URL and what we learned.
 
@@ -113,7 +113,7 @@ Each topic, with URL and what we learned.
 | **Section 508** | <https://www.section508.gov/> | US federal accessibility requirements; the Revised 508 Standards incorporate WCAG 2.0 Level A and AA. Trusted tester methodology. |
 | **EN 301 549** | <https://www.etsi.org/deliver/etsi_en/301500_301599/301549/> | European accessibility standard for ICT products and services. V4.1.1 (2026-09) aligns with WCAG 2.2 but is not yet cited in the Official Journal; V3.2.1 (WCAG 2.1) remains the version that gives presumption of conformity. |
 
-### Microsoft Office Accessibility
+#### Microsoft Office Accessibility
 
 These pages define the official Accessibility Checker rules and per-format remediation guidance. They are the authoritative source for our DOCX-\*, XLSX-\*, and PPTX-\* rule IDs, severity classifications (Error/Warning/Tip), and fix step text.
 
@@ -129,7 +129,7 @@ These pages define the official Accessibility Checker rules and per-format remed
 | **Alt Text: Write Effective Alt Text** | <https://support.microsoft.com/en-us/office/everything-you-need-to-know-to-write-effective-alt-text-df98f884-ca3d-456c-807b-1a1fa82f5dc2> | Guidance on writing meaningful alt text. Covers when to use alt text vs marking as decorative, length guidelines, and do/don't examples. Used as help URL for long alt text Warning rules. |
 | **Word: Accessible Tables** | <https://support.microsoft.com/en-us/office/create-accessible-tables-in-word-cb464015-59dc-46a0-ac01-6217c62210e5> | Detailed table accessibility in Word. Header row designation, simple structure requirements, avoiding nested/merged/split cells. Used as help URL for DOCX-E003 (table headers). |
 
-### Adobe PDF Accessibility
+#### Adobe PDF Accessibility
 
 Each topic, with URL and what we learned.
 
@@ -138,7 +138,7 @@ Each topic, with URL and what we learned.
 | **Creating Accessible PDFs** | <https://helpx.adobe.com/acrobat/using/creating-accessible-pdfs.html> | Acrobat Pro guide to PDF accessibility. Anchor-based sections map to our PDFUA.\* and PDFBP.\* rule IDs: `#tag_pdf` (TaggedPDF), `#add_title` (Title), `#set_language` (Language), `#bookmarks` (BookmarksPresent), `#alt_text` (AltText), `#tables` (TableHeaders), `#reading_order` (ReadingOrder), `#headings` (Headings), `#lists` (ListTags), `#contrast` (Contrast), `#scanned` (Scanned), `#ocr` (Searchable). |
 | **PDF Accessibility Checker (PAC)** | <https://pdfua.foundation/en/pdf-accessibility-checker-pac> | Free tool for checking PDF/UA conformance. Implements Matterhorn Protocol checks. Used as reference for PDFUA rule definitions. |
 
-### Accessibility Insights and axe-core (Web Accessibility)
+#### Accessibility Insights and axe-core (Web Accessibility)
 
 Each topic, with URL and what we learned.
 
@@ -151,7 +151,7 @@ Each topic, with URL and what we learned.
 
 ---
 
-## Feature-to-Source Mapping
+### Feature-to-Source Mapping
 
 This table maps each project feature to the documentation sources that informed its implementation.
 
@@ -182,7 +182,7 @@ This table maps each project feature to the documentation sources that informed 
 
 ---
 
-## Keeping References Current
+### Keeping References Current
 
 These documentation sources are actively maintained by their respective platforms. When working on this project:
 

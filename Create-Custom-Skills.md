@@ -1,8 +1,8 @@
-# Creating Custom Skills and Rules
+## Creating Custom Skills and Rules
 
 This guide explains how to extend the accessibility agents platform with custom accessibility rules, skills, and domain-specific guidance.
 
-## What Is a Skill?
+### What Is a Skill?
 
 A **Skill** is a reusable knowledge domain that agents reference for guidance on a specific topic. Each skill is:
 
@@ -11,7 +11,7 @@ A **Skill** is a reusable knowledge domain that agents reference for guidance on
 - **Reusable** - referenced by multiple agents across the platform
 - **Validated** - tested against real-world accessibility issues
 
-### Skill Structure
+#### Skill Structure
 
 A skill is a folder whose name matches the skill's `name`, containing
 `SKILL.md`. In this repository skills live in `skills/` and are scaffolded with
@@ -29,9 +29,9 @@ reads workspace skills (`.agents/skills/`, `.agents/skills/` or
     example-2.md
 ```
 
-## Creating a Custom Skill (Step by Step)
+### Creating a Custom Skill (Step by Step)
 
-### Step 1: Plan Your Skill
+#### Step 1: Plan Your Skill
 
 Ask yourself:
 
@@ -60,7 +60,7 @@ Ask yourself:
    - Research paper?
    - Internal best practice?
 
-### Step 2: Create the Skill File
+#### Step 2: Create the Skill File
 
 Create `.agents/skills/my-custom-domain/SKILL.md`. The frontmatter may hold only the six fields the Agent Skills specification defines (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`); `metadata` values must be strings. Put sources in the body, where the model reads them:
 
@@ -160,7 +160,7 @@ If upgrading from an older version:
 - [External Reference](https://example.com)
 ```
 
-### Step 3: Add Structured Rules (Optional)
+#### Step 3: Add Structured Rules (Optional)
 
 If your skill defines many rules, create a `rules.json` file for programmatic access:
 
@@ -198,7 +198,7 @@ If your skill defines many rules, create a `rules.json` file for programmatic ac
 }
 ```
 
-### Step 4: Add Examples (Recommended)
+#### Step 4: Add Examples (Recommended)
 
 Create `.agents/skills/my-custom-domain/examples/` with real-world examples:
 
@@ -223,7 +223,7 @@ Create `.agents/skills/my-custom-domain/examples/` with real-world examples:
 [Any caveats or gotchas]
 ```
 
-### Step 5: Reference Your Skill in Agents
+#### Step 5: Reference Your Skill in Agents
 
 Update agent files to reference your skill. In an agent's Behavioral Rules section:
 
@@ -239,9 +239,9 @@ This skill provides:
 - Examples for [use case 3]
 ```
 
-## Publishing Your Skill
+### Publishing Your Skill
 
-### Internal Team Skills
+#### Internal Team Skills
 
 For team-internal skills that shouldn't go public:
 
@@ -250,7 +250,7 @@ For team-internal skills that shouldn't go public:
 3. Document in team wiki/confluence
 4. Link from team-used agents only
 
-### Public/Community Skills
+#### Public/Community Skills
 
 To publish a skill for the public accessibility-agents repository:
 
@@ -282,9 +282,9 @@ To publish a skill for the public accessibility-agents repository:
    - Updated agent reference(s)
    - Sources documentation
 
-## Skill Governance
+### Skill Governance
 
-### Maintenance
+#### Maintenance
 
 Skills are considered "maintained" if:
 
@@ -292,7 +292,7 @@ Skills are considered "maintained" if:
 - No unresolved issues tagged `skill:my-skill`
 - At least one maintainer has reviewed recent changes
 
-### Deprecation
+#### Deprecation
 
 Skills are deprecated if:
 
@@ -309,9 +309,9 @@ Skills are deprecated if:
 4. Update referencing agents
 5. Remove from agent recommendations after 1 release cycle
 
-## Common Skill Patterns
+### Common Skill Patterns
 
-### Platform-Specific Skill
+#### Platform-Specific Skill
 
 For React, Vue, Angular, Svelte, etc.:
 
@@ -324,7 +324,7 @@ For React, Vue, Angular, Svelte, etc.:
     incorrect.tsx       # Common mistakes
 ```
 
-### WCAG Criterion Skill
+#### WCAG Criterion Skill
 
 For detailed guidance on a single SC:
 
@@ -337,7 +337,7 @@ For detailed guidance on a single SC:
     fail.html           # Non-conformant example
 ```
 
-### Domain-Specific Skill
+#### Domain-Specific Skill
 
 For vertical markets (fintech, healthcare, education, e-commerce):
 
@@ -350,7 +350,7 @@ For vertical markets (fintech, healthcare, education, e-commerce):
     [use-case-2].md
 ```
 
-### Tool/Library Skill
+#### Tool/Library Skill
 
 For accessibility-focused libraries:
 
@@ -363,18 +363,18 @@ For accessibility-focused libraries:
     testing.tsx         # How to test [library]
 ```
 
-## Example: Creating a Fintech Accessibility Skill
+### Example: Creating a Fintech Accessibility Skill
 
 Here's a complete walkthrough of creating a fintech-specific skill:
 
-### 1. Plan (5 min)
+#### 1. Plan (5 min)
 
 - Domain: Financial services accessibility
 - Authority: WCAG 2.2 AA plus any industry rules your organization applies (PCI DSS is a security standard and has no accessibility requirements of its own)
 - Users: forms-specialist and developer-hub
 - Decisions: Number validation, currency input, data table rules
 
-### 2. Create (30 min)
+#### 2. Create (30 min)
 
 **`.agents/skills/fintech-accessibility/SKILL.md`:**
 
@@ -404,7 +404,7 @@ When accepting currency input:
 [Example code...]
 ```
 
-### 3. Examples (20 min)
+#### 3. Examples (20 min)
 
 **`.agents/skills/fintech-accessibility/examples/correct-payment-form.tsx`:**
 
@@ -435,14 +435,14 @@ When accepting currency input:
 </form>
 ```
 
-### 4. Publish (10 min)
+#### 4. Publish (10 min)
 
 - Sources validated (PCI accessible.org URL + WCAG linked)
 - Examples tested with screen reader
 - Added to the references of the skills that dispatch it
 - Open PR with fintech-accessibility skill
 
-## Maintenance Going Forward
+### Maintenance Going Forward
 
 Once published, your skill is:
 
@@ -453,9 +453,9 @@ Once published, your skill is:
 
 ---
 
-## Checklists
+### Checklists
 
-### Skill Creation Checklist
+#### Skill Creation Checklist
 
 - [ ] Skill domain identified (singular focus)
 - [ ] Authority source(s) identified and linked
@@ -465,7 +465,7 @@ Once published, your skill is:
 - [ ] Links validated (200 OK status)
 - [ ] Reviewed by 1 team member
 
-### Public Skill Checklist (before PR)
+#### Public Skill Checklist (before PR)
 
 - [ ] Above checklist complete
 - [ ] rules.json created (if 5+ rules)

@@ -1,8 +1,8 @@
-# cross-document-analyzer
+## cross-document-analyzer
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [document-accessibility-wizard](./document-accessibility-wizard.md) when auditing multiple documents at once. You do not need to invoke it directly.
 
-## What It Does
+### What It Does
 
 `cross-document-analyzer` receives aggregated scan findings from multiple document audits and does three things:
 
@@ -10,7 +10,7 @@
 2. **Severity scoring** - computes a weighted 0-100 accessibility risk score for each document and assigns an A-F grade
 3. **Remediation tracking** - when a baseline report is available, classifies every finding as Fixed, New, Persistent, or Regressed
 
-## When It Runs
+### When It Runs
 
 The `document-accessibility-wizard` calls this agent whenever a multi-document audit is in progress:
 
@@ -19,7 +19,7 @@ The `document-accessibility-wizard` calls this agent whenever a multi-document a
 - `compare-audits` prompt - when comparing two audit reports across time
 - `document-accessibility-wizard` Phase 4 export - when aggregating conformance data across a library of documents into a VPAT or ACR
 
-## Scoring Formula
+### Scoring Formula
 
 Scores and grades come from `skills/a11y-core/scripts/merge-findings.mjs`,
 which `render-report.mjs` runs for every report; the analyzer does not compute
@@ -35,7 +35,7 @@ score   = max(0, round(100 - (penalty / checks) x 20))
 
 Document checker levels (error, warning, tip) are mapped onto the canonical severities first (`kb-severity-mapping`); they are not scored directly.
 
-### Grade Table
+#### Grade Table
 
 Each score band, with its grade.
 
@@ -47,7 +47,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-## Pattern Detection
+### Pattern Detection
 
 The agent analyzes findings across all documents in the batch and classifies them:
 
@@ -57,13 +57,13 @@ The agent analyzes findings across all documents in the batch and classifies the
 
 The pattern summary in the audit report groups issues in this order: systemic -> folder-level -> isolated. This ordering matches remediation priority: fix what affects the most people first.
 
-## Template Analysis
+### Template Analysis
 
 If document metadata reveals shared templates (Word's `Template` property, PowerPoint slide master names), the agent groups documents by template and calculates the proportion of documents per template that share each failing rule.
 
 A "template-level fix" is flagged when the same rule fails across all documents sharing a template - this means fixing the template source will remediate all child documents automatically.
 
-## Remediation Tracking
+### Remediation Tracking
 
 When baseline report data is provided (by the `compare-audits` or `audit-changed-documents` prompts), every finding is classified:
 
@@ -80,7 +80,7 @@ Progress metrics computed:
 - Score: baseline average -> current average -> delta
 - Velocity: projected cycles to reach zero at current fix rate
 
-## Output Format
+### Output Format
 
 The agent returns a structured analysis ready for inclusion in the audit report markdown:
 
@@ -90,7 +90,7 @@ The agent returns a structured analysis ready for inclusion in the audit report 
 - Template analysis section (if templates detected)
 - Remediation progress summary (if baseline provided)
 
-## Connections
+### Connections
 
 Each component, with its role.
 

@@ -1,4 +1,4 @@
-# VPAT / ACR Template Generation
+## VPAT / ACR Template Generation
 
 A VPAT (Voluntary Product Accessibility Template) filled in for a product is an
 Accessibility Conformance Report (ACR). The current ITI template is
@@ -14,7 +14,7 @@ both working from the findings an audit produced:
   itself, in its report-and-export phase (Phase 4), when you choose "Export in
   compliance format".
 
-## What It Generates
+### What It Generates
 
 - Product name, version and evaluation date
 - The WCAG 2.2 Level A criteria (31) and Level AA criteria (24) in structured tables, for the edition requested
@@ -28,7 +28,7 @@ not evaluate it. Editions that follow WCAG 2.0 or 2.1 (such as 508) still list
 it; W3C's notes for 2.0 and 2.1 say it is treated as always satisfied for
 content in HTML or XML.
 
-## How to Use
+### How to Use
 
 ```text
 /web-accessibility-wizard I need to prepare for a VPAT assessment
@@ -41,7 +41,7 @@ pre-populated with findings; you can also invoke it directly after an audit:
 The document wizard asks which edition you want (WCAG, 508, EU or INT) and
 writes the ACR itself.
 
-## Integration with Agent Reviews
+### Integration with Agent Reviews
 
 1. Run `web-accessibility-wizard` or `document-accessibility-wizard` for a comprehensive audit
 2. The wizard writes its audit report with every finding

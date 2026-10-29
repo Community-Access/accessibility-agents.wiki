@@ -1,8 +1,8 @@
-# developer-hub - Developer Tools Command Center
+## developer-hub - Developer Tools Command Center
 
 > Your intelligent developer command center -- start here for any Python, wxPython, desktop app, accessibility tool building, desktop accessibility, or general software engineering task. Routes to specialist agents across the developer, web, and document accessibility teams. Scaffolds projects, debugs issues, reviews architecture, and manages builds.
 
-## When to Use It
+### When to Use It
 
 - Starting any Python or wxPython development task
 - Unsure which developer specialist you need
@@ -11,13 +11,13 @@
 - Building accessibility scanning tools or rule engines
 - Need coordination across multiple developer specialists
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not perform deep specialist work itself -- it routes to the right expert
 - Does not handle web accessibility auditing (routes to web-accessibility-wizard)
 - Does not handle document accessibility (routes to document-accessibility-wizard)
 
-## Team Members
+### Team Members
 
 Each agent, with its expertise.
 
@@ -29,7 +29,7 @@ Each agent, with its expertise.
 | [desktop-a11y-testing-coach](./desktop-a11y-testing-coach.md) | Screen reader testing, Accessibility Insights, automated UIA tests |
 | [a11y-tool-builder](./a11y-tool-builder.md) | Rule engines, document parsers, report generators, CLI/GUI scanners |
 
-## Example Prompts
+### Example Prompts
 
 - "Debug this crash in my wxPython app"
 - "Help me package my app with PyInstaller"
@@ -37,7 +37,7 @@ Each agent, with its expertise.
 - "Review my application architecture"
 - "Build an accessibility scanner for DOCX files"
 
-## Skills Used
+### Skills Used
 
 Each skill, with its purpose.
 
@@ -45,7 +45,7 @@ Each skill, with its purpose.
 |-------|---------|
 | [python-development](../knowledge-domains/python-development.md) | Python version reference, pyproject.toml patterns, PyInstaller modes, wxPython cheat sheets |
 
-## Related Agents
+### Related Agents
 
 - [web-accessibility-wizard](./web-accessibility-wizard.md) -- cross-team handoff for web content auditing
 - [document-accessibility-wizard](./document-accessibility-wizard.md) -- cross-team handoff for document auditing

@@ -1,14 +1,14 @@
-# Advanced Scanning Patterns
+## Advanced Scanning Patterns
 
 Patterns for background execution, isolated scanning contexts, and monorepo configurations when working with large document libraries.
 
-## Monorepo Customization Discovery (VS Code 1.112+)
+### Monorepo Customization Discovery (VS Code 1.112+)
 
-### The Problem
+#### The Problem
 
 In monorepo setups, developers often open a subfolder (e.g., `packages/frontend/`) rather than the repository root. Previously, VS Code only discovered agent customizations from the open workspace folder, meaning shared team configurations at the repo root were invisible.
 
-### The Solution
+#### The Solution
 
 VS Code 1.112 introduces `chat.useCustomizationsInParentRepositories`, which discovers customizations from parent folders up to the `.git` repository root.
 
@@ -21,7 +21,7 @@ VS Code 1.112 introduces `chat.useCustomizationsInParentRepositories`, which dis
 }
 ```
 
-### How It Works
+#### How It Works
 
 When enabled, VS Code walks up the folder hierarchy from each workspace folder until it finds a `.git` folder. All customizations found along this path are loaded:
 
@@ -32,7 +32,7 @@ When enabled, VS Code walks up the folder hierarchy from each workspace folder u
 - Agent skills: skill directories
 - Hooks: hook configuration files
 
-### Example Monorepo Structure
+#### Example Monorepo Structure
 
 ```text
 my-monorepo/                       # repo root (has .git folder)
@@ -57,7 +57,7 @@ If you open `packages/frontend/` in VS Code with the setting enabled, you get:
 - The frontend package's local customizations
 - ALL parent repo customizations (instructions, agents, prompts, skills)
 
-### Requirements
+#### Requirements
 
 For parent discovery to work:
 
@@ -65,7 +65,7 @@ For parent discovery to work:
 2. A parent folder must contain a `.git` folder
 3. The parent repository must be trusted (VS Code prompts for trust)
 
-### Recommended Monorepo Setup
+#### Recommended Monorepo Setup
 
 Accessibility Agents 7.x ships Agent Skills, not agent, prompt or instruction
 files. For a monorepo, either install the plugin (Chat: Install Plugin From
@@ -90,15 +90,15 @@ package folder inherit the root skills when parent-repository discovery is on.
 
 ---
 
-## Background Scanning
+### Background Scanning
 
-### When to Use Background Scanning
+#### When to Use Background Scanning
 
 - Document libraries with 50+ files where scanning takes several minutes
 - Scheduled nightly or weekly audit runs
 - CI/CD pipeline integration where scanning runs asynchronously
 
-### Claude Code: Background Task Pattern
+#### Claude Code: Background Task Pattern
 
 Claude Code spawns parallel subagents with the Agent tool (called Task before version 2.1.63). For background-style scanning:
 
@@ -118,7 +118,7 @@ Wait for all tasks to complete, then merge results.
 - Each task has its own context window but sees the same working directory
 - Progress reporting happens only when tasks complete
 
-### GitHub Copilot: Sub-Agent Pattern
+#### GitHub Copilot: Sub-Agent Pattern
 
 The `document-accessibility-wizard` router dispatches its specialists
 (`word-accessibility`, `excel-accessibility`, `powerpoint-accessibility`,
@@ -133,7 +133,7 @@ background execution.
 3. Process each type group as a batch
 4. Report progress after each group completes
 
-### CI/CD Background Pattern
+#### CI/CD Background Pattern
 
 For true background execution, use CI/CD pipelines:
 
@@ -158,15 +158,15 @@ jobs:
 
 This runs the scan in the background. Results are available as build artifacts.
 
-## Worktree Isolation
+### Worktree Isolation
 
-### When to Use Isolated Scanning
+#### When to Use Isolated Scanning
 
 - Scanning documents in a branch without switching your working directory
 - Running audits against a specific git tag or release
 - Comparing documents across branches
 
-### Git Worktree Pattern
+#### Git Worktree Pattern
 
 Use `git worktree` to create isolated copies for scanning without affecting your main working directory:
 
@@ -183,7 +183,7 @@ cd ..
 git worktree remove audit-workspace
 ```
 
-### Temp Directory Pattern
+#### Temp Directory Pattern
 
 For non-git scenarios or when you need a clean scanning environment:
 
@@ -212,7 +212,7 @@ cp docs/*.docx docs/*.xlsx docs/*.pptx docs/*.pdf "$SCAN_DIR/"
 rm -rf "$SCAN_DIR"
 ```
 
-### Branch Comparison Pattern
+#### Branch Comparison Pattern
 
 Compare document accessibility across branches:
 
@@ -233,9 +233,9 @@ cd ..
 git worktree remove compare-branch
 ```
 
-## Large Library Strategies
+### Large Library Strategies
 
-### Tiered Scanning
+#### Tiered Scanning
 
 For very large document libraries (500+ documents):
 
@@ -248,7 +248,7 @@ Re-scan the worst 20% with errors and warnings.
 **Tier 3 - Comprehensive (strict profile):**
 Full scan of high-priority or public-facing documents.
 
-### Incremental Scanning
+#### Incremental Scanning
 
 Rather than scanning the entire library each time:
 
@@ -257,7 +257,7 @@ Rather than scanning the entire library each time:
 3. Compare each delta scan against the baseline
 4. Run a full re-scan quarterly to catch configuration drift
 
-### Sampling Strategy
+#### Sampling Strategy
 
 For initial assessment of a large library:
 

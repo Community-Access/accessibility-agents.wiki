@@ -1,8 +1,8 @@
-# Playwright High-Impact Checks
+## Playwright High-Impact Checks
 
 This guide explains how to run high-impact accessibility checks using Playwright for rendered UI behavior that static linting cannot fully catch.
 
-## What This Adds
+### What This Adds
 
 The repository now includes:
 
@@ -12,7 +12,7 @@ The repository now includes:
   - `artifacts/playwright-high-impact.json`
   - `artifacts/playwright-high-impact-summary.md`
 
-## Why It Matters
+### Why It Matters
 
 High-impact checks focus on production risk signals:
 
@@ -23,9 +23,9 @@ High-impact checks focus on production risk signals:
 
 These are common causes of severe accessibility regressions that affect keyboard and screen reader users.
 
-## Workflow Usage
+### Workflow Usage
 
-### Pull Requests
+#### Pull Requests
 
 On pull requests that change web UI files (`html`, `jsx`, `tsx`, `vue`, `svelte`, `astro`, `css`, `scss`), the workflow runs automatically.
 
@@ -38,14 +38,14 @@ it passes when the checker reports the page as failing, with at least one
 critical axe violation and the keyboard trap, and fails if the checker stops
 catching them.
 
-### Manual Run
+#### Manual Run
 
 Use `workflow_dispatch` for a live URL. With a URL, the job is a real gate and fails on the conditions below:
 
 - `url` (optional): target URL
 - `min_impact` (optional): `critical|serious|moderate|minor` (default `serious`)
 
-## Local Run
+### Local Run
 
 From repository root:
 
@@ -59,7 +59,7 @@ node mcp-server/scripts/playwright-high-impact-check.mjs \
   --out-dir artifacts
 ```
 
-## Pass/Fail Logic
+### Pass/Fail Logic
 
 The script fails (exit 1) when any of the following are true:
 
@@ -69,7 +69,7 @@ The script fails (exit 1) when any of the following are true:
 
 Touch-target findings are always reported in artifacts and included in the summary.
 
-## CI Artifact Review
+### CI Artifact Review
 
 Always review `playwright-high-impact-summary.md` from workflow artifacts for:
 
@@ -78,7 +78,7 @@ Always review `playwright-high-impact-summary.md` from workflow artifacts for:
 - touch target counts
 - failure reasons
 
-## Recommended Team Policy
+### Recommended Team Policy
 
 - Keep `min_impact=serious` for default gating
 - Use `min_impact=critical` during gradual rollout if legacy debt is high

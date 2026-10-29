@@ -1,10 +1,10 @@
-# release-manager - GitHub Releases and Tags
+## release-manager - GitHub Releases and Tags
 
 > GitHub releases command center -- create, edit, and manage releases and their binary assets entirely from the editor. Bypasses the drag-and-drop asset upload and icon-only controls that are inaccessible to screen readers.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 Creating a GitHub release through the web UI means navigating a form with icon-only edit and delete buttons, a drag-and-drop asset upload zone with no keyboard alternative, and a rich text editor whose toolbar is announced as a flat list of unlabeled buttons. For screen reader users, uploading a build artifact or editing release notes after publish is an exercise in frustration.
 
@@ -21,9 +21,9 @@ Use release-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /release-manager create a release for v3.0.0
@@ -33,7 +33,7 @@ Use release-manager when:
 /release-manager list all releases for this repo
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /release-manager create release v3.0.0
@@ -42,7 +42,7 @@ Use release-manager when:
 /release-manager list releases
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub create a new release
@@ -51,7 +51,7 @@ Use release-manager when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -73,9 +73,9 @@ Use release-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Creating a Release
+#### Creating a Release
 
 1. **Tag identification:**
 
@@ -93,14 +93,14 @@ Use release-manager when:
 
 5. **Asset upload.** If you have build artifacts to attach, the agent uploads them and confirms each with filename and size.
 
-### Uploading Assets
+#### Uploading Assets
 
 1. You specify the file paths for the assets to upload
 2. The agent validates that the files exist and shows their sizes
 3. Each asset is uploaded to the release via the REST API
 4. The agent confirms each upload with the download URL
 
-### Promoting a Pre-Release
+#### Promoting a Pre-Release
 
 1. The agent finds the specified pre-release
 2. It shows the current state: tag, assets, download count
@@ -109,7 +109,7 @@ Use release-manager when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -124,7 +124,7 @@ Use release-manager when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -138,7 +138,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

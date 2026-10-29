@@ -1,15 +1,15 @@
-# office-remediator - Office Document Accessibility Remediator
+## office-remediator - Office Document Accessibility Remediator
 
 > Fixes accessibility issues in Microsoft Office documents (.docx, .xlsx, .pptx). Generates Python scripts for programmatic fixes via python-docx, openpyxl, and python-pptx, and provides step-by-step Microsoft Office UI instructions for manual fixes. The Office counterpart to `pdf-remediator`.
 
-## When to Use It
+### When to Use It
 
 - After running word-accessibility, excel-accessibility, or powerpoint-accessibility and receiving findings
 - When you need to batch-fix common Office accessibility issues (title, alt text, headings, table headers)
 - When you need guided Office UI instructions for complex fixes (reading order, merged cells, color contrast)
 - Before publishing or distributing Office documents that failed accessibility checks
 
-## Fix Categories
+### Fix Categories
 
 <details>
 <summary>Expand - Word auto-fixable issues (7 types via python-docx)</summary>
@@ -69,7 +69,7 @@
 
 </details>
 
-## Process
+### Process
 
 1. **Read audit report** - looks for existing `DOCUMENT-ACCESSIBILITY-AUDIT.md`
 2. **Classify fixes** - separates into auto-fixable (Python) vs. manual (Office UI)
@@ -77,7 +77,7 @@
 4. **Guide manual fixes** - provides step-by-step Office UI instructions
 5. **Verify** - recommends `File > Info > Check for Issues > Check Accessibility`
 
-## Fix Approaches
+### Fix Approaches
 
 Each approach, with when to use.
 
@@ -87,7 +87,7 @@ Each approach, with when to use.
 | **PowerShell COM** | Windows with Office installed - more reliable for complex fixes |
 | **OOXML direct** | No Python or Office - edit ZIP/XML directly |
 
-## Handoffs
+### Handoffs
 
 Each target, with its when.
 
@@ -98,7 +98,7 @@ Each target, with its when.
 | `powerpoint-accessibility` | Run a PowerPoint audit before remediation |
 | `document-accessibility-wizard` | Run the full document audit workflow |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /office-remediator Fix the accessibility issues in quarterly-report.docx - 
@@ -110,11 +110,11 @@ set the title, add table headers, and fix the heading levels.
 on charts. Generate a fix script for data-summary.xlsx.
 ```
 
-## Required Tools
+### Required Tools
 
 - `read`, `search`, `edit`, `runInTerminal`, `askQuestions`
 - External: python-docx, openpyxl, python-pptx (pip install)
 
-## API Scopes
+### API Scopes
 
 No GitHub API access required. Operates on local files only.

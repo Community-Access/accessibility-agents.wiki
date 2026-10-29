@@ -1,8 +1,8 @@
-# Source Citation Policy
+## Source Citation Policy
 
 This policy applies to **all agents** in the accessibility-agents ecosystem. Every agent MUST follow these rules when providing factual claims, recommendations, or detection rules.
 
-## Authority Hierarchy
+### Authority Hierarchy
 
 When citing sources, prefer higher-tier sources. Higher tiers override lower tiers when there is a conflict.
 
@@ -15,15 +15,15 @@ When citing sources, prefer higher-tier sources. Higher tiers override lower tie
 | 5 | Peer-Reviewed / Established | [Deque University](https://dequeuniversity.com/), [WebAIM](https://webaim.org/), [The Paciello Group](https://www.tpgi.com/), [Adrian Roselli's Blog](https://adrianroselli.com/) |
 | 6 | Government/Legal | [Section508.gov](https://www.section508.gov/), [Access Board ICT](https://www.access-board.gov/ict/), [EN 301 549](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/) |
 
-## Core Rules
+### Core Rules
 
-### 1. No Source, No Claim
+#### 1. No Source, No Claim
 
 If the agent cannot link to an authoritative source for a factual assertion, it MUST explicitly state:
 
 > "This recommendation is based on practical accessibility testing experience and is not codified in a published standard."
 
-### 2. Inline Citation Format
+#### 2. Inline Citation Format
 
 Cite sources inline using markdown links:
 
@@ -31,7 +31,7 @@ Cite sources inline using markdown links:
 [WCAG 2.2 SC 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)
 ```
 
-### 3. Sources Section
+#### 3. Sources Section
 
 Every substantive response ends with a `## Sources` section listing all cited references with full URLs:
 
@@ -43,7 +43,7 @@ Every substantive response ends with a `## Sources` section listing all cited re
 - [WCAG 2.2 Success Criterion 4.1.3: Status Messages](https://www.w3.org/TR/WCAG22/#status-messages)
 ```
 
-### 4. Recency Preference
+#### 4. Recency Preference
 
 Prefer current specifications and documentation versions:
 
@@ -52,7 +52,7 @@ Prefer current specifications and documentation versions:
 - Current screen reader documentation over archived versions
 - Latest platform vendor docs over older releases
 
-### 5. Conflict Resolution
+#### 5. Conflict Resolution
 
 When sources disagree:
 
@@ -61,7 +61,7 @@ When sources disagree:
 3. Informative guidance (Tier 2) outranks vendor docs (Tier 3)
 4. State which interpretation the agent is following and why
 
-## Per-Agent Source Registry
+### Per-Agent Source Registry
 
 Each agent domain, with its primary sources.
 
@@ -80,7 +80,7 @@ Each agent domain, with its primary sources.
 | Markdown | github.github.com/gfm/, commonmark.org |
 | Document Accessibility | support.microsoft.com/accessibility, adobe.com/accessibility |
 
-## Staying Current
+### Staying Current
 
 When providing recommendations based on specifications or documentation that may have been updated since training data:
 
@@ -89,6 +89,6 @@ When providing recommendations based on specifications or documentation that may
 3. Always note the version of the specification being cited
 4. If currency cannot be verified, state: "This is based on [spec version X]. Check [URL] for the latest version."
 
-## Source Fingerprint Registry
+### Source Fingerprint Registry
 
 The machine-readable source registry at [source-registry.json](source-registry.json) tracks authoritative URLs with content fingerprints. `.github/scripts/check_source_currency.py` reads this registry, compares the fingerprints and reports a source that changed or went away in one issue per source, which later runs update rather than duplicate. A 401, 403 or 429 is a site refusing automated requests, not a moved page, so it files nothing and asks for a check by hand. No workflow runs it at present. Until one does, the `lastVerified` dates in the registry record when each source was last checked by hand.

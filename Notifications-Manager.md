@@ -1,10 +1,10 @@
-# notifications-manager - Notification Inbox Management
+## notifications-manager - Notification Inbox Management
 
 > GitHub notifications command center -- read, filter, triage, and manage notifications entirely from the editor. Bypasses the hover-dependent, swipe-gesture notification inbox that is largely inaccessible to screen readers.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 GitHub's notification inbox relies on hover-to-reveal action buttons, swipe gestures on mobile, and tiny icon controls that are announced as unlabeled buttons by screen readers. Filtering by reason, repository, or type requires navigating a sidebar that is difficult to discover and operate without a mouse.
 
@@ -21,9 +21,9 @@ Use notifications-manager when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /notifications-manager show my unread notifications
@@ -33,7 +33,7 @@ Use notifications-manager when:
 /notifications-manager what repos am I watching?
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /notifications-manager show unread
@@ -42,7 +42,7 @@ Use notifications-manager when:
 /notifications-manager list watched repos
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub show my notifications
@@ -51,7 +51,7 @@ Use notifications-manager when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -73,9 +73,9 @@ Use notifications-manager when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Morning Notification Triage
+#### Morning Notification Triage
 
 1. **Inbox overview:**
 
@@ -93,14 +93,14 @@ Use notifications-manager when:
 
 5. **Bulk cleanup.** After triage, the agent can mark all remaining subscribed notifications as read in one command.
 
-### Managing Watch Settings
+#### Managing Watch Settings
 
 1. The agent lists all repositories you are currently watching
 2. You can filter by organization to find noisy repos
 3. Unwatch repositories you no longer need notifications from
 4. The agent confirms each change and shows updated watch status
 
-### Unsubscribing from a Thread
+#### Unsubscribing from a Thread
 
 1. You identify the noisy thread by notification title or number
 2. The agent shows the thread details for confirmation
@@ -109,7 +109,7 @@ Use notifications-manager when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -124,7 +124,7 @@ Use notifications-manager when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -138,7 +138,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

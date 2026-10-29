@@ -1,10 +1,10 @@
-# The first real audit, September 2026
+## The first real audit, September 2026
 
 The top item on the 7.0 roadmap was to run one audit end to end before building
 anything else, on the grounds that the findings pipeline had passed its
 self-tests but had never seen real output. This is what happened.
 
-## What was audited
+### What was audited
 
 `example/` is a shop page with 49 accessibility defects planted on purpose,
 each marked with an `ISSUE` comment. That makes it the one target where recall
@@ -17,7 +17,7 @@ writes a line map beside the copy.
 Nine specialists ran in parallel against the stripped page, dispatched with the
 pointer prompt from the dispatch contract, each asked to return only JSON.
 
-## What worked
+### What worked
 
 Every stage of the pipeline ran on real output, with these results.
 
@@ -38,9 +38,9 @@ The specialists also returned about 100 findings beyond the key. The fixture's
 comments are not an exhaustive list of what is wrong with the page, so most of
 those are real.
 
-## What broke
+### What broke
 
-### The merge was not deduplicating
+#### The merge was not deduplicating
 
 The important one. The merge keyed on rule identifier plus location, and every
 specialist invents its own rule namespace. Nine specialists produced 141
@@ -70,7 +70,7 @@ Result on the same data: 141 findings become 103, with 27 clusters merged.
 Eight tests in the findings contract hold the behaviour, including the case
 that must not merge.
 
-### The recall grader was wrong
+#### The recall grader was wrong
 
 The first grader reported 86 percent and named seven misses. All seven had been
 found. It compared findings numbered against the stripped copy with an answer
@@ -85,7 +85,7 @@ The grader is still approximate. It reported 45 of 49 on the final run; the
 remaining four were confirmed by hand. It is a sanity check, not a measurement
 to defend.
 
-## What this says about the package
+### What this says about the package
 
 The infrastructure held. Nine parallel dispatches, schema validation, scoring,
 rendering and delta all worked first time on real output, and the generated
@@ -94,7 +94,7 @@ report passes the standards this project enforces on other people.
 The defect was in the part that had only ever been tested against data written
 to test it. One real run found it in twenty minutes.
 
-## Reproducing
+### Reproducing
 
 ```bash
 node scripts/audit-fixture.mjs /tmp/audit-run
@@ -105,7 +105,7 @@ node skills/a11y-core/scripts/render-report.mjs /tmp/audit-run/findings/*.json \
   --template web --out WEB-ACCESSIBILITY-AUDIT.md
 ```
 
-## What is still not proven
+### What is still not proven
 
 A fixture is a page someone built to be broken. Its defects are the ones the
 author thought of, planted where a reader would look. A real site fails in

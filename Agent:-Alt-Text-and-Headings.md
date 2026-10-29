@@ -1,8 +1,8 @@
-# alt-text-headings - Alt Text, SVGs, Headings, and Landmarks
+## alt-text-headings - Alt Text, SVGs, Headings, and Landmarks
 
 > Manages alternative text for images, SVG accessibility, icon handling, heading hierarchy, landmark regions, page titles, and language attributes. Can visually analyze images and compare them against their existing alt text to determine if the description is accurate.
 
-## When to Use It
+### When to Use It
 
 - Any page with images, photos, or illustrations
 - SVG icons or inline SVGs
@@ -12,7 +12,7 @@
 - Document language attributes
 - Charts and infographics
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 12 image, heading, and landmark issues detected</summary>
@@ -31,16 +31,16 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Interactive behavior (aria-specialist, keyboard-navigator), form content (forms-specialist), or color/contrast of images (contrast-master).
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /alt-text-headings audit all images and heading structure
@@ -49,7 +49,7 @@ Interactive behavior (aria-specialist, keyboard-navigator), form content (forms-
 /alt-text-headings check landmark structure on the homepage
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /alt-text-headings check alt text on all images in this page
@@ -59,7 +59,7 @@ Interactive behavior (aria-specialist, keyboard-navigator), form content (forms-
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

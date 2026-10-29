@@ -1,8 +1,8 @@
-# web-issue-fixer
+## web-issue-fixer
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [web-accessibility-wizard](./web-accessibility-wizard.md) and the accessibility-lead team during fix workflows. You do not need to invoke it directly - use the `fix-web-issues` prompt instead.
 
-## What It Does
+### What It Does
 
 `web-issue-fixer` applies accessibility fixes directly to web source code. It receives a list of issues with file paths and line numbers, determines which fixes are safe to apply automatically and which require human judgment, and generates framework-correct code for the detected stack.
 
@@ -11,7 +11,7 @@ It handles two categories of work:
 1. **Auto-fixable issues** - deterministic, low-risk fixes applied immediately (missing `alt`, missing `lang`, positive `tabindex`, etc.)
 2. **Human-judgment issues** - fixes that depend on context only the developer knows (alt text content, heading hierarchy restructuring, link text rewriting)
 
-## When It Runs
+### When It Runs
 
 This agent is called by:
 
@@ -19,7 +19,7 @@ This agent is called by:
 - `audit-web-page` prompt - when "apply auto-fixable issues" is selected after an audit
 - The web-accessibility-wizard during interactive fix mode
 
-## Auto-Fixable Issues
+### Auto-Fixable Issues
 
 These fixes are applied without asking. They are deterministic and have no risk of breaking functionality or changing behavior:
 
@@ -37,7 +37,7 @@ These fixes are applied without asking. They are deterministic and have no risk 
 | `<th>` without `scope` | Add `scope="col"` or `scope="row"` |
 | `<button>` without `type` | Add `type="button"` |
 
-## Human-Judgment Issues
+### Human-Judgment Issues
 
 These are shown to the user with a suggested fix, but applied only after approval:
 
@@ -50,7 +50,7 @@ These are shown to the user with a suggested fix, but applied only after approva
 | Live region placement and politeness level | Depends on UX intent for the notification |
 | Color/contrast changes | May conflict with brand color guidelines |
 
-## Framework Detection and Syntax
+### Framework Detection and Syntax
 
 The agent detects the framework from the file extension, syntax, and imports, then generates fixes using correct syntax for that stack:
 
@@ -64,7 +64,7 @@ The agent detects the framework from the file extension, syntax, and imports, th
 
 Getting this wrong (e.g., writing `htmlFor` in a Vue file) would introduce syntax errors. The detection step is checked before any edit is applied.
 
-## Fix Workflow
+### Fix Workflow
 
 For each issue in the list:
 
@@ -75,7 +75,7 @@ For each issue in the list:
 5. If human-judgment: show the before/after diff and wait for approval
 6. After all fixes: re-run axe-core (if available) to verify the issue is resolved
 
-## Output Format
+### Output Format
 
 Each applied fix is reported as:
 
@@ -96,7 +96,7 @@ Fix #2: label - Missing label for input
 
 After all fixes, a summary shows total auto-fixed, total awaiting approval, and total skipped with reasons.
 
-## Connections
+### Connections
 
 Each component, with its role.
 

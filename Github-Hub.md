@@ -1,10 +1,10 @@
-# github-hub - The GitHub Workflow Orchestrator
+## github-hub - The GitHub Workflow Orchestrator
 
 > Your intelligent front door to every GitHub agent. Describe what you want in plain English - however vague - and GitHub Hub discovers your repositories, understands your intent, and hands you off to exactly the right specialist with context already loaded. You never need to know which agent to call.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 GitHub Hub is the entry point for all GitHub workflow operations. Its job is not to do GitHub work itself; its job is to understand *what you want*, help you *identify where to do it*, and then seamlessly route you to the right specialist so you land in context with zero friction.
 
@@ -20,15 +20,15 @@ Use GitHub Hub when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 1. Open Copilot Chat: `Ctrl+Shift+I` (Windows) or `Cmd+Shift+I` (macOS)
 2. Type `/github-hub` followed by your request, or just `/github-hub` alone
 3. The agent greets you, discovers your repos, and gets to work
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /github-hub what needs my attention today?
@@ -40,7 +40,7 @@ You can also trigger it with a slash command from any conversation by typing `/g
 
 ---
 
-## Language That Works
+### Language That Works
 
 GitHub Hub is built to understand plain English at every level of specificity. You do not need exact commands. Here are the kinds of phrases it understands perfectly:
 
@@ -65,9 +65,9 @@ GitHub Hub is built to understand plain English at every level of specificity. Y
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### First Invocation
+#### First Invocation
 
 When you first invoke `/github-hub` (with or without a message), this is what happens:
 
@@ -93,13 +93,13 @@ Once you pick a repo or org, the agent locks that context for the entire session
 **Step 5 - Handoff.**
 When routing to a specialist, GitHub Hub passes the full context (repo, org, user, what you said, what it found) so the specialist agent starts with everything it needs.
 
-### Returning Invocations
+#### Returning Invocations
 
 If you have already established context in the session, GitHub Hub resumes without re-discovery. It acts more like a quick menu: "What do you want to do next with `community-access/accessibility-agents`?"
 
 ---
 
-## Core Capabilities
+### Core Capabilities
 
 **Repository and Organization Discovery**
 Shows all repos you own, have access to, or have recently interacted with. Can filter to a specific org, show starred repos, or scope to just the workspace repo. Detects org context from the opened project automatically.
@@ -118,12 +118,12 @@ After completing work in one agent, GitHub Hub can bring you back and route you 
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Starting Fresh
+#### Starting Fresh
 
 ```text
 /github-hub
@@ -133,7 +133,7 @@ After completing work in one agent, GitHub Hub can bring you back and route you 
 /github-hub what's going on with my projects?
 ```
 
-### Specific Routing
+#### Specific Routing
 
 ```text
 /github-hub review the PR I got assigned this morning
@@ -146,7 +146,7 @@ After completing work in one agent, GitHub Hub can bring you back and route you 
 /github-hub scaffold a new repository for my API service
 ```
 
-### Exploratory Queries
+#### Exploratory Queries
 
 ```text
 /github-hub what should I work on first?
@@ -160,7 +160,7 @@ After completing work in one agent, GitHub Hub can bring you back and route you 
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 GitHub Hub connects to every specialist in the GitHub Workflow team:
 
@@ -190,7 +190,7 @@ GitHub Hub connects to every specialist in the GitHub Workflow team:
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -205,7 +205,7 @@ GitHub Hub connects to every specialist in the GitHub Workflow team:
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

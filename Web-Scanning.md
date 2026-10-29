@@ -1,8 +1,8 @@
-# web-scanning Skill
+## web-scanning Skill
 
 > Web content discovery, URL crawling, and page inventory for accessibility audits. Covers supported audit methods (runtime vs. code review), axe-core CLI commands and tag reference, screenshot capture, page discovery modes (sitemap and link-based crawling), framework detection from workspace files, source code file patterns, and the `.a11y-web-config.json` configuration schema.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -11,7 +11,7 @@ Each agent, with its why.
 | [web-accessibility-wizard](../skills/web-accessibility-wizard.md) | Page scanning, URL crawling, audit orchestration |
 | [cross-page-analyzer](../skills/cross-page-analyzer.md) | Page inventory and cross-page pattern detection |
 
-## Supported Audit Methods
+### Supported Audit Methods
 
 Each method, with tool and when to use.
 
@@ -23,7 +23,7 @@ Each method, with tool and when to use.
 
 Issues found by **both** axe-core and code review are automatically upgraded to **high confidence**.
 
-## axe-core CLI Commands
+### axe-core CLI Commands
 
 ```bash
 # Single page - WCAG 2.2 AA
@@ -39,7 +39,7 @@ npx @axe-core/cli <URL1> <URL2> <URL3> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wc
 npx @axe-core/cli <URL> --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --chrome-options="no-sandbox"
 ```
 
-### Tag Reference
+#### Tag Reference
 
 Each tag, with its standard.
 
@@ -52,7 +52,7 @@ Each tag, with its standard.
 | `wcag22aa` | WCAG 2.2 Level AA (in axe-core 4.14, only `target-size`; it runs only when this tag is listed) |
 | `best-practice` | Best practices (not required by WCAG) |
 
-## Screenshot Capture
+### Screenshot Capture
 
 ```bash
 # Full-page screenshot
@@ -65,9 +65,9 @@ npx capture-website-cli "<URL>" --output="screenshots/<page>.png" --full-page --
 npx capture-website-cli "<URL>" --output="screenshots/<page>-mobile.png" --full-page --width=375 --height=812
 ```
 
-## Page Discovery
+### Page Discovery
 
-### Crawl Depth Modes
+#### Crawl Depth Modes
 
 Each mode, with its behavior and cap.
 
@@ -77,13 +77,13 @@ Each mode, with its behavior and cap.
 | Key pages | User-provided list | User-defined |
 | Full site crawl | Follow internal links | 50 (default) |
 
-### Sitemap-based Discovery
+#### Sitemap-based Discovery
 
 ```bash
 curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
 ```
 
-### Link-based Crawling Rules
+#### Link-based Crawling Rules
 
 - Follow same-domain links only
 - Skip `#`, `mailto:`, `tel:`, `javascript:`, file downloads
@@ -91,7 +91,7 @@ curl -s <BASE_URL>/sitemap.xml | grep -oP '<loc>\K[^<]+' | head -50
 - Track visited URLs to avoid duplicates
 - Cap at 50 pages unless overridden
 
-## Framework Detection
+### Framework Detection
 
 Each indicator, with its framework.
 
@@ -107,7 +107,7 @@ Each indicator, with its framework.
 | `.svelte` files present | Svelte |
 | Only `.html` files | Vanilla HTML |
 
-## Source Code File Patterns
+### Source Code File Patterns
 
 ```text
 **/*.html
@@ -117,7 +117,7 @@ Each indicator, with its framework.
 **/*.css, **/*.scss, **/*.less, **/*.module.css
 ```
 
-## Scan Configuration - `.a11y-web-config.json`
+### Scan Configuration - `.a11y-web-config.json`
 
 ```json
 {
@@ -135,7 +135,7 @@ Each indicator, with its framework.
 }
 ```
 
-### Scan Profiles
+#### Scan Profiles
 
 Each profile, with its thoroughness.
 
@@ -145,6 +145,6 @@ Each profile, with its thoroughness.
 | Standard | Errors and warnings (all phases 1-9) |
 | Deep | All severities including animation, cognitive, and touch |
 
-## Skill Location
+### Skill Location
 
 `skills/kb-web-scanning/SKILL.md`

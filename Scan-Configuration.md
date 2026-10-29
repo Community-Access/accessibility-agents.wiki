@@ -1,8 +1,8 @@
-# Scan Configuration
+## Scan Configuration
 
 Both Office and PDF scanning tools support project-level configuration files that control which rules are enforced.
 
-## Office Configuration
+### Office Configuration
 
 **File:** `.a11y-office-config.json`
 
@@ -31,7 +31,7 @@ Both Office and PDF scanning tools support project-level configuration files tha
 
 </details>
 
-## PDF Configuration
+### PDF Configuration
 
 **File:** `.a11y-pdf-config.json`
 
@@ -51,7 +51,7 @@ Both Office and PDF scanning tools support project-level configuration files tha
 
 Both config files are searched upward from the scanned file's directory. Use the `office-scan-config` and `pdf-scan-config` agents to generate configurations interactively.
 
-## Preset Profiles
+### Preset Profiles
 
 <details>
 <summary>Expand preset profile descriptions</summary>

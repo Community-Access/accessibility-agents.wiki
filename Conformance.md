@@ -1,4 +1,4 @@
-# Modernization conformance
+## Modernization conformance
 
 What this package conforms to, which clause of which specification says so, the
 tool that proves it, and what a failure would cost a person.
@@ -17,7 +17,7 @@ the 2026-09-21 run covered all three. Counts re-measured on 2026-10-27 or
 
 ---
 
-## 1. The standards
+### 1. The standards
 
 Each row names the specification, the part of the package it governs, and the
 tool that checks conformance rather than asserting it.
@@ -31,7 +31,7 @@ tool that checks conformance rather than asserting it.
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | every criterion a finding cites | `test-findings-contract.mjs` against `wcag22-criteria.json` |
 | [JSON Schema 2020-12](https://json-schema.org/draft/2020-12/schema) | `findings.schema.json` | `test-findings-contract.mjs` |
 
-### Client documentation this package is built against
+#### Client documentation this package is built against
 
 - Claude Code skills and hooks: <https://code.claude.com/docs/en/skills>
 - Codex skills, plugins, subagents and hooks: <https://learn.chatgpt.com/docs/build-skills>
@@ -41,7 +41,7 @@ tool that checks conformance rather than asserting it.
 
 ---
 
-## 2. The one deviation, stated plainly
+### 2. The one deviation, stated plainly
 
 The Agent Skills specification defines six frontmatter fields: `name`,
 `description`, `license`, `compatibility`, `metadata` and `allowed-tools`. It
@@ -76,7 +76,7 @@ failures                0
 
 ---
 
-## 3. The gates
+### 3. The gates
 
 Eighteen gates. Each says what it proves in terms of what breaks without it. The first seventeen passed on 2026-10-28 (the live gate on Claude Code only); the source currency checker gate was added the same day.
 
@@ -101,7 +101,7 @@ Eighteen gates. Each says what it proves in terms of what breaks without it. The
 | Dependency advisories | the npm advisory database | Shipping a known-vulnerable dependency to every user |
 | Live client session | what Claude Code, Codex and Copilot actually load | The whole cost reduction resting on a field a client might ignore |
 
-### Reproducing any one of them
+#### Reproducing any one of them
 
 ```bash
 npm run verify:spec         # Agent Skills specification
@@ -123,9 +123,9 @@ node --test hooks/guard.test.mjs   # enforcement gate, 51 tests (2026-10-28)
 
 ---
 
-## 4. Measured results
+### 4. Measured results
 
-### Always-on context cost, per client
+#### Always-on context cost, per client
 
 What the package costs before the user has said anything. Measured by
 `skills/a11y-core/scripts/measure-context.mjs`, which reports the same number
@@ -143,7 +143,7 @@ Codex used to cost more because it listed every skill without an
 `allow_implicit_invocation: false`, so Codex lists the six routers like the
 other clients.
 
-### Dispatch cost
+#### Dispatch cost
 
 What a router pays to send one specialist to work.
 
@@ -154,7 +154,7 @@ What a router pays to send one specialist to work.
 Before, a router read a specialist's body into its own context and pasted it
 into the prompt, paying for it twice. Now it sends the skill's name.
 
-### The package
+#### The package
 
 Each measure, with its value.
 
@@ -171,7 +171,7 @@ The hook previously injected roughly 570 tokens on every prompt. Over a
 forty-turn session that was 22,000 tokens repeating something the model read
 the first time.
 
-### Duplication removed
+#### Duplication removed
 
 Each before, with its after.
 
@@ -184,7 +184,7 @@ Each before, with its after.
 
 ---
 
-## 5. The MCP tool surface
+### 5. The MCP tool surface
 
 Verified by connecting a real client over stdio, not by reading the source.
 
@@ -215,7 +215,7 @@ Reproduce: `npm run probe:mcp`
 
 ---
 
-## 6. Defects found and fixed during the work
+### 6. Defects found and fixed during the work
 
 Every one of these was found by a tool, not by reading. They are listed because
 a modernization that found nothing was not looking.
@@ -233,7 +233,7 @@ a modernization that found nothing was not looking.
 | Build output gated as if it were a user interface | `guard.test.mjs` | 1 class |
 | A linter rule demanding markdown that does not render | markdown linter tests | 1, worth 939 false warnings |
 
-### The linter rule, in detail
+#### The linter rule, in detail
 
 `md-table-desc` checked only the line immediately above a table, so the only way
 to satisfy it was to delete the blank line between the description and the
@@ -245,7 +245,7 @@ behaviour in place.
 
 ---
 
-## 7. Verified in a running client
+### 7. Verified in a running client
 
 Every other gate reads files. This one loads the package into real client
 sessions and measures what each client does with it. It measures Claude Code
@@ -277,7 +277,7 @@ Reproduce: `npm run verify:live`
 
 ---
 
-## 8. Nothing known is left open
+### 8. Nothing known is left open
 
 The two items this document previously listed as open are closed.
 
@@ -304,7 +304,7 @@ history is still close at hand.
 
 ---
 
-## 9. Reproducing the numbers in this document
+### 9. Reproducing the numbers in this document
 
 ```bash
 npm install                                    # the validation toolchain

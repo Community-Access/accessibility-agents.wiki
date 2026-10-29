@@ -1,15 +1,15 @@
-# excel-accessibility - Microsoft Excel (XLSX) Accessibility
+## excel-accessibility - Microsoft Excel (XLSX) Accessibility
 
 > Scans Microsoft Excel spreadsheets for accessibility issues. Uses the `scan_office_document` MCP tool to parse XLSX files and check for sheet naming, table structure, merged cells, chart alt text, input messages on data-entry cells, and defined names.
 
-## When to Use It
+### When to Use It
 
 - Reviewing spreadsheets before publishing or sharing
 - Checking budget/data templates for accessibility
 - Auditing XLSX files that will be distributed externally
 - Preparing spreadsheets for users who rely on screen readers
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 10 Excel accessibility rules (XLSX-E001 - XLSX-W004)</summary>
@@ -29,7 +29,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -42,7 +42,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code (terminal):**
 
@@ -63,7 +63,7 @@
 
 **Via document-accessibility-wizard:** For large collections of spreadsheets, the wizard handles inventory, scanning, and cross-document analysis automatically.
 
-## Step-by-Step: What a Scan Session Looks Like
+### Step-by-Step: What a Scan Session Looks Like
 
 **You say:**
 
@@ -96,9 +96,9 @@ Screen readers announce the tab name when a user navigates between sheets.
 
 5. **Presents score, grade, and next steps.**
 
-## Understanding Your Results
+### Understanding Your Results
 
-### Score Interpretation
+#### Score Interpretation
 
 The score and grade come from the report renderer (`skills/a11y-core/scripts/merge-findings.mjs`), after document checker levels are mapped to the canonical severities. A score is not a conformance claim.
 
@@ -112,7 +112,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-### What to Fix First
+#### What to Fix First
 
 1. **XLSX-E001** (Default sheet names) - Every tab named "Sheet1" is navigation deadweight. Screen reader users cycle through tabs by name.
 2. **XLSX-E003** (Merged cells in data regions) - Merged cells destroy the column/row header mapping that screen readers depend on. This is the single most damaging Excel anti-pattern.
@@ -120,11 +120,11 @@ Each score band, with its grade.
 4. **XLSX-E006** (Charts without alt text) - Charts are opaque to screen readers when alt text is absent. A brief description of the trend or key takeaway is sufficient.
 5. **XLSX-W001** (Blank cells in data ranges) - Blank cells can interrupt screen reader table navigation, making it unclear whether the data region continues.
 
-### A Note on Merged Cells
+#### A Note on Merged Cells
 
 Merged cells (XLSX-E003) are the hardest Excel accessibility issue to fix because the merge is often intentional for aesthetic spacing in headers or labels. The accessible alternative is to use "Center Across Selection" instead of Merge Cells for visual spanning without breaking the data grid. For data regions, avoid merging entirely.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

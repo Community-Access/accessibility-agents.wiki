@@ -1,4 +1,4 @@
-# Hooks, by client
+## Hooks, by client
 
 There is no hook standard. Each client exposes lifecycle events under its own
 names, with its own payload shape and its own manifest format. This package
@@ -6,7 +6,7 @@ handles that with one script and a thin manifest per client, and this page
 records exactly what each client provides and what the package wires, so the
 gate's coverage is a documented fact rather than an assumption.
 
-## The five behaviours and where each client fires them
+### The five behaviours and where each client fires them
 
 The table maps every behaviour in `hooks/guard.mjs` to the event that triggers
 it in this package's manifests. A dash means the package wires no event for
@@ -76,7 +76,7 @@ than completion. The guard reads the tool from `toolCall.name` and
 finalize step is wired, because the output format of Antigravity's Stop hook is
 not documented. The manifest is tested against the payloads Antigravity documents, not yet in a live Antigravity session.
 
-## What that means for enforcement
+### What that means for enforcement
 
 **Claude Code and Codex** get the full gate: an edit is refused before review,
 a turn cannot end with an unreviewed edit, and a wizard survives compaction.
@@ -99,7 +99,7 @@ meets, and it is stated here rather than papered over.
 
 **Antigravity** gets the edit gate, opened when the lead's skill file is read, but no finalize step and no compaction persistence. This is tested against the payloads Antigravity documents, not yet in a live Antigravity session.
 
-## Manifest formats
+### Manifest formats
 
 Each client wants its manifest in a different shape. The script is the same;
 only the wrapper differs.
@@ -117,7 +117,7 @@ The script emits every client's output field at once. A client reads the key
 it knows and ignores the rest, and the exit code carries the decision for a
 client that reads nothing.
 
-## Sessions
+### Sessions
 
 Codex reports a subagent's completion under a child session or parent thread
 identifier that differs from the one the edit hook sees. The script treats
@@ -125,14 +125,14 @@ every identifier a payload carries as an alias of one session, which is what
 makes a completed review visible to the gate. One session still cannot open
 another's gate; the test suite checks both.
 
-## Costs
+### Costs
 
 The reminder is injected once per session, capped at sixty words, about 87
 tokens. It used to be about 570 tokens on every prompt; over a forty-turn
 session that alone was 22,000 tokens. The refusal is capped at forty words and
 names the next action.
 
-## What is checked
+### What is checked
 
 Live, in Claude Code (October 2026): the gate opens after `accessibility-lead`
 runs through the Skill tool, and still blocks an edit made without it.
@@ -148,7 +148,7 @@ a stop hook, so it cannot loop; persist and detect report the event that fired
 them; persist round-trips state; malformed input and unknown behaviours are
 ignored rather than fatal.
 
-## Sources
+### Sources
 
 - Claude Code hooks: <https://code.claude.com/docs/en/hooks>
 - Codex hooks: <https://learn.chatgpt.com/docs/hooks>

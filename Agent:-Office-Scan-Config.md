@@ -1,15 +1,15 @@
-# office-scan-config - Office Scan Configuration
+## office-scan-config - Office Scan Configuration
 
 > Manages `.a11y-office-config.json` configuration files that control which rules the `scan_office_document` MCP tool enforces. Supports per-format rule enabling/disabling, severity filters, and three preset profiles.
 
-## When to Use It
+### When to Use It
 
 - Setting up scanning rules for a project's Office documents
 - Creating a baseline configuration for a team
 - Adjusting scan strictness (e.g., ignoring tips, only showing errors)
 - Applying a preset profile (strict, moderate, or minimal)
 
-## Preset Profiles
+### Preset Profiles
 
 <details>
 <summary>Expand profile descriptions</summary>
@@ -22,7 +22,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -35,7 +35,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -54,7 +54,7 @@
 
 **Via VS Code tasks:** Use the built-in task `A11y: Init Office Scan Config (Moderate)` from the task runner to copy the moderate template to your project root as `.a11y-office-config.json`.
 
-## Step-by-Step: Configuring Your First Scan
+### Step-by-Step: Configuring Your First Scan
 
 If you are setting up Office document accessibility scanning for the first time, here is the recommended path:
 
@@ -85,7 +85,7 @@ For documents that will be submitted to government procurement or published exte
 /office-scan-config switch to strict profile
 ```
 
-## The Configuration File
+### The Configuration File
 
 `.a11y-office-config.json` controls which rules run and at what threshold. Here is a complete annotated example:
 
@@ -152,7 +152,7 @@ To disable a rule, set `"enabled": false`. To change a rule from error to warnin
 
 </details>
 
-## When to Override Defaults
+### When to Override Defaults
 
 Each situation, with its recommended override.
 
@@ -165,7 +165,7 @@ Each situation, with its recommended override.
 | Presentations where speaker notes are not yet written | Disable PPTX-W004 until content is ready |
 | CI/CD gate with zero-tolerance policy | Use strict profile + fail build on any error |
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

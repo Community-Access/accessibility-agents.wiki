@@ -1,4 +1,4 @@
-# Accessibility Resources
+## Accessibility Resources
 
 Materials from Accessibility Agents' own accessibility work that other
 projects can reuse. Each entry says what problem it solves, what you need to
@@ -17,7 +17,7 @@ This page lists what the project uses on itself. The package's skills, which
 help other projects with their own accessibility, are listed in the
 [skills catalog](../reference/skills/README.md).
 
-## Core-flow tests for a project with no graphical interface
+### Core-flow tests for a project with no graphical interface
 
 [docs/accessibility/accessibility-testing.md](accessibility-testing.md)
 
@@ -34,7 +34,7 @@ help other projects with their own accessibility, are listed in the
 - **When it does not apply:** a web or desktop app with its own interface,
   which needs the framework's original checks in full.
 
-## Markdown accessibility linter
+### Markdown accessibility linter
 
 [.github/scripts/markdown-a11y-lint.mjs](../../.github/scripts/markdown-a11y-lint.mjs)
 
@@ -50,7 +50,7 @@ help other projects with their own accessibility, are listed in the
 - **When it does not apply:** documentation written in another format, such as
   reStructuredText or AsciiDoc.
 
-## Accessibility issue form
+### Accessibility issue form
 
 [.github/ISSUE_TEMPLATE/accessibility.yml](../../.github/ISSUE_TEMPLATE/accessibility.yml)
 
@@ -65,7 +65,7 @@ help other projects with their own accessibility, are listed in the
 - **Limits:** GitHub issue forms need a GitHub account; the email route is the
   alternative.
 
-## Pull request accessibility checklist
+### Pull request accessibility checklist
 
 [.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md)
 
@@ -77,7 +77,7 @@ help other projects with their own accessibility, are listed in the
   contributor expectations.
 - **Limits:** a ticked box is a statement, not a test; review still matters.
 
-## Monthly accessibility review workflow
+### Monthly accessibility review workflow
 
 [.github/workflows/accessibility-review.yml](../../.github/workflows/accessibility-review.yml)
 
@@ -90,7 +90,7 @@ help other projects with their own accessibility, are listed in the
   label.
 - **Limits:** it writes the reminder, not the review.
 
-## The Open Source Accessibility Framework skills
+### The Open Source Accessibility Framework skills
 
 `skills/osaf-foundational`, `skills/osaf-workflow`, `skills/osaf-testing`,
 `skills/osaf-community` and `skills/kb-open-source-accessibility-framework`,
@@ -107,7 +107,7 @@ described in [docs/standards/osaf.md](../standards/osaf.md)
 - **Limits:** they prepare and draft; a maintainer still decides, posts and
   checks off the tracking issue.
 
-## Records worth copying
+### Records worth copying
 
 - [The framework record](accessibility-framework.md): one row per action
   with status and evidence, plus a collaboration tools review, a response

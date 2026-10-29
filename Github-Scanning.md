@@ -1,8 +1,8 @@
-# github-scanning Skill
+## github-scanning Skill
 
 > GitHub data collection patterns for workflow agents. Covers search query construction by intent, date range handling, repository scope narrowing, preferences.md integration, cross-repo intelligence, parallel stream collection model, and auto-recovery for empty results.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -15,9 +15,9 @@ Each agent, with its why.
 | [analytics](../skills/analytics.md) | Repository-level data collection |
 | [insiders-a11y-tracker](../skills/insiders-a11y-tracker.md) | Accessibility commit and release tracking |
 
-## Search Query Patterns by Intent
+### Search Query Patterns by Intent
 
-### Issues
+#### Issues
 
 Each intent, with its query pattern.
 
@@ -30,7 +30,7 @@ Each intent, with its query pattern.
 | Org-wide | `org:ORGNAME is:open` |
 | Closed (for recap) | `is:closed author:USERNAME` |
 
-### Pull Requests
+#### Pull Requests
 
 Each intent, with its query pattern.
 
@@ -41,7 +41,7 @@ Each intent, with its query pattern.
 | You reviewed, check updates | `reviewed-by:USERNAME state:open` |
 | Org-wide | `org:ORGNAME state:open` |
 
-### Date Range Handling
+#### Date Range Handling
 
 Each user say, with its GitHub qualifier.
 
@@ -53,7 +53,7 @@ Each user say, with its GitHub qualifier.
 | "between X and Y" | `created:X..Y` |
 | Not specified | `updated:>YYYY-MM-DD` (30 days) - mention the assumption |
 
-## Scope Narrowing
+### Scope Narrowing
 
 Each scope, with its qualifier.
 
@@ -64,7 +64,7 @@ Each scope, with its qualifier.
 | All user repos | `user:username` |
 | Everything (default) | No qualifier |
 
-## Preferences File Integration
+### Preferences File Integration
 
 Read `.github/accessibility-agents/preferences.md` before searching. Key settings:
 
@@ -77,11 +77,11 @@ Read `.github/accessibility-agents/preferences.md` before searching. Key setting
 | `search.default_window` | Default time range when user doesn't specify |
 | `briefing.sections` | Which sections to include in the daily briefing |
 
-## Parallel Stream Collection
+### Parallel Stream Collection
 
 Run independent streams simultaneously. Don't serialize calls with no dependencies.
 
-### Daily Briefing - 3 Batches
+#### Daily Briefing - 3 Batches
 
 Each batch, with its streams (run in parallel).
 
@@ -93,7 +93,7 @@ Each batch, with its streams (run in parallel).
 
 Batch 2 can overlap with Batch 3. Both depend on Batch 1 completing first.
 
-### Analytics - 2 Batches
+#### Analytics - 2 Batches
 
 Each batch, with its streams.
 
@@ -102,7 +102,7 @@ Each batch, with its streams.
 | 1 | Closed PRs + Opened issues + CI runs + Security alerts (all independent) |
 | 2 | Health score + Velocity + Bottleneck detection (depend on Batch 1) |
 
-### Announcement Template
+#### Announcement Template
 
 ```text
  Running N searches in parallel...
@@ -112,7 +112,7 @@ Each batch, with its streams.
  All complete - Y items collected
 ```
 
-## Cross-Repo Intelligence
+### Cross-Repo Intelligence
 
 When results arrive from multiple repos, surface these patterns:
 
@@ -123,7 +123,7 @@ When results arrive from multiple repos, surface these patterns:
 | Merged PR not yet released | Note: "PR #N is merged but not in any release yet" |
 | Issue with merged fix PR | Flag: "This may be resolved - PR #N that closes it was merged on {date}" |
 
-## Auto-Recovery for Empty Results
+### Auto-Recovery for Empty Results
 
 Never return 0 results without trying at least one broader query first:
 
@@ -134,17 +134,17 @@ Never return 0 results without trying at least one broader query first:
 
 Always tell the user what was broadened: _"No results in last 7 days - broadened to last 30 days and found 3 items."_
 
-## Pagination Rules
+### Pagination Rules
 
 - Batch results in groups of 10
 - Always disclose total count: _"Showing 10 of 47. Load more?"_
 - Never silently truncate
 
-## Deduplication
+### Deduplication
 
 When the same item appears in multiple streams, show it once with all signals combined:  
 _"Assigned, @mentioned"_ - priority = highest-scoring signal only, not additive.
 
-## Skill Location
+### Skill Location
 
 `skills/kb-github-scanning/SKILL.md`

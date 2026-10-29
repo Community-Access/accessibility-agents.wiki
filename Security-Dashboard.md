@@ -1,10 +1,10 @@
-# security-dashboard - Security Alert Triage
+## security-dashboard - Security Alert Triage
 
 > GitHub security alerts command center -- triage Dependabot, code scanning, and secret scanning alerts entirely from the editor. Bypasses the color-dependent, focus-trapping security UI that is largely inaccessible to screen readers.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 GitHub's security tab packs three distinct scanning systems into a single interface that relies heavily on color-coded severity badges, icon-only dismiss buttons, and dropdown menus that trap focus. For screen reader users, triaging a dozen Dependabot alerts can take longer than fixing the vulnerabilities themselves.
 
@@ -21,9 +21,9 @@ Use security-dashboard when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /security-dashboard show all open security alerts
@@ -33,7 +33,7 @@ Use security-dashboard when:
 /security-dashboard summarize security posture for this repo
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /security-dashboard show dependabot alerts
@@ -42,7 +42,7 @@ Use security-dashboard when:
 /security-dashboard security summary
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub check security alerts
@@ -51,7 +51,7 @@ Use security-dashboard when:
 
 ---
 
-## Capabilities
+### Capabilities
 
 <details>
 <summary>Expand full capability reference</summary>
@@ -73,9 +73,9 @@ Use security-dashboard when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Full Security Review
+#### Full Security Review
 
 1. **Overview scan:**
 
@@ -94,7 +94,7 @@ Use security-dashboard when:
 
 5. **Summary report.** The agent produces a final tally: alerts resolved, alerts remaining, and recommended next actions.
 
-### Triaging Dependabot Alerts
+#### Triaging Dependabot Alerts
 
 1. The agent lists all open alerts sorted by severity (critical first)
 2. For each alert, it shows the package name, vulnerability description, and fix availability
@@ -102,7 +102,7 @@ Use security-dashboard when:
 4. For alerts with available patches, the agent shows the upgrade path
 5. Alerts needing code changes are escalated to issue-tracker
 
-### Responding to a Secret Leak
+#### Responding to a Secret Leak
 
 1. The agent shows the secret type (API key, token, password) and where it was committed
 2. It reports whether the secret is still present in the current branch
@@ -111,7 +111,7 @@ Use security-dashboard when:
 
 ---
 
-## Handoffs
+### Handoffs
 
 <details>
 <summary>Expand agent connections</summary>
@@ -126,7 +126,7 @@ Use security-dashboard when:
 
 ---
 
-## Related Agents
+### Related Agents
 
 Each agent, with its relationship.
 
@@ -140,7 +140,7 @@ Each agent, with its relationship.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

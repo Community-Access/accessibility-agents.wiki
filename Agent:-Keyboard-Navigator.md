@@ -1,8 +1,8 @@
-# keyboard-navigator - Tab Order and Focus Management
+## keyboard-navigator - Tab Order and Focus Management
 
 > Ensures every interactive element is reachable and operable by keyboard alone. Manages tab order, focus movement on dynamic content changes, skip links, SPA route changes, and arrow key patterns for custom widgets.
 
-## When to Use It
+### When to Use It
 
 - Any interactive element (buttons, links, inputs, custom controls)
 - Page navigation and routing (especially SPAs)
@@ -11,7 +11,7 @@
 - Modal opening/closing (focus management)
 - Custom widgets that need arrow key navigation
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 9 keyboard navigation issues detected</summary>
@@ -28,16 +28,16 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Visual appearance of focus indicators (that is contrast-master), ARIA role correctness (aria-specialist), or modal focus trapping specifics (modal-specialist). It owns the *navigation* dimension.
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /keyboard-navigator audit tab order on the settings page
@@ -46,7 +46,7 @@ Visual appearance of focus indicators (that is contrast-master), ARIA role corre
 /keyboard-navigator review skip link implementation
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /keyboard-navigator check tab order for this component
@@ -56,7 +56,7 @@ Visual appearance of focus indicators (that is contrast-master), ARIA role corre
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

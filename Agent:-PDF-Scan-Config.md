@@ -1,15 +1,15 @@
-# pdf-scan-config - PDF Scan Configuration
+## pdf-scan-config - PDF Scan Configuration
 
 > Manages `.a11y-pdf-config.json` configuration files that control which rules the `scan_pdf_document` MCP tool enforces. Supports rule enabling/disabling, severity filters, max file size limits, and three preset profiles.
 
-## When to Use It
+### When to Use It
 
 - Setting up scanning rules for a project's PDF documents
 - Adjusting which rule layers to enforce (PDFUA, PDFBP, PDFQ)
 - Setting file size limits for scan performance
 - Applying a preset profile (strict, moderate, or minimal)
 
-## Preset Profiles
+### Preset Profiles
 
 <details>
 <summary>Expand profile descriptions</summary>
@@ -22,7 +22,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -35,7 +35,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -54,7 +54,7 @@
 
 **Via VS Code tasks:** Use the built-in task `A11y: Init PDF Scan Config (Moderate)` to copy the moderate template to your project root as `.a11y-pdf-config.json`.
 
-## Step-by-Step: Configuring PDF Scanning
+### Step-by-Step: Configuring PDF Scanning
 
 **Step 1: Identify your compliance target.**
 
@@ -89,7 +89,7 @@ If your organization cares only about PDF/UA structural conformance and not best
 /pdf-scan-config disable the PDFBP layer
 ```
 
-## The Configuration File
+### The Configuration File
 
 `.a11y-pdf-config.json` controls which rule layers and individual rules run. Here is a complete annotated example:
 
@@ -136,7 +136,7 @@ To disable an entire layer, set `"enabled": false` on the layer. To disable a sp
 
 </details>
 
-## Rule Layer Guide
+### Rule Layer Guide
 
 Each layer, with rules and use when.
 
@@ -146,7 +146,7 @@ Each layer, with rules and use when.
 | **PDFBP** | 22 rules | When distributing externally or for public sector compliance |
 | **PDFQ** | 4 rules | Always - these catch pipeline issues (scanned PDFs, encryption) |
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

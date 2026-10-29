@@ -1,8 +1,8 @@
-# Design System Auditor Agent
+## Design System Auditor Agent
 
 The `design-system-auditor` agent validates design tokens, CSS custom properties, Tailwind configuration, and component library theme files for WCAG accessibility compliance - catching contrast failures, missing focus styles, and spacing violations **at the token source**, before they reach deployed UI.
 
-## When to Use
+### When to Use
 
 - Validating a Tailwind config before deploying a new color palette
 - Auditing a `tokens.json` or Style Dictionary file for contract compliance
@@ -11,7 +11,7 @@ The `design-system-auditor` agent validates design tokens, CSS custom properties
 - Confirming spacing tokens provide adequate touch target sizes
 - Checking motion tokens for `prefers-reduced-motion` compliance
 
-## Trigger Phrases
+### Trigger Phrases
 
 - "Audit my design tokens"
 - "Check my Tailwind colors for contrast"
@@ -21,7 +21,7 @@ The `design-system-auditor` agent validates design tokens, CSS custom properties
 - "Does my tokens.json pass WCAG AA?"
 - "Find contrast failures in my color scale"
 
-## Why Token-Level Auditing Matters
+### Why Token-Level Auditing Matters
 
 Traditional accessibility scanning catches contrast failures at runtime - after tokens have been compiled into CSS and rendered in a browser. By that point, the same bad token may already be used in hundreds of components across the application.
 
@@ -34,7 +34,7 @@ This approach is particularly valuable when:
 - Onboarding a third-party component library
 - Running accessibility checks in CI/CD before tokens are published
 
-## Frameworks Supported
+### Frameworks Supported
 
 Each framework, with its token file or config path.
 
@@ -47,9 +47,9 @@ Each framework, with its token file or config path.
 | Style Dictionary | `tokens.json`, `design-tokens.json` |
 | CSS custom properties | `variables.css`, `_variables.scss` |
 
-## What it Audits
+### What it Audits
 
-### Color Contrast (WCAG 1.4.3, 1.4.6, 1.4.11)
+#### Color Contrast (WCAG 1.4.3, 1.4.6, 1.4.11)
 
 Every color token pair is evaluated using the WCAG relative luminance algorithm:
 
@@ -68,7 +68,7 @@ Every color token pair is evaluated using the WCAG relative luminance algorithm:
 - Tailwind `gray-500` (`#6B7280`) - 4.48:1 on white (near-miss, fails AA)
 - Chakra `gray.400` / shadcn `--muted-foreground` - common placeholder failures
 
-### Focus Ring Tokens (WCAG 2.4.13 - New in 2.2)
+#### Focus Ring Tokens (WCAG 2.4.13 - New in 2.2)
 
 Focus indicators must:
 
@@ -83,7 +83,7 @@ The agent checks:
 - Absence of `outline: none` without a visible replacement
 - Presence of `prefers-color-scheme` and dark mode variants
 
-### Spacing / Touch Target Tokens (WCAG 2.5.5, 2.5.8)
+#### Spacing / Touch Target Tokens (WCAG 2.5.5, 2.5.8)
 
 Spacing tokens that contribute to interactive element height and width are evaluated against:
 
@@ -92,14 +92,14 @@ Spacing tokens that contribute to interactive element height and width are evalu
 - iOS HIG: 44 x 44 pt
 - Material Design: 48 x 48 dp
 
-### Motion Tokens (WCAG 2.3.3)
+#### Motion Tokens (WCAG 2.3.3)
 
 The agent checks for:
 
 - Presence of a `prefers-reduced-motion` CSS media query reset
 - Animation tokens that may cause vestibular disorders without motion opt-out
 
-## Phase Structure
+### Phase Structure
 
 1. **Identify design system** - auto-detect or user specifies framework/file type
 2. **Locate token files** - file discovery command across the workspace
@@ -109,14 +109,14 @@ The agent checks for:
 6. **Motion check** - verify `prefers-reduced-motion` global reset
 7. **Report** - token-violation table with current values, ratios, required threshold, and compliant replacements
 
-## Handoffs
+### Handoffs
 
 - Runtime contrast verification after token fixes -> `contrast-master`
 - Full web accessibility audit -> `accessibility-lead`
 - Mobile touch target validation -> `mobile-accessibility`
 - WCAG criterion explanations -> `wcag-guide`
 
-## Skill Reference
+### Skill Reference
 
 This agent uses the `design-system` skill in `skills/kb-design-system/SKILL.md`, which contains:
 
@@ -129,7 +129,7 @@ This agent uses the `design-system` skill in `skills/kb-design-system/SKILL.md`,
 - Token file discovery commands (bash and PowerShell)
 - Severity classification table for all violation types
 
-## Example Output
+### Example Output
 
 ```markdown
 ## Design System Accessibility Audit

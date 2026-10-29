@@ -1,11 +1,11 @@
-# Accessibility Agents 7.1: The Edit Gate on Every Client
+## Accessibility Agents 7.1: The Edit Gate on Every Client
 
 Released 28 October 2026. Pull requests
 [#221](https://github.com/Community-Access/accessibility-agents/pull/221) and
 [#225](https://github.com/Community-Access/accessibility-agents/pull/225) to
 [#228](https://github.com/Community-Access/accessibility-agents/pull/228).
 
-## Overview
+### Overview
 
 7.1 is the release where installing the package does what the README says, on
 every client. It comes from a full audit of the package against current
@@ -16,9 +16,9 @@ It also brings GitHub's
 into the package, as skills any repository can use, and into this project's own
 practice.
 
-## Highlights
+### Highlights
 
-### The Open Source Accessibility Framework
+#### The Open Source Accessibility Framework
 
 The framework sets out 24 actions, in four phases, for making accessibility part
 of how an open source project works. 7.1 puts it to work in two ways.
@@ -39,14 +39,14 @@ of how an open source project works. 7.1 puts it to work in two ways.
   request template now has an accessibility checklist, and
   `CONTRIBUTING.md` an accessibility section.
 
-### Routers can run their specialists
+#### Routers can run their specialists
 
 A live test found that the routers could not start their specialists: the
 dispatch prompt gave a path relative to the package, and a subagent starts in
 the user's project. Routers now send the absolute path to the skills folder,
 on every client.
 
-### The edit gate works everywhere
+#### The edit gate works everywhere
 
 Edits to user-facing files are refused until `accessibility-lead` has reviewed
 the change.
@@ -73,7 +73,7 @@ the change.
 - The stop hook can no longer loop, and its refusal gives the model a reason it
   can act on.
 
-### Plugin installs work
+#### Plugin installs work
 
 - Installing as a plugin used to load no hooks and no MCP server on any client.
   Both now load.
@@ -82,7 +82,7 @@ the change.
   the source.
 - `plugin.json` and `mcp.json` validate against the Agent Plugins 1.0 schemas.
 
-### New ways to install
+#### New ways to install
 
 - **Gemini CLI extension:** an archive attached to each release, with the
   skills, the hooks, `AGENTS.md` and the MCP server. Validated with Gemini CLI
@@ -93,7 +93,7 @@ the change.
   alone, with no runtime dependencies; Playwright, axe and pdf-lib are optional.
 - The Claude Code plugin now has an icon.
 
-### The scanners
+#### The scanners
 
 - `run_axe_scan` never ran (it needs a page from a browser context). Fixed, and
   its findings use the standard WCAG form, such as `4.1.2 A`.
@@ -101,7 +101,7 @@ the change.
   before.
 - Office and ePub scan configs now take effect.
 
-### Current standards, checked against the sources
+#### Current standards, checked against the sources
 
 All 108 skills and about 160 documents were checked against primary sources as
 of October 2026, including:
@@ -115,7 +115,7 @@ of October 2026, including:
 Every report now uses one scoring model, the renderer's, and the skills that
 describe scoring say what the reports compute.
 
-## Install
+### Install
 
 The table lists each client with its install commands.
 
@@ -129,7 +129,7 @@ The table lists each client with its install commands.
 | MCP server only | `npx -y @community-access/accessibility-agents-mcp` |
 | Any client, from a checkout | `npm run setup` (add `-- --dry-run` to see what it will do first) |
 
-## Removed
+### Removed
 
 - **The VS Code extension.** The `@a11y` extension discovered
   `.github/agents/*.agent.md` files that 7.x no longer ships. VS Code installs
@@ -139,7 +139,7 @@ The table lists each client with its install commands.
   duplicate release workflow and other leftovers. The records of 7.0 and 7.1
   are kept, and git history keeps the rest.
 
-## Upgrading from 7.0
+### Upgrading from 7.0
 
 - If you installed from a checkout, pull and re-run `npm run setup`.
 - **Codex:** the `~/.codex/hooks.json` that 7.0 wrote has a `$comment` key, so
@@ -155,7 +155,7 @@ The table lists each client with its install commands.
   `AfterTool` entry for `activate_skill` (re-run `npm run setup` and merge
   again), or install the extension instead.
 
-## Thank you
+### Thank you
 
 Fixes and guidance from [@w9fyi](https://github.com/w9fyi),
 [@AdamMagued](https://github.com/AdamMagued),
@@ -164,7 +164,7 @@ Fixes and guidance from [@w9fyi](https://github.com/w9fyi),
 Widgets guidance for desktop audits and a check for flex and grid rows that
 split a phrase or glue words together.
 
-## Full changelog
+### Full changelog
 
 See the 7.1.0 entry in [CHANGELOG.md](../../CHANGELOG.md), and
 [the 7.1 standards audit](../history/2026-10-standards-audit.md) for how the

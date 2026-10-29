@@ -1,18 +1,18 @@
-# markdown-fixer
+## markdown-fixer
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [markdown-a11y-assistant](./markdown-a11y-assistant.md) after the review gate in Phase 5. You do not need to invoke it directly.
 
-## What It Does
+### What It Does
 
 `markdown-fixer` receives a single Markdown file path plus an approved findings list and applies all approved fixes in a single batch edit. It produces a Fix Report showing every change made and the remaining items that need manual attention.
 
-## When It Runs
+### When It Runs
 
 The `markdown-a11y-assistant` dispatches one instance of this agent per file after the user approves fixes at the Phase 4 review gate. Only approved items are passed to the fixer.
 
-## Fix Rules
+### Fix Rules
 
-### Auto-fixable (applied without per-item confirmation)
+#### Auto-fixable (applied without per-item confirmation)
 
 Each issue, with its fix applied.
 
@@ -26,7 +26,7 @@ Each issue, with its fix applied.
 | Decorative emoji (default `remove-decorative` mode) | Emoji removed cleanly |
 | All emoji (when `remove-all` mode selected) | All emoji removed cleanly |
 
-### Emoji translate mode
+#### Emoji translate mode
 
 When the user selects `translate`, emoji are replaced with their English equivalent in parentheses. The block below is a deliberate example of the input the fixer recognises (what not to write), not a style to copy:
 
@@ -36,7 +36,7 @@ When the user selects `translate`, emoji are replaced with their English equival
 🔧 Configuration      📋 Prerequisites     🎉 Celebration
 ```
 
-### Mermaid diagram replacement
+#### Mermaid diagram replacement
 
 When a Mermaid block has no preceding text description, the fixer wraps it:
 
@@ -55,7 +55,7 @@ When a Mermaid block has no preceding text description, the fixer wraps it:
 
 For simple diagrams, the fixer generates the description automatically. For complex diagrams, it produces a draft and marks it `<!-- REVIEW: verify diagram description accuracy -->`.
 
-### ASCII diagram wrapping
+#### ASCII diagram wrapping
 
 When ASCII art has no preceding description:
 
@@ -74,7 +74,7 @@ When ASCII art has no preceding description:
 </details>
 ```
 
-## Requires Human Judgment (flagged, not auto-fixed)
+### Requires Human Judgment (flagged, not auto-fixed)
 
 Each issue, with why human needed.
 
@@ -86,7 +86,7 @@ Each issue, with why human needed.
 | Broken anchor links | Either the heading or the link anchor may need to change |
 | Plain language rewrites | Meaning changes must be author-approved |
 
-## Output Format
+### Output Format
 
 After applying fixes the agent returns a Fix Report:
 

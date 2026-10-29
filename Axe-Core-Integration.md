@@ -1,14 +1,14 @@
-# axe-core Integration
+## axe-core Integration
 
 The agents review your code and enforce accessibility patterns during development. [axe-core](https://github.com/dequelabs/axe-core) tests the rendered page in a real browser. Together, they cover both sides: code-time enforcement and runtime verification.
 
-## Three Levels of Integration
+### Three Levels of Integration
 
 1. **MCP tool (`run_axe_scan`)** - Agents trigger axe-core scans programmatically via the MCP server
 2. **Agent instructions** - The testing-coach and web-accessibility-wizard know when and how to run scans
 3. **VS Code task** - Manual scan trigger in the VS Code command palette
 
-## How the MCP Tool Works
+### How the MCP Tool Works
 
 The `run_axe_scan` tool:
 
@@ -25,7 +25,7 @@ The `run_axe_scan` tool:
 npm install -g @axe-core/cli
 ```
 
-## Report Generation
+### Report Generation
 
 The tool generates markdown reports with:
 
@@ -42,7 +42,7 @@ The tool generates markdown reports with:
 | `ACCESSIBILITY-SCAN.md` | `run_axe_scan` tool | Raw axe-core scan results |
 | `ACCESSIBILITY-AUDIT.md` | web-accessibility-wizard | Consolidated: agent review + axe-core, deduplicated, with fixes |
 
-## How Agents Use It
+### How Agents Use It
 
 The **web-accessibility-wizard** (Phase 9) asks if you have a dev server running and triggers a scan:
 
@@ -68,7 +68,7 @@ npx @axe-core/cli http://localhost:3000 --save results.json
 /accessibility-lead triage the violations in results.json
 ```
 
-## CI/CD Pipeline
+### CI/CD Pipeline
 
 **GitHub Actions:**
 
@@ -92,7 +92,7 @@ npm install --save-dev cypress-axe axe-core   # Cypress
 npm install --save-dev jest-axe               # Jest (React)
 ```
 
-## What Catches What
+### What Catches What
 
 Each issue type, with its agents, axe-core and manual testing.
 
@@ -110,11 +110,11 @@ Each issue type, with its agents, axe-core and manual testing.
 
 **Agents** catch ~70% of issues during code generation. **axe-core** catches some of the remaining issues by testing the rendered DOM. **Manual testing** covers what tools cannot.
 
-## Playwright + axe-core (Layer 3)
+### Playwright + axe-core (Layer 3)
 
 The `@axe-core/playwright` package enables axe-core scanning within Playwright, creating a third assessment layer that catches defects in **dynamic states** that the CLI cannot reach:
 
-### MCP Tools
+#### MCP Tools
 
 Each tool, with its axe-core usage.
 
@@ -123,7 +123,7 @@ Each tool, with its axe-core usage.
 | `run_playwright_state_scan` | Clicks triggers, runs `AxeBuilder` on revealed content |
 | `run_playwright_viewport_scan` | Runs `AxeBuilder` at each viewport width |
 
-### What Playwright + axe-core Catches
+#### What Playwright + axe-core Catches
 
 Each scenario, with its axe-core CLI and playwright + axe-core.
 
@@ -136,11 +136,11 @@ Each scenario, with its axe-core CLI and playwright + axe-core.
 | Viewport-specific violations | No | Yes |
 | Touch target size at mobile widths | No | Yes |
 
-### Three-Source Confidence
+#### Three-Source Confidence
 
 An issue found by two or more sources (agent code review, axe-core CLI, Playwright behavioral scan) is `high` confidence, factor 1.0 in the score. There is no higher tier and no multiplier: the findings schema stops at `high`, and merging keeps the highest confidence any source reported for the same rule at the same location.
 
-### Installation
+#### Installation
 
 ```bash
 npm install -D playwright @axe-core/playwright

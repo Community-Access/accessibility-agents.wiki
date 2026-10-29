@@ -1,8 +1,8 @@
-# GitHub Accessibility Scanner Integration
+## GitHub Accessibility Scanner Integration
 
 The [GitHub Accessibility Scanner](https://github.com/marketplace/actions/accessibility-scanner) is an official GitHub Action that scans web pages for accessibility violations and creates GitHub issues for each finding. The agent ecosystem integrates with scanner-created issues to provide a unified view of accessibility across automated CI scanning and manual agent-driven audits.
 
-## How It Works
+### How It Works
 
 1. The scanner runs as a GitHub Actions workflow on push, PR, or schedule
 2. It scans configured URLs using browser-based accessibility testing
@@ -10,7 +10,7 @@ The [GitHub Accessibility Scanner](https://github.com/marketplace/actions/access
 4. Optionally, it assigns issues to GitHub Copilot for automated fix PRs
 5. The agent ecosystem detects these issues and incorporates them into audits and reports
 
-## Setup
+### Setup
 
 Create `.github/workflows/accessibility-scanner.yml` in your repository (the
 `scanner-bridge` skill then reads the issues the scanner files):
@@ -43,7 +43,7 @@ jobs:
           token: ${{ secrets.A11Y_SCANNER_TOKEN }}
 ```
 
-### Scanner Inputs
+#### Scanner Inputs
 
 Each input, with its required and description.
 
@@ -57,9 +57,9 @@ Each input, with its required and description.
 | `skip_copilot_assignment` | No | Set to `true` to disable Copilot auto-assignment |
 | `include_screenshots` | No | Set to `true` to attach screenshots to issues |
 
-## Agent Integration Points
+### Agent Integration Points
 
-### scanner-bridge Agent
+#### scanner-bridge Agent
 
 The `scanner-bridge` is a hidden helper agent that bridges CI scanner data into the agent ecosystem. It is not user-invokable -- other agents call it automatically.
 
@@ -71,7 +71,7 @@ The `scanner-bridge` is a hidden helper agent that bridges CI scanner data into 
 - Deduplicates against local axe-core scan results
 - Tracks Copilot fix assignment status
 
-### web-accessibility-wizard
+#### web-accessibility-wizard
 
 The wizard automatically detects the scanner during Phase 0 and correlates findings in Phase 9:
 
@@ -79,7 +79,7 @@ The wizard automatically detects the scanner during Phase 0 and correlates findi
 - **Phase 9:** Merges scanner findings with local axe-core scan results; issues found by both sources get upgraded to high confidence
 - **Phase 10:** Reports scanner metrics, correlation data, and scanner-only findings
 
-### insiders-a11y-tracker
+#### insiders-a11y-tracker
 
 The tracker includes CI Scanner Issue Discovery in its search patterns:
 
@@ -87,21 +87,21 @@ The tracker includes CI Scanner Issue Discovery in its search patterns:
 - Tracks Copilot fix lifecycle (assigned, PR open, PR merged)
 - Tags findings with `[CI Scanner]` prefix in reports
 
-### daily-briefing
+#### daily-briefing
 
 The briefing includes a CI Scanner section in accessibility updates:
 
 - Lists scanner-created issues with severity and Copilot fix status
 - Adds a CI scanner issues row to the Dashboard Summary
 
-### issue-tracker
+#### issue-tracker
 
 The issue tracker recognizes scanner-created issues:
 
 - Scanner Triage mode for listing and triaging CI accessibility findings
 - Tags scanner issues with `[CI Scanner]` for easy filtering
 
-## Confidence Model
+### Confidence Model
 
 Issues are scored with confidence levels based on how many sources detected them:
 
@@ -112,7 +112,7 @@ Issues are scored with confidence levels based on how many sources detected them
 | axe-core + CI scanner | High | Dual automated confirmation |
 | CI scanner only | Medium | Single automated source |
 
-## Delta Tracking
+### Delta Tracking
 
 Scanner findings are tracked across runs using the standard delta model:
 

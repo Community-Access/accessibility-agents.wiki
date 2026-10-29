@@ -1,8 +1,8 @@
-# markdown-a11y-assistant - Guided Markdown Accessibility Audit
+## markdown-a11y-assistant - Guided Markdown Accessibility Audit
 
 > Runs an interactive, multi-phase accessibility audit of Markdown documentation files. Dispatches `markdown-scanner` sub-agents in parallel across all discovered files, aggregates findings by domain and severity, scores each file with an A-F grade, presents a review gate before applying fixes, and produces a saved `MARKDOWN-ACCESSIBILITY-AUDIT.md` report.
 
-## When to Use It
+### When to Use It
 
 - You want a comprehensive accessibility audit of one or more Markdown files
 - You need to fix ambiguous links, missing alt text, heading structure, or table descriptions
@@ -11,7 +11,7 @@
 - You want to track remediation progress across audit runs
 - You want a scored, saved report suitable for compliance tracking
 
-## The Six Phases
+### The Six Phases
 
 <details>
 <summary>Expand phase details</summary>
@@ -27,7 +27,7 @@
 
 </details>
 
-## Key Capabilities
+### Key Capabilities
 
 <details>
 <summary>Expand capabilities</summary>
@@ -42,7 +42,7 @@
 
 </details>
 
-## Scoring Formula
+### Scoring Formula
 
 Scores and grades come from `skills/a11y-core/scripts/merge-findings.mjs`,
 which `render-report.mjs` runs for every report; the skill does not compute
@@ -66,12 +66,12 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /markdown-a11y-assistant audit README.md
@@ -81,7 +81,7 @@ Each score band, with its grade.
 /markdown-a11y-assistant replace Mermaid diagrams in ARCHITECTURE.md with accessible alternatives
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /markdown-a11y-assistant audit README.md
@@ -93,11 +93,11 @@ Each score band, with its grade.
 
 </details>
 
-## Custom Prompts
+### Custom Prompts
 
 Before 7.0, four prompt files provided one-click workflows. Those are now modes of this skill: a full guided audit, a quick errors-only triage, a fix pass, and CSV export. Say which you want.
 
-## Handoffs
+### Handoffs
 
 After completing an audit the agent offers these handoffs:
 
@@ -108,7 +108,7 @@ After completing an audit the agent offers these handoffs:
 | **Quick Check** - routes to `quick-markdown-check` prompt | You want a fast re-scan after fixes |
 | **Run Web Audit** - routes to `accessibility-lead` | Your Markdown files are part of a web project |
 
-## Sub-Agents Used
+### Sub-Agents Used
 
 Each agent, with its role.
 
@@ -117,7 +117,7 @@ Each agent, with its role.
 | [markdown-scanner](./markdown-scanner.md) | Scans one file across all 9 domains; called in parallel for all files |
 | [markdown-fixer](./markdown-fixer.md) | Applies fixes to one file; called after review gate approval |
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

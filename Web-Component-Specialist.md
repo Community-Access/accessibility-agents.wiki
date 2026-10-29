@@ -1,8 +1,8 @@
-# web-component-specialist - Web Component Accessibility Specialist
+## web-component-specialist - Web Component Accessibility Specialist
 
 > Audits web components (custom elements, Shadow DOM) for accessibility. Covers ElementInternals API, cross-shadow ARIA delegation, slot-based composition, form-associated custom elements, and shadow DOM focus management.
 
-## Features
+### Features
 
 - Audits `ElementInternals` usage for accessible name, role, and state on custom elements
 - Detects broken ARIA references across shadow DOM boundaries
@@ -11,7 +11,7 @@
 - Checks shadow DOM focus management including `delegatesFocus`
 - Supports Lit, Stencil, FAST, and vanilla custom elements
 
-## When to Use It
+### When to Use It
 
 - Building or reviewing custom elements that need ARIA semantics
 - Debugging ARIA references that do not work across shadow DOM boundaries
@@ -19,7 +19,7 @@
 - Auditing focus behavior inside shadow roots (tab order, focus trapping, delegation)
 - Reviewing slot projections to confirm they produce a correct accessibility tree
 
-## How It Works
+### How It Works
 
 1. **Component detection** - Identifies custom element definitions and their shadow DOM mode (open/closed)
 2. **ElementInternals audit** - Checks whether components use `attachInternals()` for role, name, and state
@@ -28,7 +28,7 @@
 5. **Form audit** - Validates `formAssociated`, `formStateRestoreCallback`, and label association
 6. **Focus audit** - Checks `delegatesFocus`, `tabindex` handling, and keyboard interaction within shadow roots
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -39,7 +39,7 @@ Each direction, with its agent and when.
 | Hands off to | aria-specialist | When complex ARIA patterns in custom elements need deeper review |
 | Hands off to | keyboard-navigator | When shadow DOM focus management needs detailed keyboard testing |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /web-component-specialist Audit this custom dropdown component for shadow DOM accessibility
@@ -49,7 +49,7 @@ Each direction, with its agent and when.
 /web-component-specialist Review ARIA delegation in our design system's custom elements
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
 - [aria-specialist](./aria-specialist.md) - Deep ARIA pattern expertise for complex widget roles

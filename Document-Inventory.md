@@ -1,8 +1,8 @@
-# document-inventory
+## document-inventory
 
 > **Internal sub-agent.** This agent is not user-invokable. It is orchestrated automatically by [document-accessibility-wizard](./document-accessibility-wizard.md) as the first step of every document audit. You do not need to invoke it directly.
 
-## What It Does
+### What It Does
 
 `document-inventory` is the discovery layer for all document accessibility audits. Before anything can be scanned, the wizard needs to know which files exist, where they are, and which ones have changed. This agent handles all three.
 
@@ -13,7 +13,7 @@ Its responsibilities:
 3. **Metadata extraction** - reads document properties (title, author, language, template references) to populate the inventory
 4. **Inventory report** - returns a structured file list with counts, paths, and metadata flags that the wizard uses to plan the scan
 
-## When It Runs
+### When It Runs
 
 This agent is called at the start of every multi-document audit mode:
 
@@ -22,11 +22,11 @@ This agent is called at the start of every multi-document audit mode:
 - `generate-vpat` prompt - builds the file inventory for a library-wide compliance report
 - `setup-document-cicd` prompt - discovers the document structure to infer the CI configuration
 
-## File Discovery
+### File Discovery
 
 The agent runs platform-appropriate commands depending on the environment.
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 # Non-recursive scan
@@ -38,7 +38,7 @@ Get-ChildItem -Path "<folder>" -File -Include *.docx,*.xlsx,*.pptx,*.pdf -Recurs
   Where-Object { $_.FullName -notmatch '(?:[\\/])(?:\.git|node_modules|__pycache__|\.vscode)(?:[\\/])' }
 ```
 
-### macOS (Bash)
+#### macOS (Bash)
 
 ```bash
 # Non-recursive scan
@@ -53,7 +53,7 @@ find "<folder>" -type f \
   ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "*/__pycache__/*" ! -path "*/.vscode/*"
 ```
 
-### What Gets Skipped
+#### What Gets Skipped
 
 The agent automatically skips:
 
@@ -66,7 +66,7 @@ The agent automatically skips:
 | `.vscode/` | Editor configuration |
 | `__pycache__/` | Python bytecode cache |
 
-## Delta Detection
+### Delta Detection
 
 For the `audit-changed-documents` workflow, the agent uses git to find only modified files:
 
@@ -84,7 +84,7 @@ git log --since="7 days ago" --name-only --diff-filter=ACMR --pretty="" \
 
 The `--diff-filter=ACMR` flag includes Added, Copied, Modified, and Renamed files - excluding Deleted files (nothing to scan) and Type-changed files (rare edge case).
 
-## Metadata Extraction
+### Metadata Extraction
 
 For Word, Excel, and PowerPoint files, the agent reads core document properties:
 
@@ -97,7 +97,7 @@ For Word, Excel, and PowerPoint files, the agent reads core document properties:
 
 Properties are extracted by reading the XML inside the ZIP-format Office files. No third-party tool is required.
 
-## Inventory Output
+### Inventory Output
 
 The agent returns a structured inventory that the wizard uses throughout the scan:
 
@@ -119,7 +119,7 @@ Files:
 
 Metadata flags in brackets tell the wizard which documents have property issues before scanning even begins.
 
-## Connections
+### Connections
 
 Each component, with its role.
 

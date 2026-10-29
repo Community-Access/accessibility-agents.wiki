@@ -1,14 +1,14 @@
-# Research Sources and Attribution
+## Research Sources and Attribution
 
 This document records the authoritative sources consulted during the comprehensive audit and strengthening of all web accessibility agent rules. Each source directly informed specific agent updates, ensuring every rule and guidance in this project is grounded in real-world, standards-based best practices.
 
 The audit predates 7.0. Agent names below are now skill names in `skills/`, and the `*.instructions.md` files it mentions no longer exist; their rules were folded into the skills.
 
-## W3C WAI ARIA Authoring Practices Guide (APG)
+### W3C WAI ARIA Authoring Practices Guide (APG)
 
 The W3C APG is the definitive reference for ARIA pattern implementation. It provides design patterns, keyboard interaction models, and code examples for every common interactive widget.
 
-### Landmark Regions Practice
+#### Landmark Regions Practice
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/)
 - **Agents strengthened:** aria-specialist, web-accessibility-baseline.instructions.md
@@ -17,7 +17,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - `aria-labelledby` preferred over `aria-label` when a heading exists
   - Canonical landmark count for typical pages: 5-6 total
 
-### Dialog (Modal) Pattern
+#### Dialog (Modal) Pattern
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 - **Agents strengthened:** modal-specialist
@@ -27,7 +27,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - Visible close button recommendation
   - Non-modal dialog pattern (`dialog.show()` vs `showModal()`)
 
-### Alert and Message Dialogs Pattern
+#### Alert and Message Dialogs Pattern
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
 - **Agents strengthened:** modal-specialist
@@ -35,7 +35,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - AlertDialog focus on least destructive action (Cancel over Delete)
   - `aria-describedby` usage for dialog descriptions
 
-### Alert Pattern
+#### Alert Pattern
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/patterns/alert/](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
 - **Agents strengthened:** live-region-controller
@@ -45,7 +45,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - Avoid auto-disappearing alerts (WCAG 2.2.3, 2.2.4)
   - Avoid frequent alert interruptions
 
-### Developing a Keyboard Interface
+#### Developing a Keyboard Interface
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)
 - **Agents strengthened:** keyboard-navigator
@@ -58,7 +58,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - Keyboard shortcut conflicts with OS, AT, and browser reserved keys
   - Scroll containers need `tabindex="0"` for keyboard scrolling
 
-### Combobox Pattern
+#### Combobox Pattern
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/patterns/combobox/](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 - **Agents strengthened:** forms-specialist
@@ -70,7 +70,7 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - `aria-activedescendant` for option tracking
   - Live region for result count announcements
 
-### Providing Accessible Names and Descriptions
+#### Providing Accessible Names and Descriptions
 
 - **URL:** [https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
 - **Agents strengthened:** aria-specialist
@@ -81,11 +81,11 @@ The W3C APG is the definitive reference for ARIA pattern implementation. It prov
   - Composing effective names: function not form, distinguishing word first, 1-3 words, no role name
   - Description techniques (`aria-describedby`; `aria-description` is defined only in the WAI-ARIA 1.3 Working Draft)
 
-## W3C WCAG 2.2 Understanding Documents
+### W3C WCAG 2.2 Understanding Documents
 
 The Understanding documents provide detailed explanations, examples, and techniques for each WCAG success criterion.
 
-### Focus Appearance (SC 2.4.13, Level AAA)
+#### Focus Appearance (SC 2.4.13, Level AAA)
 
 - **URL:** [https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
 - **Agents strengthened:** contrast-master
@@ -96,7 +96,7 @@ The Understanding documents provide detailed explanations, examples, and techniq
   - Inset indicators need thickness greater than 2px
   - Relationship to Non-text Contrast (1.4.11) clarified
 
-### Target Size Minimum (SC 2.5.8)
+#### Target Size Minimum (SC 2.5.8)
 
 - **URL:** [https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - **Agents strengthened:** contrast-master
@@ -106,7 +106,7 @@ The Understanding documents provide detailed explanations, examples, and techniq
   - Five exceptions: spacing, equivalent, inline, user agent control, essential (essential covers a presentation that is legally required)
   - C42 technique reference
 
-### Accessible Authentication Minimum (SC 3.3.8)
+#### Accessible Authentication Minimum (SC 3.3.8)
 
 - **URL:** [https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html)
 - **Agents strengthened:** forms-specialist
@@ -117,11 +117,11 @@ The Understanding documents provide detailed explanations, examples, and techniq
   - Alternative authentication methods: passkeys, WebAuthn, OAuth, biometrics
   - A cognitive function test needs an alternative or an assisting mechanism; at AA, tests that ask the user to recognise objects or identify personal content they provided are exceptions (3.3.9, Level AAA, removes them)
 
-## WebAIM (Web Accessibility In Mind)
+### WebAIM (Web Accessibility In Mind)
 
 WebAIM is one of the most respected accessibility organizations, providing practical, real-world accessibility guidance.
 
-### Keyboard Accessibility
+#### Keyboard Accessibility
 
 - **URL:** [https://webaim.org/techniques/keyboard/](https://webaim.org/techniques/keyboard/)
 - **Agents strengthened:** keyboard-navigator
@@ -130,7 +130,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - Arrow key patterns for composite widgets
   - Focus indicator visibility requirements
 
-### Creating Accessible Forms
+#### Creating Accessible Forms
 
 - **URL:** [https://webaim.org/techniques/forms/](https://webaim.org/techniques/forms/)
 - **Agents strengthened:** forms-specialist
@@ -140,7 +140,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - `<search>` element as replacement for `<form role="search">`
   - Redundant Entry (WCAG 3.3.7) auto-populate patterns
 
-### Alternative Text
+#### Alternative Text
 
 - **URL:** [https://webaim.org/techniques/alttext/](https://webaim.org/techniques/alttext/)
 - **Agents strengthened:** alt-text-headings
@@ -150,7 +150,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - Form image buttons describe the function, not the image
   - CSS background images must be decorative only
 
-### Links and Hypertext
+#### Links and Hypertext
 
 - **URL:** [https://webaim.org/techniques/hypertext/](https://webaim.org/techniques/hypertext/)
 - **Agents strengthened:** link-checker
@@ -160,7 +160,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - WCAG 2.5.3 Label in Name: `aria-label` must include the visible text
   - `download` attribute patterns for file links
 
-### Creating Accessible Tables (Data Tables)
+#### Creating Accessible Tables (Data Tables)
 
 - **URL:** [https://webaim.org/techniques/tables/data](https://webaim.org/techniques/tables/data)
 - **Agents strengthened:** tables-data-specialist
@@ -171,7 +171,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - `summary` attribute is deprecated in HTML5
   - Proportional sizing over fixed pixel widths
 
-### Creating Accessible Tables (Layout Tables)
+#### Creating Accessible Tables (Layout Tables)
 
 - **URL:** [https://webaim.org/techniques/tables/](https://webaim.org/techniques/tables/)
 - **Agents strengthened:** tables-data-specialist
@@ -180,7 +180,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - `<thead>`/`<tbody>`/`<tfoot>` provide no accessibility semantics
   - Flatten deeply nested `colspan`/`rowspan` tables when possible
 
-## W3C WAI Images Tutorial
+### W3C WAI Images Tutorial
 
 - **URL:** [https://www.w3.org/WAI/tutorials/images/](https://www.w3.org/WAI/tutorials/images/)
 - **Agents strengthened:** alt-text-headings
@@ -191,7 +191,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - `<figure>`/`<figcaption>`: img still needs alt, figcaption is supplementary, not a replacement
   - Group images: one gets full alt, others get `alt=""`
 
-## W3C HTML Living Standard
+### W3C HTML Living Standard
 
 - **URL:** [https://html.spec.whatwg.org/](https://html.spec.whatwg.org/)
 - **Agents strengthened:** semantic-html.instructions.md, forms-specialist
@@ -202,7 +202,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
   - `<time>` element with `datetime` attribute for machine-readable dates
   - Popover API: `popover` attribute, light-dismiss behavior, top layer promotion
 
-## Accessibility Insights / axe-core
+### Accessibility Insights / axe-core
 
 - **Implicit reference across all agents**
 - **Key influence:**
@@ -212,7 +212,7 @@ WebAIM is one of the most respected accessibility organizations, providing pract
 
 ---
 
-## How Sources Were Applied
+### How Sources Were Applied
 
 Each agent was audited against the relevant authoritative sources for its domain. The audit process:
 
@@ -223,7 +223,7 @@ Each agent was audited against the relevant authoritative sources for its domain
 5. **Dual-platform sync:** All edits applied to both the Copilot and the Claude agent files, which then existed as separate copies (7.0 replaced both with one skill each)
 6. **Instruction files:** Updated shared instruction files (`semantic-html.instructions.md`, `web-accessibility-baseline.instructions.md`)
 
-### Files Updated
+#### Files Updated
 
 Each file, with its changes.
 

@@ -1,10 +1,10 @@
-# analytics - Team Velocity and Repository Health
+## analytics - Team Velocity and Repository Health
 
 > Turn raw GitHub activity into actionable insight. Measures review turnaround, issue resolution velocity, code churn hotspots, contributor load distribution, and team health - then scores everything 0-100 with an A-F grade and saves a full dashboard to your workspace.
 
 ---
 
-## What This Agent Is For
+### What This Agent Is For
 
 The analytics agent answers the questions team leads and maintainers ask most often but least easily:
 
@@ -26,9 +26,9 @@ Use analytics when:
 
 ---
 
-## How to Launch It
+### How to Launch It
 
-### GitHub Copilot (VS Code)
+#### GitHub Copilot (VS Code)
 
 ```text
 /analytics team dashboard
@@ -38,7 +38,7 @@ Use analytics when:
 /analytics code hotspots - which files change most?
 ```
 
-### Claude Code (Terminal)
+#### Claude Code (Terminal)
 
 ```bash
 /analytics team dashboard
@@ -47,7 +47,7 @@ Use analytics when:
 /analytics contributor activity last quarter
 ```
 
-### Via GitHub Hub
+#### Via GitHub Hub
 
 ```text
 /github-hub team analytics
@@ -57,7 +57,7 @@ Use analytics when:
 
 ---
 
-## Language That Works
+### Language That Works
 
 <details>
 <summary>Expand language reference table</summary>
@@ -80,9 +80,9 @@ Use analytics when:
 
 ---
 
-## What to Expect - Step by Step
+### What to Expect - Step by Step
 
-### Team Dashboard
+#### Team Dashboard
 
 1. **Scope establishment.** Reads `preferences.md` to find your repos and team members. Defaults to workspace repo if not configured.
 
@@ -124,7 +124,7 @@ Use analytics when:
 
 6. **Saves dual output:** Markdown and accessible HTML dashboard.
 
-### Review Turnaround Analysis
+#### Review Turnaround Analysis
 
 1. Pulls all merged PRs in the date range
 2. Measures: open -> first review, first review -> approval, approval -> merge
@@ -132,7 +132,7 @@ Use analytics when:
 4. Identifies reviewers who have the fastest and slowest turnaround
 5. Shows trend lines: is turnaround improving or degrading?
 
-### Contributor Load Analysis ("Who is overloaded?")
+#### Contributor Load Analysis ("Who is overloaded?")
 
 1. Counts PRs authored, PRs reviewed, issues commented, commits pushed per contributor
 2. Normalizes by time active in the period
@@ -147,12 +147,12 @@ Use analytics when:
 
 ---
 
-## Health Scoring Details
+### Health Scoring Details
 
 <details>
 <summary>Expand health scoring reference (grade scale + penalty factors)</summary>
 
-### Grade Scale
+#### Grade Scale
 
 Each score, with its grade and interpretation.
 
@@ -164,7 +164,7 @@ Each score, with its grade and interpretation.
 | 60-69 | D | Problematic - bottlenecks affecting output |
 | Below 60 | F | Critical - systemic issues need addressing |
 
-### Penalty Factors (lower your score)
+#### Penalty Factors (lower your score)
 
 Each factor, with its penalty.
 
@@ -180,12 +180,12 @@ Each factor, with its penalty.
 
 ---
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Quick Queries
+#### Quick Queries
 
 ```text
 /analytics what is our current health score?
@@ -194,7 +194,7 @@ Each factor, with its penalty.
 /analytics which issues are taking longest to close?
 ```
 
-### Deep Analysis
+#### Deep Analysis
 
 ```text
 /analytics full team dashboard for Q3
@@ -204,7 +204,7 @@ Each factor, with its penalty.
 /analytics compare this month to last month
 ```
 
-### Personal Stats
+#### Personal Stats
 
 ```text
 /analytics my contribution stats this month
@@ -216,7 +216,7 @@ Each factor, with its penalty.
 
 ---
 
-## Output Files
+### Output Files
 
 <details>
 <summary>Expand output file details</summary>
@@ -230,7 +230,7 @@ Each factor, with its penalty.
 
 ---
 
-## Connections to Other Agents
+### Connections to Other Agents
 
 <details>
 <summary>Expand agent connections</summary>
@@ -245,7 +245,7 @@ Each factor, with its penalty.
 
 ---
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>
@@ -260,7 +260,7 @@ Each factor, with its penalty.
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 <details>
 <summary>Show troubleshooting help</summary>

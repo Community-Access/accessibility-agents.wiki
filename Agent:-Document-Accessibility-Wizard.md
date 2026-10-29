@@ -1,8 +1,8 @@
-# document-accessibility-wizard - Guided Document Accessibility Audit
+## document-accessibility-wizard - Guided Document Accessibility Audit
 
 > Runs an interactive, multi-phase accessibility audit of Office documents (DOCX, XLSX, PPTX) and PDFs. Coordinates the document scanning agents, performs cross-document analysis, scores findings by severity and confidence, tracks remediation across re-scans, generates VPAT/ACR compliance reports, creates batch remediation scripts, and provides CI/CD integration guidance.
 
-## When to Use It
+### When to Use It
 
 - You have a folder of documents that need accessibility review
 - You want a comprehensive audit with cross-document pattern analysis
@@ -11,7 +11,7 @@
 - You need to set up automated document scanning in CI/CD
 - You want batch remediation scripts for common fixable issues
 
-## The Seven Phases
+### The Seven Phases
 
 <details>
 <summary>Expand phase details</summary>
@@ -28,7 +28,7 @@
 
 </details>
 
-## Key Capabilities
+### Key Capabilities
 
 <details>
 <summary>Expand capabilities</summary>
@@ -43,12 +43,12 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /document-accessibility-wizard scan all documents in the docs/ folder
@@ -57,7 +57,7 @@
 /document-accessibility-wizard compare these two audit reports for progress
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /document-accessibility-wizard audit all documents in this project
@@ -68,11 +68,11 @@
 
 </details>
 
-## Custom Prompts
+### Custom Prompts
 
 Before 7.0, nine prompt files provided one-click workflows. Those workflows are now phases of this skill; describe the task and the wizard runs the right one.
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

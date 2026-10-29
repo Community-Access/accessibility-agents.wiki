@@ -1,23 +1,23 @@
-# accessibility-lead - The Orchestrator
+## accessibility-lead - The Orchestrator
 
 > Coordinates the entire accessibility team. Evaluates your task, decides which specialists are needed, invokes them, synthesizes their findings into a single prioritized report, and makes the ship/no-ship decision.
 
-## When to Use It
+### When to Use It
 
 - Any new component or page (it will bring in the right specialists)
 - Full accessibility audits
 - When you are not sure which specialist you need
 - As the default starting point for any UI task
 
-## What It Catches
+### What It Catches
 
 Everything - by delegating to the right specialists. It also catches cross-cutting issues that span multiple agents (e.g., a modal with a form that has contrast issues - it will invoke modal-specialist, forms-specialist, and contrast-master together).
 
-## What It Will Not Do
+### What It Will Not Do
 
 Deep-dive into a single domain on its own. It delegates. If you ask it about ARIA specifics, it invokes the aria-specialist. If you ask about contrast ratios, it invokes contrast-master.
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -37,7 +37,7 @@ Deep-dive into a single domain on its own. It delegates. If you ask it about ARI
 
 **Automatic invocation:** When working in Copilot, the workspace instructions ensure the lead is always available as a first-line coordinator. In Claude Code, invoke the lead directly with `/accessibility-lead` or `/accessibility-lead`.
 
-## Step-by-Step: How a Full Audit Works
+### Step-by-Step: How a Full Audit Works
 
 When you ask the accessibility-lead to audit a component or page, here is exactly what happens.
 
@@ -92,7 +92,7 @@ Passed (21 checks):
 **Phase 5: Ship/No-Ship Decision**
 The lead makes an explicit recommendation: ship (no critical/major issues), ship with caveats (minor issues, document), or do not ship (critical access barriers present).
 
-## How the Lead Decides Which Specialists to Invoke
+### How the Lead Decides Which Specialists to Invoke
 
 Each component type, with its specialists always invoked and additional specialists.
 
@@ -108,7 +108,7 @@ Each component type, with its specialists always invoked and additional speciali
 | Has links | + link-checker | |
 | Has colors / styling | + contrast-master | |
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -128,7 +128,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /accessibility-lead build a login form with email and password
@@ -137,7 +137,7 @@ Each connection, with connect to and when.
 /accessibility-lead what accessibility issues does this page have?
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /accessibility-lead review this component for accessibility
@@ -147,7 +147,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

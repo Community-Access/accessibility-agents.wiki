@@ -1,8 +1,8 @@
-# desktop-a11y-testing-coach - Desktop Accessibility Testing
+## desktop-a11y-testing-coach - Desktop Accessibility Testing
 
 > Desktop accessibility testing expert -- testing with NVDA, JAWS, Narrator, and VoiceOver screen readers, Accessibility Insights for Windows, automated UIA testing, keyboard-only testing flows, high contrast verification, and creating desktop accessibility test plans.
 
-## When to Use It
+### When to Use It
 
 - Learning screen reader commands for desktop app testing (NVDA, JAWS, Narrator, VoiceOver)
 - Creating a desktop accessibility test plan
@@ -12,13 +12,13 @@
 - Using Accessibility Insights for Windows to inspect the UIA tree
 - Auditing the completeness of existing accessibility test coverage
 
-## What It Does NOT Do
+### What It Does NOT Do
 
 - Does not write product code -- teaches testing practices and creates test plans
 - Does not implement accessibility fixes (routes to desktop-a11y-specialist or wxpython-specialist)
 - Does not handle web accessibility testing (routes to testing-coach)
 
-## Test Coverage Audit Mode
+### Test Coverage Audit Mode
 
 When asked to audit test coverage, the agent uses 10 structured detection rules (TST-A11Y-001 through TST-A11Y-010) that evaluate testing completeness:
 
@@ -29,7 +29,7 @@ When asked to audit test coverage, the agent uses 10 structured detection rules 
 | TST-A11Y-006..008 | Moderate: Missing expected announcements, no focus tests, no Accessibility Insights |
 | TST-A11Y-009..010 | Minor: Stale test plan, no CI integration |
 
-## What It Covers
+### What It Covers
 
 <details>
 <summary>Expand - full testing coverage list</summary>
@@ -46,7 +46,7 @@ When asked to audit test coverage, the agent uses 10 structured detection rules 
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 - "How do I test this with NVDA?"
 - "Create an accessibility test plan for my app"
@@ -55,7 +55,7 @@ When asked to audit test coverage, the agent uses 10 structured detection rules 
 - "Audit our accessibility test coverage"
 - "What should NVDA announce for a tree control?"
 
-## Skills Used
+### Skills Used
 
 Each skill, with its purpose.
 
@@ -63,7 +63,7 @@ Each skill, with its purpose.
 |-------|---------|
 | [python-development](../knowledge-domains/python-development.md) | Desktop accessibility API reference, testing quick reference |
 
-## Related Agents
+### Related Agents
 
 - [desktop-a11y-specialist](./desktop-a11y-specialist.md) -- bidirectional: implement then test
 - [wxpython-specialist](./wxpython-specialist.md) -- routes here after GUI fixes for verification

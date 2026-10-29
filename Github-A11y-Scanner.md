@@ -1,8 +1,8 @@
-# github-a11y-scanner Skill
+## github-a11y-scanner Skill
 
 > Integration patterns for the GitHub Accessibility Scanner Action (`github/accessibility-scanner`). Teaches agents how to detect scanner presence, parse scanner-created issues, map severity to the standard model, correlate with local axe-core scans, cache and deduplicate findings, track Copilot fix lifecycle, and produce structured JSON output.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -14,16 +14,16 @@ Each agent, with its why.
 | [daily-briefing](../skills/daily-briefing.md) | Surfaces scanner findings in daily CI Scanner report section |
 | [issue-tracker](../skills/issue-tracker.md) | Recognizes scanner-created issues in Scanner Triage mode |
 
-## What the Skill Covers
+### What the Skill Covers
 
-### Scanner Detection
+#### Scanner Detection
 
 How to check if a repository uses the GitHub Accessibility Scanner:
 
 - Grep `.github/workflows/` for `github/accessibility-scanner`
 - Parse workflow YAML for configured URLs, trigger events, and Copilot assignment settings
 
-### Issue Body Parsing
+#### Issue Body Parsing
 
 Scanner-created issues follow a structured format. The skill teaches agents to extract:
 
@@ -32,7 +32,7 @@ Scanner-created issues follow a structured format. The skill teaches agents to e
 - WCAG criterion reference
 - Severity (mapped to Critical/Serious/Moderate/Minor)
 
-### Severity Mapping
+#### Severity Mapping
 
 Maps scanner severity levels to the standard agent severity model:
 
@@ -43,14 +43,14 @@ Maps scanner severity levels to the standard agent severity model:
 | moderate | Moderate | 2 |
 | minor | Minor | 1 |
 
-### axe-core Rule Correlation
+#### axe-core Rule Correlation
 
 Maps scanner findings to axe-core rule IDs for deduplication. Covers the most common violations:
 
 - `image-alt`, `color-contrast`, `label`, `button-name`, `link-name`
 - `html-has-lang`, `landmark-one-main`, `region`, `heading-order`, `list`
 
-### Confidence Boosting
+#### Confidence Boosting
 
 Issues found by multiple sources get confidence upgrades:
 
@@ -59,7 +59,7 @@ Issues found by multiple sources get confidence upgrades:
 - Scanner + axe-core + agent review = Highest confidence
 - Scanner only = Medium confidence
 
-### Copilot Fix Tracking
+#### Copilot Fix Tracking
 
 Tracks the lifecycle of Copilot-assigned fixes:
 
@@ -68,6 +68,6 @@ Tracks the lifecycle of Copilot-assigned fixes:
 - Fix PR merged
 - Issue closed
 
-## Full Skill Reference
+### Full Skill Reference
 
 See the complete skill file: [`skills/kb-github-a11y-scanner/SKILL.md`](../../../skills/kb-github-a11y-scanner/SKILL.md)

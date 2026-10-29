@@ -1,8 +1,8 @@
-# python-development Skill
+## python-development Skill
 
 > Python and wxPython development reference patterns, common pitfalls, framework-specific guides, desktop accessibility APIs, and cross-platform considerations. Use when building, debugging, packaging, or reviewing Python desktop applications.
 
-## Agents That Use This Skill
+### Agents That Use This Skill
 
 Each agent, with its why.
 
@@ -15,7 +15,7 @@ Each agent, with its why.
 | [desktop-a11y-testing-coach](../skills/desktop-a11y-testing-coach.md) | Testing quick reference, pywinauto patterns |
 | [a11y-tool-builder](../skills/a11y-tool-builder.md) | Python packaging and testing patterns for tool development |
 
-## What It Contains
+### What It Contains
 
 Each section, with its content.
 

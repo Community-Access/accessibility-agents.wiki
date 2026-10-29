@@ -1,6 +1,6 @@
-# Accessibility Agents 6.0: Codex, Extensions, and Enforced Specialist Dispatch
+## Accessibility Agents 6.0: Codex, Extensions, and Enforced Specialist Dispatch
 
-## Overview
+### Overview
 
 Accessibility Agents 6.0 is a major platform release. It gives Codex a first-class implementation with native plugin packaging, router skills, custom subagents, lifecycle hooks, extension manifests, and universal installer support.
 
@@ -8,9 +8,9 @@ The release also introduces the v6 extension model so built-in and third-party s
 
 Most importantly, 6.0 changes Codex support from "the model can read an accessibility skill" to "Codex is guided and gated into using the Accessibility Agents workflow." UI edits are blocked until the accessibility lead starts, and final answers are blocked until the lead and required specialists complete.
 
-## Highlights
+### Highlights
 
-### Native Codex Plugin
+#### Native Codex Plugin
 
 The new Codex plugin includes:
 
@@ -22,7 +22,7 @@ The new Codex plugin includes:
 
 Codex now gets a small router surface instead of a large wall of specialist skills. The routers load deeper instructions and dispatch specialists only when the task needs them.
 
-### Lead-First Specialist Dispatch
+#### Lead-First Specialist Dispatch
 
 The web accessibility router now treats `accessibility-lead` as the first stop for user-facing web accessibility work.
 
@@ -34,7 +34,7 @@ The lead selects relevant specialists from the task domain. Examples:
 
 If nested dispatch is unavailable inside the lead, the root Codex session is instructed to spawn the lead and selected specialists directly, then ask the lead to synthesize results.
 
-### Codex Lifecycle Hook Guard
+#### Codex Lifecycle Hook Guard
 
 Codex 6.0 support includes a lifecycle hook guard registered once in `~/.codex/hooks.json` by the universal installer.
 
@@ -48,7 +48,7 @@ The guard uses:
 
 The hook marker logic now handles Codex child sessions and parent thread identifiers, so valid lead dispatches are recognized even when lifecycle events do not share the exact same turn ID as edit hooks.
 
-### Extension Model
+#### Extension Model
 
 Accessibility Agents 6.0 introduces extension manifests for project, organization, and marketplace standards.
 
@@ -73,7 +73,7 @@ Built-in extensions now use the same structure:
 
 Built-in extensions are authored by Community Access and are installed automatically. Third-party extensions can use the same structure for company standards, design-system rules, regional compliance, or product-specific accessibility requirements.
 
-### Marketplace Groundwork
+#### Marketplace Groundwork
 
 6.0 adds the groundwork for an Accessibility Agents Extension Marketplace.
 
@@ -81,7 +81,7 @@ The marketplace model is pull-request based. Community extensions can be submitt
 
 Private administrator review guidance is kept separate from public contributor documentation.
 
-### Universal Installer Support
+#### Universal Installer Support
 
 The universal installer now handles Codex as a full platform target:
 
@@ -101,7 +101,7 @@ The installer also repairs earlier marketplace path mistakes. Codex resolves per
 ./.agents/plugins/a11y-agents-codex
 ```
 
-### Verification and Release Safety
+#### Verification and Release Safety
 
 6.0 adds Codex-specific checks to release readiness:
 
@@ -117,7 +117,7 @@ The live smoke target verifies the behavior that matters:
 A11Y_DISPATCH_SMOKE accessibilityLeadSpawned=yes specialistsSpawned=yes waitedForAgents=yes toolSearchUsed=yes localFallback=no
 ```
 
-## Full Changelog
+### Full Changelog
 
 - Added native Codex plugin packaging under `codex-plugin/`.
 - Added Codex router skills for web, documents, GitHub workflows, developer tools, and markdown.

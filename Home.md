@@ -1,4 +1,4 @@
-# Accessibility Agents
+## Accessibility Agents
 
 WCAG 2.2 AA enforcement for agentic coding clients: Claude Code, Codex, GitHub
 Copilot, Gemini CLI and Antigravity. Six router skills dispatch a team of
@@ -11,7 +11,7 @@ This wiki mirrors the `docs/` folder of the
 rebuilt from it on every change. To correct a page, edit its source under
 `docs/` and open a pull request.
 
-## Start here
+### Start here
 
 The table pairs what you want to do with the page to read.
 
@@ -23,7 +23,7 @@ The table pairs what you want to do with the page to read.
 | Fix something that does not work | [Troubleshooting](Troubleshooting) |
 | Find every page | [Documentation](Documentation) |
 
-## Using it
+### Using it
 
 - [Configuration](Configuration): settings and scan profiles
 - [Hooks](Hooks): the edit gate, and [what each client supports](Hooks-By-Client)
@@ -31,7 +31,7 @@ The table pairs what you want to do with the page to read.
 - [Office Scanning](Office-Scanning), [PDF Scanning](PDF-Scanning) and
   [Scan Configuration](Scan-Configuration)
 
-## Standards and commitments
+### Standards and commitments
 
 - [Standards](Standards): what the package conforms to and how it is checked
 - [WCAG](WCAG) and [Conformance](Conformance)
@@ -41,7 +41,7 @@ The table pairs what you want to do with the page to read.
   [accessibility commitment](https://github.com/Community-Access/accessibility-agents/blob/main/ACCESSIBILITY.md),
   including how to report a barrier
 
-## Releases
+### Releases
 
 - [Accessibility Agents 7.1](RELEASE-7.1.0)
 - [Accessibility Agents 7.0](RELEASE-7.0.0)

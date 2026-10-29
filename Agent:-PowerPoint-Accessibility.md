@@ -1,15 +1,15 @@
-# powerpoint-accessibility - Microsoft PowerPoint (PPTX) Accessibility
+## powerpoint-accessibility - Microsoft PowerPoint (PPTX) Accessibility
 
 > Scans Microsoft PowerPoint presentations for accessibility issues. Uses the `scan_office_document` MCP tool to parse PPTX files and check for slide titles, reading order, alt text on images, table structure, audio/video descriptions, and use of speaker notes.
 
-## When to Use It
+### When to Use It
 
 - Reviewing presentations before sharing or presenting
 - Checking slide templates for accessibility compliance
 - Auditing PPTX files for procurement or public distribution
 - Preparing presentations that will be available as shared documents
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 11 PowerPoint accessibility rules (PPTX-E001 - PPTX-W005)</summary>
@@ -30,7 +30,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -43,7 +43,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code (terminal):**
 
@@ -64,7 +64,7 @@
 
 **Via document-accessibility-wizard:** For batch auditing entire presentation libraries, use the wizard with the folder scan mode.
 
-## Step-by-Step: What a Scan Session Looks Like
+### Step-by-Step: What a Scan Session Looks Like
 
 **You say:**
 
@@ -98,9 +98,9 @@ slide when navigating by slide list.
 
 5. **Presents the score, grade, and remediation priority list.**
 
-## Understanding Your Results
+### Understanding Your Results
 
-### Score Interpretation
+#### Score Interpretation
 
 The score and grade come from the report renderer (`skills/a11y-core/scripts/merge-findings.mjs`), after document checker levels are mapped to the canonical severities. A score is not a conformance claim.
 
@@ -114,7 +114,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-### What to Fix First
+#### What to Fix First
 
 1. **PPTX-E001** (Slides without titles) - Screen reader users navigate presentations by slide title. An untitled slide is a navigation dead end.
 2. **PPTX-E002** (Images without alt text) - Slides are often image-heavy. Every undescribed image is a content gap for blind and low-vision attendees.
@@ -122,11 +122,11 @@ Each score band, with its grade.
 4. **PPTX-E006** (Missing language) - Screen reader pronunciation depends on the language setting. Without it, text-to-speech may mispronounce content.
 5. **PPTX-W002** (Font size below 18pt) - Presentations require larger text than documents because viewers typically see them at a distance. Sub-18pt body text is a real barrier for low-vision users.
 
-### Reading Order: The PowerPoint-Specific Challenge
+#### Reading Order: The PowerPoint-Specific Challenge
 
 Reading order (PPTX-E003) is the most common PowerPoint accessibility issue and the hardest to diagnose visually. The order in which elements appear on a slide does not determine the order screen readers read them. That order is set in the Selection Pane (Home -> Arrange -> Selection Pane). The agent detects when this order appears to be the default creation order rather than a logical content order, flagging slides where automated tooling cannot confirm the order is correct.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

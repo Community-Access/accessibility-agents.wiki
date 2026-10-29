@@ -1,8 +1,8 @@
-# Cognitive Accessibility Agent
+## Cognitive Accessibility Agent
 
 The `cognitive-accessibility` agent audits web content for WCAG 2.2 cognitive success criteria, COGA (Cognitive and Learning Disabilities Accessibility) guidance, and plain language principles. It is part of the Web Accessibility Audit team.
 
-## When to Use
+### When to Use
 
 - Auditing forms, error messages, and multi-step workflows for cognitive load
 - Checking authentication flows for WCAG 2.2 SC 3.3.7, 3.3.8, and 3.3.9 compliance
@@ -10,7 +10,7 @@ The `cognitive-accessibility` agent audits web content for WCAG 2.2 cognitive su
 - Evaluating timeout warnings, session management, and predictable navigation
 - Requesting COGA guidance for users with cognitive and learning disabilities
 
-## Trigger Phrases
+### Trigger Phrases
 
 - "Check cognitive accessibility"
 - "Audit for plain language"
@@ -20,9 +20,9 @@ The `cognitive-accessibility` agent audits web content for WCAG 2.2 cognitive su
 - "Analyze reading level"
 - "Review timeout handling"
 
-## What it Audits
+### What it Audits
 
-### WCAG 2.2 Cognitive Success Criteria
+#### WCAG 2.2 Cognitive Success Criteria
 
 Each success criterion, with its level and description.
 
@@ -42,7 +42,7 @@ Each success criterion, with its level and description.
 | **3.3.8 Accessible Authentication (Minimum)** | **AA** | **No cognitive function test required for authentication (New in 2.2)** |
 | **3.3.9 Accessible Authentication (Enhanced)** | **AAA** | **No cognitive function test required, no exceptions (New in 2.2)** |
 
-### COGA Guidance Areas
+#### COGA Guidance Areas
 
 - **Plain language:** Sentence length, passive voice, jargon density, reading grade level
 - **Error messages:** Specific, human-readable, non-apologetic, actionable
@@ -50,21 +50,21 @@ Each success criterion, with its level and description.
 - **Memory demands:** Auto-fill support, visible history, breadcrumbs, progress indicators
 - **Distractions:** Unnecessary animation, auto-playing media, busy layouts
 
-## Phase Structure
+### Phase Structure
 
 1. **Identify review type** - Single page / form / auth flow / full audit
 2. **WCAG 2.2 SC assessment** - Evaluates each applicable criterion with evidence
 3. **COGA analysis** - Plain language, error quality, instruction clarity, memory load
 4. **Report** - Structured findings with WCAG SC citations, impact descriptions, and remediation guidance
 
-## Handoffs
+### Handoffs
 
 - Complete web audit -> `accessibility-lead`
 - WCAG criterion questions -> `wcag-guide`
 - Form accessibility issues -> `forms-specialist`
 - Testing guidance -> `testing-coach`
 
-## Skill Reference
+### Skill Reference
 
 This agent uses the `cognitive-accessibility` skill in `skills/kb-cognitive-accessibility/SKILL.md`, which contains:
 
@@ -76,7 +76,7 @@ This agent uses the `cognitive-accessibility` skill in `skills/kb-cognitive-acce
 - Timeout warning requirements with compliant JavaScript/HTML code examples
 - COGA guidance mapping (8 objectives with severity ratings)
 
-## Example Output
+### Example Output
 
 ```markdown
 ## Cognitive Accessibility Audit - Checkout Flow

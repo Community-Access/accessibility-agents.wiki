@@ -1,4 +1,4 @@
-# Hooks Guide (Compatibility Redirect)
+## Hooks Guide (Compatibility Redirect)
 
 This file is kept for backward compatibility with existing links. The hooks
 documentation now lives in:

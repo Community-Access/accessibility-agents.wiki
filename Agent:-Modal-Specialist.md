@@ -1,8 +1,8 @@
-# modal-specialist - Dialogs, Drawers, and Overlays
+## modal-specialist - Dialogs, Drawers, and Overlays
 
 > Handles everything about overlays that appear above page content. Focus trapping, focus return, escape behavior, heading structure, background inertia, and scrolling behavior.
 
-## When to Use It
+### When to Use It
 
 - Modals and dialogs
 - Confirmation prompts
@@ -12,7 +12,7 @@
 - Cookie consent banners
 - Any overlay that requires focus management
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 8 modal issues detected</summary>
@@ -28,11 +28,11 @@
 
 </details>
 
-## What It Will Not Catch
+### What It Will Not Catch
 
 Content issues inside the modal (form accessibility is forms-specialist, contrast is contrast-master). It owns the modal *container* behavior, not the content within it.
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code:**
 
@@ -50,7 +50,7 @@ Content issues inside the modal (form accessibility is forms-specialist, contras
 /modal-specialist check the drawer component in this file
 ```
 
-## Step-by-Step: What a Review Covers
+### Step-by-Step: What a Review Covers
 
 When you ask the modal-specialist to review a dialog, here is the exact checklist it works through.
 
@@ -78,7 +78,7 @@ While the modal is open, links, buttons, and form elements behind the overlay mu
 - Heading level: The first heading inside a modal should be H2 (the page H1 still exists in the background)
 - Auto-focus: The correct element should receive initial focus based on the modal's purpose
 
-### Example: Before and After
+#### Example: Before and After
 
 ```jsx
 // Before - common broken pattern
@@ -122,7 +122,7 @@ function Modal({ onClose, triggerRef }) {
 }
 ```
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 
@@ -137,7 +137,7 @@ Each connection, with connect to and when.
 <details>
 <summary>Show example prompts</summary>
 
-### Claude Code
+#### Claude Code
 
 ```text
 /modal-specialist review the confirmation dialog in CheckoutModal.tsx
@@ -146,7 +146,7 @@ Each connection, with connect to and when.
 /modal-specialist audit all dialogs in this project
 ```
 
-### GitHub Copilot
+#### GitHub Copilot
 
 ```text
 /modal-specialist review this dialog for focus management
@@ -156,7 +156,7 @@ Each connection, with connect to and when.
 
 </details>
 
-## Behavioral Constraints
+### Behavioral Constraints
 
 <details>
 <summary>Expand constraints</summary>

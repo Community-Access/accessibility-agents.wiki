@@ -1,8 +1,8 @@
-# performance-accessibility - Performance Accessibility Specialist
+## performance-accessibility - Performance Accessibility Specialist
 
 > Audits the intersection of web performance optimization and accessibility. Covers lazy loading announcements, skeleton screen semantics, Cumulative Layout Shift impact on assistive technology, code splitting with accessible loading states, and progressive enhancement patterns.
 
-## Features
+### Features
 
 - Audits lazy-loaded images and content for screen reader announcements
 - Reviews skeleton screen accessibility (proper ARIA hiding, loading state announcements)
@@ -11,7 +11,7 @@
 - Checks infinite scroll implementations for keyboard alternatives
 - Reviews progressive enhancement to confirm core content works without JavaScript
 
-## When to Use It
+### When to Use It
 
 - Adding lazy loading, infinite scroll, or virtual scrolling to a page
 - Implementing skeleton screens or loading placeholders
@@ -19,7 +19,7 @@
 - Setting up code splitting with route-level loading states
 - Reviewing progressive enhancement strategy for accessibility
 
-## How It Works
+### How It Works
 
 1. **Framework detection** - Identifies the frontend framework and its lazy loading patterns
 2. **Lazy loading audit** - Checks that lazy-loaded content preserves alt text, announces arrival, and avoids CLS
@@ -28,7 +28,7 @@
 5. **Loading state audit** - Reviews route transitions, code-split boundaries, and Suspense/fallback patterns for accessible announcements
 6. **Progressive enhancement check** - Confirms core content and navigation work without JavaScript
 
-## Handoffs
+### Handoffs
 
 Each direction, with its agent and when.
 
@@ -39,7 +39,7 @@ Each direction, with its agent and when.
 | Hands off to | live-region-controller | When loading state announcements need live region review |
 | Hands off to | keyboard-navigator | When CLS or lazy loading disrupts focus management |
 
-## Sample Usage
+### Sample Usage
 
 ```text
 /performance-accessibility Audit lazy loading and skeleton screens in our product listing page
@@ -49,7 +49,7 @@ Each direction, with its agent and when.
 /performance-accessibility Review the CLS impact of our hero image loading on screen reader users
 ```
 
-## Related
+### Related
 
 - [accessibility-lead](./accessibility-lead.md) - Coordinates full web accessibility audits
 - [live-region-controller](./live-region-controller.md) - Reviews live region announcements for dynamic content

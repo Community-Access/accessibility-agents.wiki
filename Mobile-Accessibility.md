@@ -1,8 +1,8 @@
-# Mobile Accessibility Agent
+## Mobile Accessibility Agent
 
 The `mobile-accessibility` agent audits React Native, Expo, iOS (SwiftUI/UIKit), and Android (Jetpack Compose/Views) code for accessibility compliance. It covers screen reader compatibility (VoiceOver, TalkBack), touch target sizes, accessible naming, focus management, and platform-specific semantics.
 
-## When to Use
+### When to Use
 
 - Reviewing React Native or Expo components for accessibility props
 - Auditing iOS SwiftUI or UIKit code for VoiceOver compatibility
@@ -11,7 +11,7 @@ The `mobile-accessibility` agent audits React Native, Expo, iOS (SwiftUI/UIKit),
 - Verifying screen reader compatibility before release
 - Setting up automated accessibility testing (React Native Testing Library, Detox, Maestro)
 
-## Trigger Phrases
+### Trigger Phrases
 
 - "Audit my React Native component for accessibility"
 - "Check this component for VoiceOver compatibility"
@@ -20,9 +20,9 @@ The `mobile-accessibility` agent audits React Native, Expo, iOS (SwiftUI/UIKit),
 - "Does this pass mobile accessibility?"
 - "Set up mobile accessibility testing"
 
-## What it Audits
+### What it Audits
 
-### React Native / Expo Props
+#### React Native / Expo Props
 
 Each category, with its props checked.
 
@@ -37,7 +37,7 @@ Each category, with its props checked.
 | Actions | `accessibilityActions`, `onAccessibilityAction` |
 | Live regions | `accessibilityLiveRegion`, `aria-live` |
 
-### iOS (SwiftUI and UIKit)
+#### iOS (SwiftUI and UIKit)
 
 - `.accessibilityLabel`, `.accessibilityHint`, `.accessibilityValue`
 - `.accessibilityAddTraits` / `.accessibilityRemoveTraits` (15+ trait values)
@@ -46,7 +46,7 @@ Each category, with its props checked.
 - `.accessibilityAction(named:)` for custom rotor actions
 - `UIAccessibilityTraits`, `accessibilityElements` ordering, `accessibilityViewIsModal`
 
-### Android (Compose and Views)
+#### Android (Compose and Views)
 
 - `semantics { contentDescription, role, stateDescription }` (Compose)
 - `semantics { mergeDescendants = true }`, `clearAndSetSemantics {}`
@@ -54,7 +54,7 @@ Each category, with its props checked.
 - `android:contentDescription`, `android:importantForAccessibility` (Views)
 - `android:focusable` for Switch Access compatibility
 
-### Touch Target Sizes
+#### Touch Target Sizes
 
 Each platform, with its minimum and recommended.
 
@@ -66,7 +66,7 @@ Each platform, with its minimum and recommended.
 
 All `TouchableOpacity`, `TouchableHighlight`, `Pressable`, and `accessible={true}` `View` elements are checked against these minimums.
 
-## Phase Structure
+### Phase Structure
 
 1. **Identify platform** - React Native / Expo / iOS SwiftUI or UIKit / Android Compose or Views
 2. **Core accessibility props** - Every interactive and informational element is checked
@@ -75,14 +75,14 @@ All `TouchableOpacity`, `TouchableHighlight`, `Pressable`, and `accessible={true
 5. **Testing** - Automated and manual testing guidance
 6. **Report** - Issue list with platform-specific IDs, WCAG SC, impact, and fix code
 
-## Handoffs
+### Handoffs
 
 - Web companion audit -> `accessibility-lead`
 - Token-level contrast / spacing issues -> `design-system-auditor`
 - WCAG criterion explanations -> `wcag-guide`
 - Testing setup -> `testing-coach`
 
-## Skill Reference
+### Skill Reference
 
 This agent uses the `mobile-accessibility` skill in `skills/kb-mobile-accessibility/SKILL.md`, which contains:
 
@@ -94,7 +94,7 @@ This agent uses the `mobile-accessibility` skill in `skills/kb-mobile-accessibil
 - Common violation patterns with before/after fix code: missing labels, missing state, modal focus trapping, decorative image handling, FlatList patterns
 - Testing tool commands: Xcode Accessibility Inspector, Android Accessibility Scanner, ADB TalkBack enablement, React Native Testing Library examples, Detox examples, Maestro YAML examples
 
-## Testing Tools Covered
+### Testing Tools Covered
 
 Each tool, with its platform and type.
 
@@ -107,7 +107,7 @@ Each tool, with its platform and type.
 | Detox | React Native | E2E testing |
 | Maestro | React Native / iOS / Android | E2E testing, CI |
 
-## Example Output
+### Example Output
 
 ```markdown
 ## Mobile Accessibility Audit - ProductCard Component

@@ -1,15 +1,15 @@
-# word-accessibility - Microsoft Word (DOCX) Accessibility
+## word-accessibility - Microsoft Word (DOCX) Accessibility
 
 > Scans Microsoft Word documents for accessibility issues. Uses the `scan_office_document` MCP tool to parse DOCX files (ZIP/XML structure) and check for tagged content, alt text on images, heading structure, table markup, reading order, language settings, and color-only formatting.
 
-## When to Use It
+### When to Use It
 
 - Reviewing Word documents before publishing or distributing
 - Checking templates for accessibility compliance
 - Auditing existing DOCX files as part of a document accessibility program
 - Preparing documents for PDF conversion (accessibility issues carry over)
 
-## What It Catches
+### What It Catches
 
 <details>
 <summary>Expand - 11 Word accessibility rules (DOCX-E001 - DOCX-W005)</summary>
@@ -30,7 +30,7 @@
 
 </details>
 
-## Example Prompts
+### Example Prompts
 
 <details>
 <summary>Show example prompts</summary>
@@ -43,7 +43,7 @@
 
 </details>
 
-## How to Launch It
+### How to Launch It
 
 **In Claude Code (terminal):**
 
@@ -64,7 +64,7 @@
 
 **Via document-accessibility-wizard:** For multi-document audits, the wizard orchestrates word-accessibility automatically - you do not invoke it directly.
 
-## Step-by-Step: What a Scan Session Looks Like
+### Step-by-Step: What a Scan Session Looks Like
 
 Here is a complete scan from start to finish so you know exactly what to expect.
 
@@ -98,9 +98,9 @@ check "Mark as decorative" to suppress screen reader announcement instead.
 
 5. **Presents the score and grade**, then offers next steps: generate a full VPAT report, run a folder audit, or hand off to the document-accessibility-wizard for deeper analysis.
 
-## Understanding Your Results
+### Understanding Your Results
 
-### Score Interpretation
+#### Score Interpretation
 
 The score and grade come from the report renderer (`skills/a11y-core/scripts/merge-findings.mjs`), after document checker levels are mapped to the canonical severities. A score is not a conformance claim.
 
@@ -114,7 +114,7 @@ Each score band, with its grade.
 | 60-69 | D |
 | 0-59 | F |
 
-### What to Fix First
+#### What to Fix First
 
 Follow this order for maximum impact with minimum effort:
 
@@ -124,7 +124,7 @@ Follow this order for maximum impact with minimum effort:
 4. **DOCX-E004/E005** (Tables without headers, missing language) - Affects table reading order and text-to-speech pronunciation.
 5. **DOCX-W002** (Skipped heading levels) - H1 -> H3 with no H2 confuses navigation; screen readers announce the level jump.
 
-### Confidence Levels
+#### Confidence Levels
 
 Not every finding is equally certain from static XML analysis alone:
 
@@ -134,7 +134,7 @@ Not every finding is equally certain from static XML analysis alone:
 
 Focus your manual review effort on medium and low confidence items. High confidence findings can be addressed mechanically.
 
-## Connections
+### Connections
 
 Each connection, with connect to and when.
 

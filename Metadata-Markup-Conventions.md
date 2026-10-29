@@ -1,4 +1,4 @@
-# Metadata and Markup Conventions (2026)
+## Metadata and Markup Conventions (2026)
 
 This guide defines recommended metadata and markdown structure conventions for skills and documentation in this repository.
 
@@ -7,7 +7,7 @@ Two rules come first, because the Agent Skills specification and this repository
 - `metadata` is a map of string keys to string values. Lists must be written as one comma-separated string, not as YAML arrays.
 - Every skill needs the `metadata` keys `tier`, `domain`, `output` and `effort`; `scripts/validate-skills.mjs` fails a skill without them. The other keys below are optional conventions that no tool reads yet.
 
-## Why This Exists
+### Why This Exists
 
 These conventions improve:
 
@@ -16,7 +16,7 @@ These conventions improve:
 - Contract validation across orchestrators and specialists
 - Long-term consistency across Copilot, Claude Code, and Gemini surfaces
 
-## Router Frontmatter Metadata
+### Router Frontmatter Metadata
 
 Use `metadata` for machine-readable properties that should remain stable across wording changes.
 
@@ -50,7 +50,7 @@ Recommended fields:
 | `capability-tags` | string (comma-separated) | Discovery and filtering tags |
 | `dispatch-contract` | string | `required` for orchestrators that must follow specialist dispatch |
 
-## Skill Frontmatter Metadata
+### Skill Frontmatter Metadata
 
 Example:
 
@@ -77,7 +77,7 @@ Recommended fields:
 | `model-compatibility` | string (comma-separated) | Supported model hosts |
 | `compliance-profiles` | string (comma-separated) | Regulatory or standards mapping |
 
-## Instruction File Markup Conventions
+### Instruction File Markup Conventions
 
 Use predictable heading and checklist structure so scanners and maintainers can parse files consistently.
 
@@ -94,7 +94,7 @@ Markdown structure rules:
 - Lists surrounded by blank lines
 - Avoid ambiguous links in policy docs
 
-## Release and Audit Metadata
+### Release and Audit Metadata
 
 When writing release notes, include an explicit metadata block to support reproducibility, for example:
 
@@ -110,7 +110,7 @@ counted) and embeds the merged findings. There is one scoring model, the one in
 `skills/a11y-core/scripts/merge-findings.mjs`; it has no profiles or
 calibration versions to record.
 
-## Validation Integration
+### Validation Integration
 
 Conventions are designed to be compatible with existing validation tooling:
 
@@ -119,7 +119,7 @@ Conventions are designed to be compatible with existing validation tooling:
 - `node scripts/build-dispatch-matrices.mjs --check` checks that every router's dispatch matrix matches the skills that exist
 - All three run in CI through `.github/workflows/verify.yml`
 
-## Adoption Strategy
+### Adoption Strategy
 
 1. Add metadata to orchestrators first (`dispatch-contract: required`).
 2. Add metadata to high-traffic skills (scoring, scanning, compliance).
